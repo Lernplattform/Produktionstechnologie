@@ -217,6 +217,9 @@ svg.gfx .ring{fill:var(--surface); stroke:var(--blue); stroke-width:2}
 svg.gfx .ringtxt{font-size:13px; font-weight:700; fill:var(--blue); text-anchor:middle; dominant-baseline:central; pointer-events:none}
 .sim{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr); gap:16px; align-items:start}
 @media (max-width:760px){ .sim{grid-template-columns:1fr} }
+.sim.wide{grid-template-columns:1fr}
+.sim.wide .ctrl{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px 20px; align-items:start}
+.sim.wide .ctrl .readout, .sim.wide .ctrl > p{grid-column:1/-1}
 .ctrl{display:flex; flex-direction:column; gap:12px}
 .ctrl label{font-size:14px; display:flex; flex-direction:column; gap:4px}
 .ctrl input[type=range]{width:100%; accent-color:var(--blue)}
@@ -276,6 +279,13 @@ body.lm-gated .site-head, body.lm-gated header.top, body.lm-gated main, body.lm-
 .site-inner .lm-back{margin-left:auto; flex:none; font-size:14px; font-weight:600; color:var(--blue); text-decoration:none; border:1px solid var(--blue); border-radius:999px; padding:5px 12px; white-space:nowrap}
 .site-inner .lm-back:hover{background:var(--blue-soft)}
 @media print{ .lm-back{display:none} }
+/* Zusatz-Uhr (LM.ZxClock) */
+.zxgate{display:flex; flex-direction:column; gap:10px; align-items:flex-start; padding:16px 18px; border:2px dashed var(--blue); border-radius:10px; background:var(--surface)}
+.zxgate p{margin:0}
+.zxclock-float{position:fixed; right:16px; top:40%; z-index:50; display:flex; flex-direction:column; gap:4px; align-items:flex-end; padding:10px 14px; border-radius:10px; background:var(--surface); border:1px solid var(--border); box-shadow:0 4px 16px rgba(0,0,0,.18); font-size:14px}
+.zxclock-float .t{font-family:var(--mono); font-size:22px; font-weight:600; color:var(--ink)}
+@media (max-width:1100px){ .zxclock-float{top:auto; bottom:0; left:0; right:0; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 14px; border-radius:10px 10px 0 0; padding:8px 12px} .zxclock-float .t{font-size:18px} }
+@media (max-width:1100px){ body.zx-running{padding-bottom:64px} }
 
 /* Engine-Bausteine */
 .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px}
@@ -351,6 +361,68 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
 .fbox.fl{background:color-mix(in srgb, var(--blue) 9%, transparent); border-color:var(--blue)} .fbox.fl .fcap{color:var(--blue)}
 .fbox.dp{background:color-mix(in srgb, var(--vap) 10%, transparent); border-color:var(--vap)} .fbox.dp .fcap{color:var(--vap)}
 .fx{color:var(--blue)} .fy{color:var(--vap)}
+
+/* Grafik beschriften (Typ label) */
+.lblwrap{display:grid; grid-template-columns:minmax(0,440px) minmax(220px,1fr); gap:16px; align-items:start; margin-top:6px}
+@media (max-width:760px){ .lblwrap{grid-template-columns:1fr} }
+.lblfig{position:relative}
+.lblfig .pin{position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%; border:2.4px dashed var(--blue); background:var(--surface); color:var(--blue); font:inherit; font-size:14px; font-weight:800; cursor:pointer; padding:0; box-shadow:0 1px 4px #0004}
+.lblfig .pin.filled{border-style:solid; background:var(--blue); color:var(--bg)}
+.lblfig .pin.ok{background:var(--ok); border-color:var(--ok); color:var(--bg)}
+.lblfig .pin.err{background:var(--err); border-color:var(--err); color:var(--bg)}
+.lblside{display:flex; flex-direction:column; gap:12px}
+.bank.side{margin:0}
+.bank .chip .pn{display:inline-flex; width:22px; height:22px; border-radius:50%; border:1.6px solid currentColor; font-weight:800; font-size:12px; align-items:center; justify-content:center; margin-right:6px; flex:none}
+.bank .chip{display:inline-flex; align-items:center}
+.bank .chip.used{opacity:.6}
+/* Zusatz (freiwillig): Transfer mit Spielelement – Baukasten zusatz.js */
+.zx{display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--border); border-left:6px solid var(--blue); border-radius:10px; background:var(--surface)}
+.zx.solved{border-left-color:var(--ok)}
+.zx .head{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline}
+.zx .head h3{margin:0}
+.zx .num{font-family:var(--mono); color:var(--rust); font-weight:500}
+.zx .clock{margin-left:auto; font-family:var(--mono); font-size:14px; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--err); color:var(--err); white-space:nowrap}
+.zx .clock.ok{border-color:var(--ok); color:var(--ok)}
+#zx-total .mail{margin-top:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.12); overflow:hidden; font-family:var(--sans)}
+#zx-total .mhead{display:grid; grid-template-columns:max-content 1fr; gap:2px 12px; padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--border); font-size:14px}
+#zx-total .mhead > span:nth-child(odd){color:var(--muted)}
+#zx-total .mbody{padding:12px 16px}
+#zx-total .mbody p{margin:0 0 10px}
+.zx .meldung{border-left:4px solid var(--muted); background:var(--bg); padding:10px 14px; border-radius:6px; font-size:15px}
+.zx .meldung > b:first-child{display:block; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px}
+.zx .zxfig svg{max-width:440px}
+.zx .clues{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px}
+.zx .clue{font:inherit; text-align:left; display:flex; flex-direction:column; gap:4px; padding:10px 12px; border:2px dashed var(--line); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; min-height:64px}
+.zx .clue .h{font-weight:700}
+.zx .clue.open{border-style:solid; border-color:var(--blue); background:var(--blue-soft); cursor:default}
+.zx .q{display:flex; flex-direction:column; gap:6px}
+.zx .q > b{font-size:15px}
+.zx .opts{display:flex; flex-direction:column; gap:6px}
+.zx .opt[aria-pressed="true"]{border-color:var(--blue); background:var(--blue-soft); font-weight:600}
+.zx .opt.ok{background:var(--ok-soft); border-color:var(--ok)}
+.zx .opt.err{background:var(--err-soft); border-color:var(--err)}
+.zx select.ok{border-color:var(--ok); background:var(--ok-soft)}
+.zx select.err{border-color:var(--err); background:var(--err-soft)}
+.zx .tl{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.zx .tl input{flex:1; min-width:160px}
+@media (max-width:560px){ .zx{padding:12px 10px} .zx .sim .ctrl{padding:0} }
+@media (max-width:560px){ .zx .clock{white-space:normal; margin-left:0; border-radius:8px} }
+.zx .doc{background:var(--surface); border:1px solid var(--border); border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:10px 14px; font-size:15px}
+.zx .doc h4{margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted)}
+.zx .doc table{border-collapse:collapse; width:100%; min-width:0}
+.zx .doc td{padding:3px 8px 3px 0; vertical-align:top; border-bottom:1px dotted var(--border)}
+.zx .doc td:first-child{color:var(--muted); white-space:nowrap; width:1%}
+.zx .docs{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px}
+.zx .zxfig{display:flex; flex-direction:column; gap:10px}
+.zx .head [data-zxclock]{margin-left:auto}
+.zx .head [data-zxclock] .clock{margin-left:0}
+@media (max-width:560px){ .zx .head [data-zxclock]{margin-left:0} }
+.zx svg.gfx.big .lbl-s{font-size:15px}
+.zx svg.gfx.big .lbl{font-size:16px}
+.zx table.rfa{min-width:0; width:100%; margin-top:8px}
+.zx table.rfa td,.zx table.rfa th{padding:3px 6px}
+.zx table.rfa td.mono{white-space:nowrap}
+.zx{scroll-margin-top:90px}
 </style>
 <div class="site-head">
   <div class="site-inner">
@@ -533,7 +605,51 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
     <label for="frage">Was ist noch unklar? Deine Frage für den Unterricht:</label>
     <textarea id="frage" data-field data-label="Offene Frage"></textarea>
   </div>
+  <div class="stepbox" id="s6-teaser">
+    <h2><span class="no">★</span>Schon fertig? Zusatz: Materialverwechslung im Lager</h2>
+    <p>Freiwillig und nicht Teil der 90 Minuten: Im Lager könnten Teile falsch etikettiert sein. Du misst vier Teile mit dem Handspektrometer, entschlüsselst die Analyse und entscheidest: einbauen oder sperren? Dein Stand wird wie bei allen Aufgaben gespeichert.</p>
+    <div class="row"><button type="button" class="btn secondary" data-go="s6">Zur Werkstoffprüfung →</button></div>
+  </div>
   <div id="merke"></div>
+</section>
+
+<!-- ZUSATZ (freiwillig, außerhalb der 90 Min.) – Baukasten zusatz.js, Daten in U.zusatz -->
+<section class="station" id="s6" data-title="★ Zusatz" data-zusatz>
+  <p class="eyebrow">Zusatz · freiwillig · nicht Teil der 90 Min.</p>
+  <h1>Materialverwechslung im Lager: Stimmt das Etikett?</h1>
+  <details class="glossar"><summary>📖 Begriffe dieser Station <span class="small muted">(antippen zum Aufklappen)</span></summary>
+  <dl>
+    <dt>Materialverwechslung</dt><dd>Ein Teil trägt das Etikett eines anderen Werkstoffs. Von außen sehen viele Stähle gleich aus.</dd>
+    <dt>PMI (Positive Material Identification)</dt><dd>Prüfung, ob ein eingebautes oder eingelagertes Teil wirklich aus dem angegebenen Werkstoff besteht.</dd>
+    <dt>Handspektrometer (RFA)</dt><dd>Messpistole, die mit Röntgenstrahlung die Legierungselemente im Metall misst (Röntgenfluoreszenzanalyse). Leichte Elemente wie Kohlenstoff kann sie nicht erfassen.</dd>
+    <dt>Funkenspektrometer</dt><dd>Laborgerät, das mit einem elektrischen Funken auch den Kohlenstoffgehalt bestimmt. Genauer, aber das Teil muss ins Labor.</dd>
+    <dt>Magnettest</dt><dd>Austenitische nichtrostende Stähle sind unmagnetisch, ferritische und unlegierte bzw. niedriglegierte Stähle magnetisch.</dd>
+    <dt>Lagerkartei</dt><dd>Verzeichnis im Lager: was wo liegt, mit welchem Zeugnis.</dd>
+    <dt>Masseprozent (%)</dt><dd>Anteil eines Elements an der Masse. 18 % Cr heißt: In 100 g Stahl sind 18 g Chrom.</dd>
+    <dt>Kälteleitung</dt><dd>Rohrleitung mit sehr kaltem Kältemittel. Der Werkstoff muss auch bei −40 °C zäh bleiben.</dd>
+    <dt>Überhitzerrohr</dt><dd>Rohr im Dampferzeuger, in dem der Dampf über die Siedetemperatur erhitzt wird. Es muss bei hoher Temperatur fest bleiben (warmfest).</dd>
+    <dt>Sole</dt><dd>Salzlösung als Kälteträger, enthält viele Chloridionen (Cl⁻).</dd>
+  </dl></details>
+  <p class="lead">Bisher hast du Kurznamen entschlüsselt und daraus die Zusammensetzung abgelesen. Jetzt gehst du den umgekehrten Weg: Aus einer gemessenen Analyse schließt du auf den Kurznamen und prüfst, ob das Etikett stimmt. So arbeitet die Werkstoffprüfung, wenn eine Verwechslung im Lager vermutet wird.</p>
+  <div class="input">
+    <p class="tag">So funktioniert die Werkstoffprüfung</p>
+    <ol>
+      <li><b>Lies den Auftrag:</b> Wofür wird das Teil gebraucht?</li>
+      <li><b>Messen:</b> Starte die Messung mit dem Handspektrometer und lies die Gehalte ab.</li>
+      <li><b>Zusatzprüfungen</b> (freiwillig): Magnettest, Lagerkartei, Funkenspektrometer im Labor.</li>
+      <li><b>Entscheiden:</b> Gruppe, passender Kurzname (Übersichtstabelle mit den Legierungsfaktoren hilft, <b>📋 Tabelle</b> rechts oben) und deine Entscheidung (einbauen oder sperren, mit Grund).</li>
+    </ol>
+    <div class="fb info small"><b>Die Uhr läuft:</b> Solange nicht geklärt ist, ob das Teil stimmt, steht die Anlage. Jedes Teil kostet 1 h für die Messung. Zusatzprüfungen kosten zusätzlich Zeit (Magnettest und Lagerkartei +1 h, Funkenspektrometer +3 h), ebenso der Tipp aus dem Labor (+4 h). <b>Falsch eingebaut</b> heißt, das Teil fällt aus und die Anlage muss wieder abgestellt werden (+24 h). <b>Falsch gesperrt</b> heißt Eilbeschaffung von Ersatz (+10 h). Stimmt nur die Begründung, die Gruppe oder der Kurzname nicht, gibt das Labor den Vorgang zurück (+4 h). Wer die Lösung öffnet, bevor alles stimmt, übergibt an das Labor (+12 h). Zusätzlich zählt ab „Los geht’s“ die <b>echte Zeit</b>: Jede Minute zählt wie 1 h. Für den Bestwert löst du alle Fälle ohne Hilfen in höchstens 20 Minuten. Die Kosten je Stunde sind Beispielwerte. Für die Note zählt das alles nicht.</div>
+  </div>
+  <div class="task">
+    <p class="tag">Zusatz · Fallanalyse</p>
+    <h2>Vier Teile aus dem Lager</h2>
+    <p class="muted small">Bearbeite die Fälle in beliebiger Reihenfolge. Die Lösung lässt sich öffnen, sobald du einmal geprüft hast.</p>
+    <div id="zx" style="display:flex;flex-direction:column;gap:18px"></div>
+    <div id="zx-total" class="fb info" style="margin-top:14px"></div>
+    <div class="row" id="zx-reset"></div>
+    <div class="row"><button class="btn secondary" data-go="s5">← Zurück zu Station 5</button></div>
+  </div>
 </section>
 
 </main>
@@ -969,7 +1085,66 @@ function crosshair(svg, o){
   hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show); hit.addEventListener("pointerleave", () => { g.innerHTML = ""; });
 }
 
-return { SaveKit, Steps, Merke, G:{el, lin, rad, shadow, MAT, svgRoot, uid, reduced, anim, arrowDefs, crosshair}, esc, MARK };
+
+/* ============================================================
+   Zusatz-Uhr: echte Bearbeitungszeit für den freiwilligen Zusatz (zusatz.js und 1.1.1)
+   o = {sid: Station, gate: Element (Startfeld), area: Element (Fälle, eingeklappt bis „Los geht's“),
+        get: () => Zustand {ms, started} (wird im Speicherstand gesichert), save: voll => …,
+        finished: () => bool (alle Fälle gelöst → Uhr steht), paused: () => bool (Uhr kurz angehalten, z. B. Bericht nach dem Befund),
+        cost: () => {h, eur} bisherige Spielkosten ohne echte Zeit, onRender: nach Start/Pause/Stopp (z. B. Bilanz neu), rate: €/h für die echte Zeit, perMin: Spielstunden je echter Minute (1)}
+   Pause automatisch, wenn die Station verlassen, der Tab gewechselt oder die Seite geschlossen wird. Danach „▶ Weiter“.
+   ============================================================ */
+function ZxClock(o){
+  const perMin = o.perMin || 1;
+  let running = false, last = 0, saveAcc = 0, fl = null;
+  const st = () => { const c = o.get(); if(typeof c.ms !== "number") c.ms = 0; return c; };
+  const mmss = ms => { const t = Math.floor(ms/1000); return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`; };
+  const realH = () => Math.round(st().ms/60000*perMin*10)/10;
+  const fmtH = h => String(h).replace(".", ",");
+  const de = x => Math.round(x).toLocaleString("de-DE");
+  function float(){
+    if(!fl){ fl = document.createElement("div"); fl.className = "zxclock-float"; fl.setAttribute("role","status");
+      fl.innerHTML = `<span class="t"></span><span class="c"></span><span class="small p"></span><button type="button" class="btn small secondary" data-zxpause>⏸ Pause</button>`;
+      document.body.appendChild(fl); fl.addEventListener("click", e => { if(e.target.closest("[data-zxpause]")) pause(); }); }
+    const c = o.cost ? o.cost() : {h:0, eur:0}, rh = realH(), p = o.paused && o.paused();
+    fl.hidden = !running; document.body.classList.toggle("zx-running", running);
+    fl.querySelector(".t").textContent = `⏱ ${mmss(st().ms)}`;
+    fl.querySelector(".c").textContent = `${fmtH(Math.round((c.h + rh)*10)/10)} h · ${de(c.eur + rh*(o.rate||0))} €`;
+    fl.querySelector(".p").textContent = p ? "⏸ Bericht: Uhr steht" : "";
+  }
+  function gate(){
+    const c = st(), g = o.gate; if(!g) return;
+    const fin = o.finished();
+    if(fin){ g.innerHTML = c.started ? `<p class="small muted">⏱ Bearbeitungszeit ${mmss(c.ms)} Min. (Uhr gestoppt, alle Fälle gelöst)</p>` : ""; }
+    else if(!c.started) g.innerHTML = `<div class="zxgate"><p><b>Bereit?</b> Mit dem Klick klappen die Fälle auf, und die Uhr startet. Jede echte Minute zählt wie ${perMin === 1 ? "eine Stunde" : perMin + " Stunden"} Stillstand, zusätzlich zu den Kosten für Hilfen und Fehler. Für deinen Bericht nach dem richtigen Befund steht die Uhr.</p><button type="button" class="btn" data-zxgo>▶ Los geht’s</button></div>`;
+    else if(!running) g.innerHTML = `<div class="zxgate"><p><b>Pause.</b> Bisherige Zeit: ${mmss(c.ms)} Min. Die Fälle sind eingeklappt, solange die Uhr steht.</p><button type="button" class="btn" data-zxgo>▶ Weiter</button></div>`;
+    else g.innerHTML = `<p class="small muted">⏱ Die Uhr läuft (Anzeige rechts bzw. unten). <button type="button" class="linkbtn" data-zxpause>Pause machen</button></p>`;
+    if(o.area) o.area.hidden = !fin && !running;
+  }
+  function tick(){
+    const now = performance.now(), dt = last ? now - last : 0; last = now;
+    if(!running) return;
+    const sec = document.getElementById(o.sid);
+    if(document.hidden || (sec && sec.hidden)){ pause(); return; }
+    if(o.finished()){ running = false; o.save(true); render(); return; }
+    if(!(o.paused && o.paused())){ st().ms += dt; saveAcc += dt; }
+    if(saveAcc > 20000){ saveAcc = 0; o.save(false); }
+    float();
+    const g = o.gate && o.gate.querySelector(".zxgate"); if(g) gate();
+  }
+  function start(){ const c = st(); c.started = true; running = true; last = performance.now(); o.save(false); render(); }
+  function pause(){ if(!running) return; running = false; o.save(false); render(); }
+  function render(){ gate(); float(); if(o.onRender) o.onRender(); }
+  o.gate && o.gate.addEventListener("click", e => { if(e.target.closest("[data-zxgo]")) start(); if(e.target.closest("[data-zxpause]")) pause(); });
+  document.addEventListener("visibilitychange", () => { if(document.hidden) pause(); });
+  window.addEventListener("pagehide", () => pause());
+  setInterval(tick, 500);
+  render();
+  return { render, pause, reset(){ running = false; const c = st(); c.ms = 0; c.started = false; render(); },
+    get running(){ return running; }, minutes: () => st().ms/60000, hours: realH, mmss: () => mmss(st().ms) };
+}
+
+return { SaveKit, Steps, Merke, ZxClock, G:{el, lin, rad, shadow, MAT, svgRoot, uid, reduced, anim, arrowDefs, crosshair}, esc, MARK };
 })();
 
 </script>
@@ -1001,6 +1176,120 @@ const U = {
   problem:{
     hint:"Entschlüssele beide Kurznamen vollständig (Gruppe, C-Gehalt, Legierungselemente mit Gehalt). Prüfe dann: Ab welchem Chromgehalt ist ein Stahl nichtrostend? Welches Element hilft gegen Chloride? Denk an die Korrosions-Simulation vom Start.",
     sol:"Nein, der Austausch ist nicht in Ordnung. <b>42CrMo4</b> ist ein niedriglegierter Vergütungsstahl mit 0,42 % C, 1 % Cr (4 : 4) und wenig Mo. Er ist fest, aber mit 1 % Chrom <b>nicht nichtrostend</b>: In der chloridhaltigen Lösung würde er rosten. <b>X2CrNiMoN17-13-3</b> ist hochlegiert: nur 0,02 % C, 17 % Cr, 13 % Ni, 3 % Mo und etwas N. Der hohe Chromgehalt bildet eine Passivschicht, Nickel macht das Gefüge austenitisch (zäh, gut schweißbar), Molybdän schützt vor Lochfraß durch Chloride. Mehr Kohlenstoff macht den Stahl zwar fester, für die Welle zählt hier aber die <b>Korrosionsbeständigkeit</b>."
+  },
+  zusatz:{
+    name:"Materialverwechslung im Lager", plan:"Vier Teile mit dem Handspektrometer prüfen: Analyse, Kurzname, einbauen oder sperren",
+    unit:"Teil", clock:"Stillstand", solved:"geklärt", total:"Stillstand gesamt", rate:2200,
+    costs:{tip:4, sol:12}, mlabel:"Auftrag", clueHead:"Zusatzprüfungen", tipHead:"Tipp aus dem Werkstofflabor",
+    okText:(r,h,eur)=>`Das Teil ist geklärt. Stillstand durch dieses Teil: ${h} h, ca. ${eur} €.`,
+    wrong:(r, ok, a) => { const pick = r.q[2].o[a[2]], ein = /^Einbauen/.test(pick), must = /^Einbauen/.test(r.q[2].o[r.q[2].a]);
+      if(!ok[2] && ein && !must) return [24, "Fehlentscheidung: Das falsche Teil wurde eingebaut. Nach kurzer Zeit fällt es aus, die Anlage muss wieder abgestellt werden: +24 h."];
+      if(!ok[2] && !ein && must) return [10, "Fehlentscheidung: Du hast ein einwandfreies Teil gesperrt. Ersatz muss eilig beschafft werden: +10 h."];
+      return [4, "Das Werkstofflabor gibt den Vorgang zurück, weil die Angaben nicht stimmen: +4 h."]; },
+    mail:{from:"Betriebsleitung", to:"Werkstoffprüfung (du)", limits:[8,24], levels:[
+      [{b:"Beförderung zur Leitung Werkstoffprüfung", t:[
+         "vier Teile, vier richtige Befunde, und das ohne Labor, ohne Magnet und ohne Kartei. Stillstand insgesamt {h} h, genau wie geplant.",
+         "Sie übernehmen ab sofort die Leitung der Werkstoffprüfung. Dazu kommen 60 Tage Urlaub im Jahr und der doppelte Schichtzuschlag.",
+         "Das Lager hat angefragt, ob Sie die Etiketten künftig selbst schreiben. Ich habe gesagt: erst nach dem Urlaub."]},
+       {b:"Beförderung (das Labor ist beleidigt)", t:[
+         "Sie haben alle Verwechslungen gefunden, bevor das Labor überhaupt den Kaffee aufgesetzt hatte. Stillstand {h} h.",
+         "Hiermit sind Sie zur Leitung Werkstoffprüfung befördert, mit 60 Tagen Urlaub im Jahr und doppeltem Schichtzuschlag.",
+         "Das Funkenspektrometer fühlt sich übergangen. Bitte schauen Sie bei Gelegenheit einmal freundlich hinein."]}],
+      [{b:"Sonderurlaub für die Werkstoffprüfung", t:[
+         "gute Arbeit. Ein paar Zusatzprüfungen waren dabei, aber kein falsches Teil ist eingebaut worden. Stillstand {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h).",
+         "Dafür gibt es drei Tage Sonderurlaub und eine eigene Messpistole mit Ihrem Namen darauf.",
+         "Zur Beförderung fehlt wenig: das nächste Mal die Analyse allein entschlüsseln."]},
+       {b:"Danke für die gründliche Prüfung", t:[
+         "kein Teil ist falsch eingebaut worden, das ist das Wichtigste. Stillstand {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h).",
+         "Der Schichtzuschlag wird erhöht, und Ihr Kantinengutschein für das Schnitzel am Donnerstag liegt im Postfach.",
+         "Am längsten gedauert hat {worst}. Mit der Übersichtstabelle der Legierungsfaktoren geht es beim nächsten Mal schneller."]}],
+      [{b:"Gesprächstermin Montag, 7:00 Uhr", t:[
+         "die Verwechslung ist gefunden, aber der Weg war teuer. Stillstand {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h). Fehlentscheidungen: {wrong}.",
+         "Das Controlling hat die Rechnung an die Tür des Lagers geklebt, das Lager hat sie an Ihre Tür weitergeklebt. Am meisten Zeit hat {worst} gekostet.",
+         "Bitte kommen Sie Montag um 7:00 Uhr in mein Büro. Bringen Sie die Tabelle der Legierungsfaktoren mit, auswendig wäre noch besser."]},
+       {b:"Rückfrage zum Stillstand", t:[
+         "wir mussten die Anlage länger stehen lassen als geplant. Stillstand {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h). Fehlentscheidungen: {wrong}.",
+         "Die Instandhaltung fragt, warum sie dasselbe Teil zweimal einbauen durfte. Besonders lange hat {worst} gedauert.",
+         "Ich schlage ein Gespräch am Montag um 7:00 Uhr vor. Ihr Name steht auf einem gelben Post-it an meinem Bildschirm. Noch gelb."]}],
+      [{b:"Kündigung (fristlos, aber herzlich)", t:[
+         "nach Durchsicht Ihrer Entscheidungen müssen wir uns von Ihnen in der Werkstoffprüfung trennen. Stillstand {h} h, Produktionsausfall ca. {eur} €, Fehlentscheidungen: {wrong}.",
+         "Die Personalabteilung prüft, ob Sie im Lager als Regalbrett mehr leisten. Das Lager hat geantwortet, es nehme Sie nur mit Etikett. Und mit Analyse.",
+         "Ihren Spind räumt die Instandhaltung. Sie hat Zeit, sie wartet noch auf das Ersatzteil für {worst}."]},
+       {b:"Neue Aufgabe im Lager (fristlos, aber herzlich)", t:[
+         "die Anlage stand {h} h länger als geplant, Produktionsausfall ca. {eur} €. Am teuersten war {worst}.",
+         "Im Lager wird ein Regalbrett frei. Es ist laut Etikett aus X5CrNi18-10. Wir haben es nicht nachgemessen, Sie offenbar auch nicht.",
+         "Die Messpistole geben Sie bitte am Empfang ab. Sie hat um eine neue Kollegin gebeten."]}]
+    ]},
+    rounds:[
+      {t:"Rohrbogen für die Kälteleitung", ort:"Kälteanlage, Leitung mit Kältemittel bei −40 °C", base:1,
+       m:"Einbauen soll die Instandhaltung einen Rohrbogen aus <b class='mono'>X5CrNi18-10</b> (laut Etikett). Die Leitung führt Kältemittel bei −40 °C und muss zäh bleiben.",
+       doc:{tag:"X5CrNi18-10", el:{Cr:16.6, Ni:0.2, Mo:0.0, Mn:0.6, Si:0.4}},
+       fig:"zx-rfa",
+       clues:[{n:"Magnettest", how:"Magnet an das Teil halten", h:1, t:"Der Magnet haftet kräftig. Das Teil ist magnetisch."},
+              {n:"Lagerkartei", how:"Kartei im Lager durchsehen", h:1, t:"Im selben Regal lagern auch Rohrbögen aus X6Cr17 für Abdeckbleche. Beide Sorten sehen gleich aus."},
+              {n:"Funkenspektrometer", how:"Probe ins Labor bringen", h:3, t:"Laboranalyse: C = 0,05 %, Cr = 16,6 %, Ni = 0,2 %."}],
+       q:[{type:"select", k:"Gruppe", q:"Zu welcher Gruppe gehört der gemessene Stahl?", o:["unlegiert","niedriglegiert","hochlegiert","Schnellarbeitsstahl"], a:"hochlegiert"},
+          {type:"select", k:"Kurzname", q:"Welcher Kurzname passt zur Messung?", o:["X5CrNi18-10","X6Cr17","X2CrNiMo17-12-2","17CrNi6-6"], a:"X6Cr17"},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:1, o:[
+            "Einbauen: Mit fast 17 % Chrom ist der Stahl nichtrostend, das reicht für die Kälteleitung.",
+            "Sperren: Verwechselt, ohne Nickel ferritisch. Ferritische Stähle werden bei −40 °C spröde.",
+            "Sperren: Der Chromgehalt liegt unter 10,5 %, der Stahl ist also gar nicht nichtrostend.",
+            "Einbauen: Das Etikett sagt X5CrNi18-10, die Messpistole zeigt nur eine kleine Abweichung."]}],
+       h:"Vergleiche die Messung mit dem Etikett: Welches Element müsste bei X5CrNi18-10 mit etwa 10 % dabei sein? Was weißt du über ferritische Stähle bei Kälte (Station 4)?",
+       s:"<b>Gruppe:</b> hochlegiert (Cr über 5 %). <b>Kurzname:</b> X6Cr17, denn etwa 17 % Cr, aber praktisch kein Ni. X5CrNi18-10 hätte etwa 10 % Ni. <b>Entscheidung: sperren.</b> Das Teil ist verwechselt. Ohne Nickel ist der Stahl ferritisch (krz, magnetisch) und wird bei tiefen Temperaturen spröde. Für −40 °C braucht es den austenitischen, kaltzähen X5CrNi18-10.",
+       r:"Etikett X5CrNi18-10, gemessen 16,6 % Cr und kein Ni: Das ist X6Cr17 (ferritisch). Für die Kälteleitung bei −40 °C zu spröde, Teil gesperrt."},
+      {t:"Rundstab für die Rührwerkswelle", ort:"Rührwerk R-110, Welle läuft im Getriebeöl, vergütet", base:1,
+       m:"Aus einem Rundstab mit dem Etikett <b class='mono'>42CrMo4</b> soll die Werkstatt eine neue Welle drehen. Die Welle läuft geschützt im Getriebeöl und muss fest und zäh sein.",
+       doc:{tag:"42CrMo4", el:{Cr:1.05, Mo:0.21, Mn:0.72, Si:0.25, Ni:0.10}},
+       fig:"zx-rfa",
+       clues:[{n:"Magnettest", how:"Magnet an das Teil halten", h:1, t:"Der Magnet haftet. Das ist bei diesem Stahl auch zu erwarten."},
+              {n:"Lagerkartei", how:"Kartei im Lager durchsehen", h:1, t:"Eingelagert: Rundstäbe 42CrMo4+QT, Abnahmeprüfzeugnis 3.1 liegt vor."},
+              {n:"Funkenspektrometer", how:"Probe ins Labor bringen", h:3, t:"Laboranalyse: C = 0,41 %, Cr = 1,05 %, Mo = 0,21 %."}],
+       q:[{type:"select", k:"Gruppe", q:"Zu welcher Gruppe gehört der gemessene Stahl?", o:["unlegiert","niedriglegiert","hochlegiert","Schnellarbeitsstahl"], a:"niedriglegiert"},
+          {type:"select", k:"Kurzname", q:"Welcher Kurzname passt zur Messung?", o:["41Cr4","34CrNiMo6","42CrMo4","16MnCr5"], a:"42CrMo4"},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:2, o:[
+            "Sperren: Mit nur 1 % Chrom ist der Stahl nicht nichtrostend und für eine Welle ungeeignet.",
+            "Sperren: Die Messpistole zeigt keinen Kohlenstoff, also ist es gar kein Vergütungsstahl.",
+            "Einbauen: Cr 1 % (Zahl 4 : Faktor 4) und etwas Mo passen zu 42CrMo4, das Etikett stimmt.",
+            "Einbauen: Jeder Stahl mit Chrom eignet sich für Wellen, der genaue Name spielt keine Rolle."]}],
+       h:"Nicht jedes Teil ist verwechselt. Teile die Zahlen im Kurznamen durch die Faktoren (Cr: 4, Mo: 10, Ni: 4) und vergleiche. Kann die Messpistole Kohlenstoff überhaupt messen?",
+       s:"<b>Gruppe:</b> niedriglegiert (kein Element über 5 %). <b>Kurzname:</b> 42CrMo4: Cr 4 : 4 = 1 %, dazu wenig Mo. 41Cr4 hätte kein Mo, 34CrNiMo6 etwa 1,5 % Ni, 16MnCr5 etwa 1,2 % Mn. <b>Entscheidung: einbauen.</b> Das Etikett stimmt. Die Welle läuft im Öl, Korrosion spielt keine Rolle. Kohlenstoff kann die Handpistole (RFA) nicht messen, das ist kein Hinweis auf eine Verwechslung.",
+       r:"Etikett 42CrMo4, gemessen 1,05 % Cr und 0,21 % Mo, kein Ni: passt zu 42CrMo4 (niedriglegiert). Etikett stimmt, für die Welle im Getriebeöl freigegeben."},
+      {t:"Stutzen für den Solebehälter", ort:"Pufferbehälter im Kältekreislauf, Sole mit vielen Chloridionen", base:1,
+       m:"Eingeschweißt werden soll ein Stutzen aus <b class='mono'>X2CrNiMo17-12-2</b> (laut Etikett). Der Behälter enthält Sole mit hohem Chloridgehalt.",
+       doc:{tag:"X2CrNiMo17-12-2", el:{Cr:18.2, Ni:8.4, Mo:0.1, Mn:1.4, Si:0.4}},
+       fig:"zx-rfa",
+       clues:[{n:"Magnettest", how:"Magnet an das Teil halten", h:1, t:"Der Magnet haftet nicht. Das Teil ist unmagnetisch."},
+              {n:"Lagerkartei", how:"Kartei im Lager durchsehen", h:1, t:"Stutzen aus X5CrNi18-10 und aus X2CrNiMo17-12-2 liegen im Lager direkt nebeneinander."},
+              {n:"Funkenspektrometer", how:"Probe ins Labor bringen", h:3, t:"Laboranalyse: C = 0,04 %, Cr = 18,2 %, Ni = 8,4 %, Mo = 0,1 %."}],
+       q:[{type:"select", k:"Gruppe", q:"Zu welcher Gruppe gehört der gemessene Stahl?", o:["unlegiert","niedriglegiert","hochlegiert","Schnellarbeitsstahl"], a:"hochlegiert"},
+          {type:"select", k:"Kurzname", q:"Welcher Kurzname passt zur Messung?", o:["X2CrNiMo17-12-2","X6Cr17","X2CrNiMoN17-13-3","X5CrNi18-10"], a:"X5CrNi18-10"},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:3, o:[
+            "Einbauen: Chrom und Nickel sind da, der Stahl ist austenitisch und damit sicher nichtrostend.",
+            "Einbauen: 18 % Chrom sind sogar mehr als 17 %, also ist er beständiger als der bestellte.",
+            "Sperren: Der Stahl ist magnetisch und damit ferritisch, er wird in der kalten Sole spröde.",
+            "Sperren: Verwechselt, es fehlt das Molybdän. Ohne Mo droht in der Sole Lochfraß."]}],
+       h:"Welches Element steht im Etikett, taucht in der Messung aber kaum auf? Wofür sorgt dieses Element bei Chloriden (Station 4, Eigenschaftsmatrix)?",
+       s:"<b>Gruppe:</b> hochlegiert. <b>Kurzname:</b> X5CrNi18-10: etwa 18 % Cr, 8–10 % Ni, aber kein Mo. X2CrNiMo17-12-2 hätte etwa 2 % Mo und 12 % Ni. <b>Entscheidung: sperren.</b> Das Teil ist verwechselt. Molybdän verbessert die Beständigkeit gegen Chloride. Ohne Mo kann die Sole die Passivschicht an einzelnen Stellen durchbrechen (Lochfraß). Mehr Chrom gleicht das nicht aus.",
+       r:"Etikett X2CrNiMo17-12-2, gemessen 18,2 % Cr, 8,4 % Ni und kein Mo: Das ist X5CrNi18-10. Ohne Molybdän Lochfraßgefahr in der Sole, Teil gesperrt."},
+      {t:"Rohr für den Dampferzeuger", ort:"Dampferzeuger, Überhitzerrohr bei 450 °C", base:1,
+       m:"Eingebaut werden soll ein Überhitzerrohr aus <b class='mono'>16Mo3</b> (laut Etikett). Es muss bei 450 °C fest bleiben (warmfest).",
+       doc:{tag:"16Mo3", el:{Mo:0.30, Mn:0.65, Cr:0.08, Si:0.25, Ni:0.05}},
+       fig:"zx-rfa",
+       clues:[{n:"Magnettest", how:"Magnet an das Teil halten", h:1, t:"Der Magnet haftet. Das passt zu einem niedriglegierten Stahl."},
+              {n:"Lagerkartei", how:"Kartei im Lager durchsehen", h:1, t:"Eingelagert: Rohre 16Mo3, Abnahmeprüfzeugnis 3.1 liegt vor. Daneben lagern Rohre aus 13CrMo4-5."},
+              {n:"Funkenspektrometer", how:"Probe ins Labor bringen", h:3, t:"Laboranalyse: C = 0,16 %, Mo = 0,30 %, Mn = 0,65 %."}],
+       q:[{type:"select", k:"Gruppe", q:"Zu welcher Gruppe gehört der gemessene Stahl?", o:["unlegiert","niedriglegiert","hochlegiert","Schnellarbeitsstahl"], a:"niedriglegiert"},
+          {type:"select", k:"Kurzname", q:"Welcher Kurzname passt zur Messung?", o:["13CrMo4-5","16Mo3","10CrMo9-10","16MnCr5"], a:"16Mo3"},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:0, o:[
+            "Einbauen: 0,3 % Mo passen zu 16Mo3 (Zahl 3 : Faktor 10). Das Etikett stimmt, warmfest.",
+            "Sperren: 16Mo3 müsste 3 % Molybdän enthalten, gemessen sind aber nur 0,3 %.",
+            "Sperren: Ohne Chrom ist das Rohr nicht nichtrostend und für Dampf nicht geeignet.",
+            "Einbauen: Der Name passt nicht genau, aber Molybdän macht jeden Stahl warmfest."]}],
+       h:"Achte auf den Faktor: Molybdän hat den Faktor 10. Was bedeutet die 3 in 16Mo3 also? Und wie viel Chrom hätten 13CrMo4-5 oder 10CrMo9-10?",
+       s:"<b>Gruppe:</b> niedriglegiert. <b>Kurzname:</b> 16Mo3: Mo 3 : 10 = 0,3 %, kein Cr. 13CrMo4-5 hätte 1 % Cr und 0,5 % Mo, 10CrMo9-10 etwa 2,25 % Cr und 1 % Mo, 16MnCr5 etwa 1,2 % Mn und 1 % Cr. <b>Entscheidung: einbauen.</b> Das Etikett stimmt. Molybdän macht den Stahl warmfest. Nichtrostend muss ein Überhitzerrohr nicht sein, es führt trockenen Dampf.",
+       r:"Etikett 16Mo3, gemessen 0,30 % Mo, kaum Cr: passt zu 16Mo3 (niedriglegiert, warmfest). Etikett stimmt, Rohr freigegeben."}
+    ]
   },
   tasks:{
     b1:{type:"mc", tag:"Einführungsauftrag · Beobachtungsfragen", title:"Was hast du im Video gesehen?", intro:"Beantworte die Fragen direkt nach dem Video. Unsicher? Spring mit den Kapitel-Links zur passenden Stelle.",
@@ -1104,7 +1393,7 @@ const U = {
 /* ============================================================
    Aufgaben-Engine (datengetrieben) für Lerneinheiten
    Erwartet global: U = {id, title, fileStem, key, plan, tasks, problem}
-   Aufgabentypen: toggle, tiles, select, num, text, assign, sort, matrix, errors, mc, cases
+   Aufgabentypen: toggle, tiles, select, num, text, assign, label (Grafik beschriften), sort, matrix, errors, mc, cases
    ============================================================ */
 const E = (function(){
 "use strict";
@@ -1127,7 +1416,8 @@ const H = {};
 
 /* ---------- Navigation ---------- */
 const stations = $$("section.station");
-const last = stations[stations.length-1].id;
+const plain = stations.filter(s => !s.hasAttribute("data-zusatz"));   // Zusatz (freiwillig) zählt nicht als letzte Station
+const last = plain[plain.length-1].id;
 let current = stations[0].id;
 function show(id){
   if(!document.getElementById(id)) return;
@@ -1145,6 +1435,7 @@ function taskDone(id){
 }
 function doneFor(sid){
   const sec = document.getElementById(sid);
+  if(sec && sec.hasAttribute("data-zusatz")) return !!(window.LM_ZX && LM_ZX.done());
   const tasks = $$("[data-task]", sec).map(d => d.dataset.task);
   const req = $$("[data-req]", sec).map(d => d.id);
   if(!tasks.length && !req.length) return false;
@@ -1152,7 +1443,7 @@ function doneFor(sid){
 }
 function renderPlan(){
   const h = $("#plan"); if(!h) return;
-  h.innerHTML = `<div class="tbl-wrap"><table class="plan"><tr><th>Station</th><th>Zeit</th><th>Was du tust</th><th>Stand</th></tr>${U.plan.map(([id,t,z,w],i)=>`<tr><td><a href="#${id}" data-go="${id}"><b>${i+1} · ${t}</b></a></td><td class="nowrap">${z}</td><td class="small">${w}</td><td>${doneFor(id)?'<span class="okmark">✓ erledigt</span>':'<span class="muted small">offen</span>'}</td></tr>`).join("")}</table></div>`;
+  h.innerHTML = `<div class="tbl-wrap"><table class="plan"><tr><th>Station</th><th>Zeit</th><th>Was du tust</th><th>Stand</th></tr>${U.plan.map(([id,t,z,w],i)=>`<tr><td><a href="#${id}" data-go="${id}"><b>${i+1} · ${t}</b></a></td><td class="nowrap">${z}</td><td class="small">${w}</td><td>${doneFor(id)?'<span class="okmark">✓ erledigt</span>':'<span class="muted small">offen</span>'}</td></tr>`).join("")}${U.zusatz?`<tr class="muted"><td><a href="#${U.zusatz.sid||"s6"}" data-go="${U.zusatz.sid||"s6"}"><b>★ Zusatz · ${U.zusatz.name}</b></a></td><td class="nowrap">freiwillig</td><td class="small">${U.zusatz.plan} (zählt nicht zu den 90 Minuten)</td><td>${doneFor(U.zusatz.sid||"s6")?'<span class="okmark">✓ erledigt</span>':'<span class="muted small">offen</span>'}</td></tr>`:""}</table></div>`;
 }
 function renderTabs(){
   renderPlan();
@@ -1208,15 +1499,34 @@ let pick = {};
 T.assign = {
   body(t,a,ck){ const used = Object.values(a);
     const bank = t.chips.filter(c=>!used.includes(c)).map(c=>`<button type="button" class="chip" draggable="true" data-chip="${esc(c)}" aria-pressed="${pick[t.id]===c}">${c}</button>`).join("") || `<span class="small muted">Alle Begriffe verteilt.</span>`;
-    return `<div class="bank">${bank}</div><div class="assign">${t.items.map((it,i)=>{ const v=a[i], ok=v===it.a;
+    return `<div class="bank">${bank}</div>${used.length?`<div class="row"><button type="button" class="btn small secondary" data-lblreset>↺ Neu ordnen (alle Felder leeren)</button></div>`:""}<div class="assign">${t.items.map((it,i)=>{ const v=a[i], ok=v===it.a;
       return `<div class="arow"><button type="button" class="slot ${v?"filled":""} ${ck&&v?(ok?"ok":"err"):""}" data-slot="${i}" aria-label="Feld ${i+1}">${v||"…"}</button><div class="small">${it.t}${ck&&v?`<div class="${ok?"okmark":"errmark"}">${ok?"✓":"✗"}</div>`:""}</div></div>`; }).join("")}</div>`; },
   click(t,a,b){
+    if(b.hasAttribute("data-lblreset")){ Object.keys(a).forEach(k=>delete a[k]); pick[t.id]=null; return true; }
     const c=b.closest("[data-chip]"), s=b.closest("[data-slot]");
     if(c){ pick[t.id] = pick[t.id]===c.dataset.chip ? null : c.dataset.chip; return "view"; }
     if(s){ const i=s.dataset.slot; if(a[i]){ delete a[i]; return true; } if(pick[t.id]){ a[i]=pick[t.id]; pick[t.id]=null; return true; } }
     return false; },
   ok:(t,it,v)=>v===it.a,
   sol:t=>`<div class="solbox">${t.items.map(it=>`<b>${it.a}</b>: ${it.t}`).join("<br>")}</div>`
+};
+/* Grafik beschriften: Kreise in einer Zeichnung (t.fig, gezeichnet über window.LM_FIG[t.fig]); Begriffe mit Nummer daneben.
+   Begriff auf den Kreis ziehen (oder Begriff antippen, dann Kreis antippen) → im Kreis erscheint die Nummer des Begriffs.
+   items:[{x, y, a, w}] (Position in viewBox t.w × t.h, richtige Antwort, Lage in Worten für die Lösung) */
+T.label = {
+  body(t,a,ck){ const used = Object.values(a), num = c => t.chips.indexOf(c)+1;
+    const bank = t.chips.map(c=>`<button type="button" class="chip ${used.includes(c)?"used":""}" draggable="true" data-chip="${esc(c)}" aria-pressed="${pick[t.id]===c}"><span class="pn">${num(c)}</span>${c}${used.includes(c)?' <span class="small">✓</span>':""}</button>`).join("");
+    const pins = t.items.map((it,i)=>{ const v=a[i], ok=v===it.a; return `<button type="button" class="pin ${v?"filled":""} ${ck&&v?(ok?"ok":"err"):""}" data-slot="${i}" ${v?`draggable="true" data-dchip="${esc(v)}"`:""} style="left:${(it.x/t.w*100).toFixed(2)}%;top:${(it.y/t.h*100).toFixed(2)}%" aria-label="Kreis ${i+1}${v?": "+esc(v):" (leer)"}">${v?num(v):""}</button>`; }).join("");
+    return `<div class="lblwrap"><div class="lblfig"><div data-fig="${t.fig}"></div>${pins}</div><div class="lblside"><div class="bank side">${bank}</div><div class="row"><button type="button" class="btn small secondary" data-lblreset ${used.length?"":"disabled"}>↺ Neu ordnen (alle Kreise leeren)</button></div></div></div>`; },
+  click(t,a,b){ const c=b.closest("[data-chip]"), s=b.closest("[data-slot]");
+    if(b.hasAttribute("data-lblreset")){ Object.keys(a).forEach(k=>delete a[k]); pick[t.id]=null; return true; }
+    if(c){ pick[t.id] = pick[t.id]===c.dataset.chip ? null : c.dataset.chip; return "view"; }
+    if(s){ const i=s.dataset.slot;
+      if(pick[t.id]){ const ch=pick[t.id]; Object.keys(a).forEach(k=>{ if(a[k]===ch) delete a[k]; }); a[i]=ch; pick[t.id]=null; return true; }
+      if(a[i]){ delete a[i]; return true; } }
+    return false; },
+  ok:(t,it,v)=>v===it.a,
+  sol:t=>`<div class="solbox">${t.items.map(it=>`<b>${t.chips.indexOf(it.a)+1} ${it.a}</b>: ${it.w||""}`).join("<br>")}</div>`
 };
 T.sort = {
   order(t,a){ if(!a.o || a.o.length!==t.items.length) a.o = shuffled(t.items.length, t.items.length*13+t.id.length); return a.o; },
@@ -1253,7 +1563,7 @@ T.mc = {
 T.cases = {
   score:(t,a)=>t.items.filter((c,i)=>a[i]&&a[i].revealed).length,
   body(t,a){ return `<div style="display:flex;flex-direction:column;gap:14px">${t.items.map((c,i)=>{ const st=a[i]||{}, txt=(st.text||"").trim(), ready=st.choice&&txt.length>=15;
-    const sol = st.revealed ? `<div class="fb ${c.a.includes(st.choice)?"ok":"maybe"}"><b>${c.a.includes(st.choice)?"Deine Wahl passt.":"Vergleiche mit deiner Wahl."}</b> ${c.s}</div>` : "";
+    const sol = st.revealed ? `<div class="fb ${c.a.includes(st.choice)?"ok":"maybe"}"><b>${c.a.includes(st.choice)?"Deine Auswahl stimmt.":"Deine Auswahl weicht vom Lösungsvorschlag ab."}</b><div class="small" style="margin:4px 0 6px"><i>Deine Begründung kann nicht automatisch geprüft werden. Vergleiche sie selbst Punkt für Punkt mit dem Lösungsvorschlag.</i></div><b>Lösungsvorschlag:</b> ${c.s}</div>` : "";
     return `<div class="case"><div class="head"><span class="num">Fall ${i+1}</span><h3>${c.t}</h3></div><p>${c.d}</p>
       <div class="grid2"><div><label for="${t.id}-c${i}">${t.choiceLabel||"Auswahl"}</label><select id="${t.id}-c${i}" data-ci="${i}" data-f="choice"><option value="">– wählen –</option>${t.opts.map(g=>`<option ${g===st.choice?"selected":""}>${g}</option>`).join("")}</select></div>
       <div><label for="${t.id}-t${i}">Begründung</label><textarea id="${t.id}-t${i}" data-ci="${i}" data-f="text" style="min-height:70px">${esc(st.text||"")}</textarea></div></div>
@@ -1288,6 +1598,7 @@ function frame(id){
 function renderTask(id){
   const t=U.tasks[id], host=document.getElementById("task-"+id); if(!host) return;
   $(".tb",host).innerHTML = T[t.type].body(t, S.t[id], ckd(id));
+  $$("[data-fig]",host).forEach(d => { const f = window.LM_FIG && window.LM_FIG[d.dataset.fig]; if(f) f(d); });   // Zeichnung für „Grafik beschriften“
   $(".score",host).textContent = scoreText(id);
   renderHelp(id);
 }
@@ -1315,11 +1626,12 @@ function initTasks(){
       if(S.sc[id]!=null && t.type!=="cases"){ S.dirty[id]=true; $(".score",host).textContent="Geändert: bitte erneut prüfen."; }
       save(); if(r!=="soft") renderTask(id); };
     host.addEventListener("input", onIn);
-    if(t.type==="assign"){
-      host.addEventListener("dragstart", e => { const c=e.target.closest("[data-chip]"); if(c){ e.dataTransfer.setData("text/plain", c.dataset.chip); } });
-      host.addEventListener("dragover", e => { if(e.target.closest("[data-slot]")) e.preventDefault(); });
-      host.addEventListener("drop", e => { const s=e.target.closest("[data-slot]"); if(!s) return; e.preventDefault(); const c=e.dataTransfer.getData("text/plain"); if(!c) return;
-        const a=S.t[id]; Object.keys(a).forEach(k=>{ if(a[k]===c) delete a[k]; }); a[s.dataset.slot]=c; if(S.sc[id]!=null) S.dirty[id]=true; save(); renderTask(id); });
+    if(t.type==="assign" || t.type==="label"){
+      host.addEventListener("dragstart", e => { const c=e.target.closest("[data-chip],[data-dchip]"); if(c){ e.dataTransfer.setData("text/plain", c.dataset.chip||c.dataset.dchip); } });
+      host.addEventListener("dragover", e => { if(e.target.closest("[data-slot],.bank")) e.preventDefault(); });
+      host.addEventListener("drop", e => { const s=e.target.closest("[data-slot]"), bk=e.target.closest(".bank"); if(!s && !bk) return; e.preventDefault(); const c=e.dataTransfer.getData("text/plain"); if(!c) return;
+        const a=S.t[id]; Object.keys(a).forEach(k=>{ if(a[k]===c) delete a[k]; }); if(s) a[s.dataset.slot]=c;   /* auf die Begriffsliste ziehen = Zuordnung entfernen */
+        if(S.sc[id]!=null) S.dirty[id]=true; save(); renderTask(id); });
     }
   });
 }
@@ -1351,7 +1663,7 @@ function summaryText(){
   L.push("Fachschule für Technik – Chemie · Produktionstechnologie");
   L.push("LERNEINHEIT: " + U.title);
   L.push("Stand: " + d.toLocaleDateString("de-DE") + " " + d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}));
-  stations.forEach(sec => {
+  plain.forEach(sec => {
     L.push(""); L.push(sec.dataset.title.toUpperCase());
     $$("[data-task],textarea[data-field]", sec).forEach(x => {
       if(x.dataset.task){ const id=x.dataset.task, t=U.tasks[id], a=S.t[id];
@@ -1361,6 +1673,7 @@ function summaryText(){
       } else { L.push("  " + (x.dataset.label||x.id) + ": " + ((S[x.id]||"–").trim())); }
     });
   });
+  if(window.LM_ZX){ L.push(""); L.push(LM_ZX.summary()); }
   return L.join("\n");
 }
 function updateSummary(){
@@ -1377,6 +1690,7 @@ function renderAll(){
   fields.forEach(f => { f.value = S[f.id] || ""; });
   Object.keys(U.tasks).forEach(renderTask);
   renderProblemHelp(); updateSummary(); renderTabs();
+  document.dispatchEvent(new CustomEvent("lm-render"));   // z. B. Zusatz nach dem Laden eines Speicherstands neu zeichnen
 }
 initTasks();
 renderAll();
@@ -1386,7 +1700,189 @@ if(U.merke) LM.Merke(document.getElementById("merke"), U.merke, U.title);
 const hs = location.hash.slice(1);
 show(document.getElementById(hs) && hs[0]==="s" ? hs : (document.getElementById(S.tab) ? S.tab : stations[0].id));
 window.__lm = {SK, get S(){ return S; }};
-return {$, $$, esc, num, fmt, get S(){ return S; }, save, show};
+return {$, $$, esc, num, fmt, get S(){ return S; }, save, show, renderTabs};
+})();
+
+/* ============================================================
+   Zusatz (freiwillig, außerhalb der 90 Min.): Transfer mit Spielelement – Baukasten für Engine-Einheiten
+   Aktiv nur, wenn U.zusatz existiert. Body: <section class="station" id="s6" data-title="★ Zusatz" data-zusatz>
+     … Glossar, Spielregeln … <div id="zx"></div><div id="zx-total" class="fb info"></div><div class="row" id="zx-reset"></div>
+   Teaser in der letzten Pflichtstation: <div class="stepbox" id="s6-teaser"> … data-go="s6" …</div> (vor #merke)
+   U.zusatz = {
+     name, plan,                     // Ablauftabelle: „★ Zusatz · name“, Spalte „Was du tust“
+     unit:"Lieferung",               // Bezeichnung eines Falls (Akte, Lieferung, Charge …)
+     clock:"Verzögerung",            // Wort für die laufende Uhr („Stillstand“ …)
+     solved:"erledigt",              // Wort für gelöst (Uhr grün)
+     total:"Verzögerung gesamt",     // Bilanzwort
+     rate:3000,                      // €/h (Beispielwert), je Fall überschreibbar mit r.rate
+     costs:{tip:4, sol:12, wrong:8}, // Stunden für Tipp, Lösung vor dem richtigen Befund, Fehlentscheidung
+     wrong:(r, ok, a) => [h, Text],  // optional statt costs.wrong (auch je Fall: r.wrong), z. B. falsch freigegeben teurer als falsch gesperrt
+     mlabel:"Meldung",               // Überschrift des Meldungskastens (je Fall überschreibbar: r.ml)
+     (kein Freitext: Berichte/Begründungen lassen sich nicht prüfen und werden im Zeitspiel nur hingeschludert;
+      der Musterbericht r.r steht in der Lösung)
+     clueHead:"Rückfragen",          // Überschrift der verdeckten Indizien
+     okText:(r,h,eur)=>"…",          // Rückmeldung bei richtigem Befund (optional)
+     mail:{from, to, ps, limits:[12,30], levels:[[{b, t:[…]}, …] ×4]}   // 4 Stufen, je Stufe mehrere Fassungen
+       Platzhalter in b/t: {h} {eur} {best} {ex} {wrong} {worst} {n}
+     rounds:[{t, ort, m, ml, fig, base, rate, clues:[{n, how, h, t}], q:[…], h, s, r, wrong}]
+       q: {type:"select", q, k, o:[…], a:"Wert"} | {type:"opts", q, k, o:[…], a:Index} | {type:"num", q, k, u, a, tol}
+       fig: Name in window.LM_FIG (Aufruf einmal je Fall: LM_FIG[fig](host, i)), optional
+   }
+     budget: Minuten echter Zeit für den Bestwert (Standard 5 je Fall); echte Zeit: 1 min = 1 h (LM.ZxClock in common.js)
+   Uhr: Fälle sind eingeklappt bis „Los geht’s“ (#zx-gate wird vor #zx eingefügt), Pause beim Verlassen der Station/des Tabs.
+   Speicherstand: S.zx = {run, clk:{ms, started}, r:{i:{c:[], a:[], ok, checked, tries, wrong, ph, pen:[], tip, sol, h}}}
+   ============================================================ */
+(function(){
+"use strict";
+if(typeof U === "undefined" || !U.zusatz) return;
+const Z = U.zusatz, R = Z.rounds, $ = E.$, esc = E.esc;
+const C = Object.assign({tip:4, sol:12, wrong:8}, Z.costs||{});
+const unit = Z.unit || "Fall", clockW = Z.clock || "Stillstand", solvedW = Z.solved || "läuft wieder";
+const H = {};
+const S = () => { const s = E.S; if(!s.zx || typeof s.zx !== "object") s.zx = {run:0, r:{}}; if(!s.zx.r) s.zx.r = {}; return s.zx; };
+const st0 = i => ({c:R[i].clues.map(()=>false), a:R[i].q.map(()=>null)});
+const get = i => S().r[i];
+const st = i => { const z = S(); z.r[i] = z.r[i] || st0(i); return z.r[i]; };
+const save = () => E.save();
+const de = x => Math.round(x).toLocaleString("de-DE");
+const rate = i => R[i].rate || Z.rate || 1000;
+function hours(s, i){ const r = R[i]; if(!s) return r.base; if(s.h != null) return s.h;
+  return r.base + r.clues.reduce((a,c,j)=>a+(s.c[j]?c.h:0),0) + (s.tip?C.tip:0) + (s.ph||0) + (s.sol?C.sol:0); }
+const done = s => !!s && (s.h != null || !!s.sol);
+const allDone = () => R.every((r,i)=>done(get(i)));
+const budget = () => Z.budget != null ? Z.budget : 5*R.length;
+let CLK = null;
+const realH = () => CLK ? CLK.hours() : 0;
+const okQ = (q, v) => q.type === "num" ? (v!=null && v!=="" && Math.abs(E.num(v) - q.a) <= (q.tol!=null ? q.tol : Math.abs(q.a)*0.02)) : v === q.a;
+const ansTxt = (q, v) => v==null || v==="" ? "–" : q.type === "opts" ? String.fromCharCode(65+v) : q.type === "num" ? String(v).trim()+(q.u?" "+q.u:"") : v;
+function penalty(i, ok, a){ const f = R[i].wrong || Z.wrong || C.wrong; return typeof f === "function" ? f(R[i], ok, a) : [f, `Fehlentscheidung: +${f} h.`]; }
+
+/* ---------- Darstellung ---------- */
+const host = () => $("#zx");
+function clock(i){ const s = get(i), h = hours(s, i);
+  return s && s.h != null ? `<span class="clock ok">✓ ${solvedW} · ${h} h · ${de(h*rate(i))} €</span>` : `<span class="clock" title="${clockW} bisher">⏱ ${h} h ${clockW}</span>`; }
+function build(){
+  const h = host(); if(!h) return;
+  h.innerHTML = R.map((r,i) => `<div class="zx" id="zx-${i}">
+    <div class="head"><span class="num">${unit} ${i+1}</span><h3>${r.t}</h3><span data-zxclock="${i}"></span></div>
+    ${r.ort?`<p class="small muted" style="margin:0">${r.ort}</p>`:""}
+    <div class="meldung"><b>${r.ml || Z.mlabel || "Meldung"}</b>${r.m}</div>
+    ${r.fig?`<div class="zxfig" id="zxfig-${i}"></div>`:""}
+    <div class="zxdyn" id="zxdyn-${i}"></div></div>`).join("");
+  R.forEach((r,i) => { const f = r.fig && window.LM_FIG && LM_FIG[r.fig]; if(f) f(document.getElementById("zxfig-"+i), i); });
+  let g = $("#zx-gate"); if(!g){ g = document.createElement("div"); g.id = "zx-gate"; h.parentNode.insertBefore(g, h); }
+  CLK = LM.ZxClock({sid:Z.sid || "s6", gate:g, area:h, rate:Z.rate || 1000,
+    get:() => { const z = S(); if(!z.clk || typeof z.clk !== "object") z.clk = {ms:0, started:false}; return z.clk; },
+    save:() => E.save(), finished:allDone, onRender:() => renderTotal(),
+    cost:() => R.reduce((o,r,i)=>{ const h = hours(get(i), i); o.h += h; o.eur += h*rate(i); return o; }, {h:0, eur:0})});
+  renderAll();
+}
+function renderRound(i){
+  const d = document.getElementById("zxdyn-"+i); if(!d) return;
+  const r = R[i], s = get(i) || st0(i), ch = !!s.ok, ok = s.ok || [], solved = s.h != null;
+  const cl = document.querySelector(`[data-zxclock="${i}"]`); if(cl) cl.innerHTML = clock(i);
+  const mark = k => ch && s.a[k]!=null && s.a[k]!=="" ? (ok[k] ? "ok" : "err") : "";
+  const qs = r.q.map((q,k) => {
+    const lab = `<b>${k+1} · ${q.q}</b>`;
+    if(q.type === "select") return `<div class="q">${lab}<select data-zx="${i}" data-zq="${k}" class="${mark(k)}" aria-label="${esc(q.k||q.q)} ${unit} ${i+1}"><option value="">– wählen –</option>${q.o.map(o=>`<option ${o===s.a[k]?"selected":""}>${o}</option>`).join("")}</select></div>`;
+    if(q.type === "num") return `<div class="q"><label for="zxn-${i}-${k}">${lab}</label><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" inputmode="decimal" autocomplete="off" id="zxn-${i}-${k}" data-zx="${i}" data-zq="${k}" data-zn="1" value="${esc(s.a[k]||"")}" class="numin ${mark(k)}"><span class="mono">${q.u||""}</span></div></div>`;
+    return `<div class="q">${lab}<div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt ${ch&&s.a[k]===j?(ok[k]?"ok":"err"):""}" data-zx="${i}" data-zq="${k}" data-zo="${j}" aria-pressed="${s.a[k]===j}">${o}</button>`).join("")}</div></div>`;
+  }).join("");
+  const n = r.q.length;
+  let fb = "";
+  if(ch){ const m = ok.filter(Boolean).length;
+    fb = m === n ? `<div class="fb ok"><b>Richtig, ${unit} ${i+1} ist erledigt.</b> ${Z.okText ? Z.okText(r, hours(s,i), de(hours(s,i)*rate(i))) : `${clockW}: ${hours(s,i)} h, ca. ${de(hours(s,i)*rate(i))} €.`} ${H["sol"+i] ? "" : "Unter „Lösung“ findest du den Lösungsweg und den Musterbericht."}</div>`
+      : `<div class="fb err"><b>${m} von ${n} Antworten stimmen.</b> ${!solved && s.pen && s.pen.length ? s.pen[s.pen.length-1]+" " : ""}Die rot markierten Antworten passen noch nicht. Nimm dir die Unterlagen noch einmal vor, korrigiere und prüfe erneut.</div>`; }
+  const sol = H["sol"+i] ? (s.checked ? `<div class="fb maybe"><b>Lösung</b><div>${r.s}</div><div style="margin-top:6px"><b>Musterbericht:</b> ${r.r}</div></div>` : `<div class="fb err small">Erst prüfen, dann ist die Lösung freigeschaltet.</div>`) : "";
+  d.innerHTML = `${r.clues.length?`<div><b>${Z.clueHead||"Indizien"}</b> <span class="small muted">(antippen zum Aufdecken, kostet Zeit)</span></div>
+    <div class="clues">${r.clues.map((c,j)=>s.c[j] ? `<div class="clue open"><span class="h">🔎 ${c.n}</span><span>${c.t}</span></div>` : `<button type="button" class="clue" data-zx="${i}" data-zc="${j}"><span class="h">🔒 ${c.n}</span><span class="small muted">${c.how} · +${c.h} h</span></button>`).join("")}</div>`:""}
+    ${qs}
+    <div class="row helpbar"><button class="btn" data-zxcheck="${i}">Prüfen</button><button class="btn secondary" data-zxtip="${i}">${H["tip"+i]?"Tipp ausblenden":(s.tip||solved?"Tipp":`Tipp · +${C.tip} h`)}</button><button class="btn secondary" data-zxsol="${i}" aria-disabled="${s.checked?"false":"true"}">${s.sol||solved?"Lösung":`Lösung · +${C.sol} h`}</button><span class="lock-msg small" id="zxlock-${i}" role="status"></span></div>
+    ${H["tip"+i]?`<div class="fb info small"><b>${Z.tipHead||"Tipp vom externen Gutachter"}:</b> ${r.h}</div>`:""}
+    ${fb}${sol}`;
+  const box = document.getElementById("zx-"+i); if(box) box.classList.toggle("solved", solved);
+}
+function fill(t, v){ return t.replace(/\{(\w+)\}/g, (m,k) => v[k] != null ? v[k] : m); }
+function renderTotal(){
+  const t = $("#zx-total"); if(!t) return;
+  const ss = R.map((r,i)=>get(i)), nd = ss.filter(done).length, ns = ss.filter(x=>x&&x.h!=null).length;
+  const rh = realH(), hrs = Math.round((ss.reduce((a,x,i)=>a+(done(x)?hours(x,i):0),0) + rh)*10)/10, eur = ss.reduce((a,x,i)=>a+(done(x)?hours(x,i)*rate(i):0),0) + rh*(Z.rate||1000);
+  let memo = "";
+  if(nd === R.length && Z.mail){ const M = Z.mail, lim = M.limits || [12,30];
+    const base = R.reduce((a,r)=>a+r.base,0), best = base + budget(), ex = Math.round(((hrs - rh - base) + Math.max(0, rh - budget()))*10)/10, own = ns === R.length;
+    const lv = ex===0 && own ? 0 : ex<=lim[0] && own ? 1 : ex<=lim[1] ? 2 : 3;
+    const vs = M.levels[lv], v = vs[(S().run||0) % vs.length];
+    let wi = 0, wx = -1; ss.forEach((x,i)=>{ const e = hours(x,i) - R[i].base; if(e > wx){ wx = e; wi = i; } });
+    const P = {h:String(hrs).replace(".", ","), min:CLK ? CLK.mmss()+" Min." : "", eur:de(eur), best, ex, n:R.length, wrong:ss.reduce((a,x)=>a+((x&&x.wrong)||0),0), worst:`${unit} ${wi+1} (${R[wi].t})`};
+    const ps = lv >= 2 || !own ? `<p class="small"><i>${M.ps || "PS: Natürlich nur Spaß. Mit „↺ Nochmal neu anfangen“ bekommen Sie eine zweite Chance. Zeigen Sie es uns."}</i></p>` : "";
+    const d = new Date(), dt = d.toLocaleDateString("de-DE") + ", " + d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+    memo = `<div class="mail" role="article" aria-label="E-Mail der Betriebsleitung">
+      <div class="mhead"><span>Von:</span><b>${M.from||"Betriebsleitung"}</b><span>An:</span><span>${M.to||"du"}</span><span>Datum:</span><span>${dt}</span><span>Betreff:</span><b>${fill(v.b,P)}</b></div>
+      <div class="mbody"><p>Sehr geehrte Kollegin, sehr geehrter Kollege,</p>${v.t.map(x=>`<p>${fill(x,P)}</p>`).join("")}<p>Mit freundlichen Grüßen<br>${M.sign||"Ihre Betriebsleitung"}</p>${ps}</div></div>`; }
+  /* noch offen? → Sprungknopf zum ersten offenen Fall */
+  let jump = ""; const oi = R.findIndex((r,i)=>!done(get(i)));
+  if(CLK && S().clk && S().clk.started && oi >= 0)
+    jump = `<div class="row" style="margin-top:8px"><button type="button" class="btn small" data-zxopen="${oi}">→ Zur noch offenen Aufgabe (${unit} ${oi+1})</button></div>`;
+  t.innerHTML = `<b>Bilanz:</b> ${nd} von ${R.length} erledigt${ns<nd?` (${ns} selbst gelöst)`:""} · Bearbeitungszeit ${CLK ? CLK.mmss() : "0:00"} Min. (= ${String(rh).replace(".", ",")} h) · ${Z.total||clockW+" gesamt"} ${String(hrs).replace(".", ",")} h · Produktionsausfall ca. ${de(eur)} €${memo}${jump}`;
+}
+let ask = false;
+function renderReset(){
+  const h = $("#zx-reset"); if(!h) return;
+  h.innerHTML = ask
+    ? `<span class="small"><b>Wirklich den ganzen Zusatz löschen?</b> Antworten, Rückfragen und Zeiten im Zusatz werden gelöscht. Die Stationen bleiben erhalten.</span><button type="button" class="btn" data-zxreset="yes">Ja, alles löschen</button><button type="button" class="btn secondary" data-zxreset="no">Abbrechen</button>`
+    : `<button type="button" class="btn secondary" data-zxreset="ask">↺ Nochmal neu anfangen</button>`;
+}
+function renderAll(){ R.forEach((r,i)=>renderRound(i)); renderTotal(); renderReset(); }
+
+/* ---------- Bedienung ---------- */
+function changed(i){ save(); renderRound(i); renderTotal(); if(CLK) CLK.render(); }
+document.addEventListener("click", e => {
+  const jo = e.target.closest("[data-zxopen]");
+  if(jo){ const i = +jo.dataset.zxopen;
+    if(CLK && !CLK.running && !allDone()){ const g = $("#zx-gate"); if(g) g.scrollIntoView({block:"start", behavior:"smooth"}); return; }
+    const el = document.getElementById("zx-"+i); if(el) el.scrollIntoView({block:"start", behavior:"smooth"});
+    return; }
+  const zr = e.target.closest("[data-zxreset]");
+  if(zr){ const k = zr.dataset.zxreset;
+    if(k === "yes"){ const z = S(); z.r = {}; z.run = (z.run||0) + 1; if(CLK) CLK.reset(); Object.keys(H).forEach(x => delete H[x]); save(); renderAll(); document.getElementById("zx-0")?.scrollIntoView({block:"start"}); }
+    ask = k === "ask"; renderReset(); return; }
+  if(!e.target.closest("#zx")) return;
+  const c = e.target.closest("[data-zc]"); if(c){ const i = +c.dataset.zx; st(i).c[+c.dataset.zc] = true; changed(i); return; }
+  const o = e.target.closest("[data-zo]"); if(o){ const i = +o.dataset.zx, s = st(i); s.a[+o.dataset.zq] = +o.dataset.zo; s.ok = null; changed(i); return; }
+  const tp = e.target.closest("[data-zxtip]"); if(tp){ const i = +tp.dataset.zxtip; H["tip"+i] = !H["tip"+i]; if(H["tip"+i] && !st(i).tip){ st(i).tip = true; save(); } renderRound(i); renderTotal(); return; }
+  const sb = e.target.closest("[data-zxsol]"); if(sb){ const i = +sb.dataset.zxsol, s = st(i);
+    if(!s.checked){ document.getElementById("zxlock-"+i).textContent = "Erst prüfen, dann ist die Lösung freigeschaltet."; return; }
+    H["sol"+i] = !H["sol"+i]; if(H["sol"+i] && !s.sol){ s.sol = true; save(); } renderRound(i); renderTotal(); return; }
+  const ck = e.target.closest("[data-zxcheck]"); if(ck){ const i = +ck.dataset.zxcheck, s = st(i), r = R[i];
+    if(s.a.some(v => v==null || v==="")){ document.getElementById("zxlock-"+i).textContent = `Erst alle ${r.q.length} Fragen beantworten.`; return; }
+    s.ok = r.q.map((q,k)=>okQ(q, s.a[k])); s.checked = true; s.tries = (s.tries||0) + 1;
+    if(s.h == null){ if(s.ok.every(Boolean)) s.h = hours(s, i);
+      else { const [ph, txt] = penalty(i, s.ok, s.a); s.wrong = (s.wrong||0) + 1; s.ph = (s.ph||0) + ph; (s.pen = s.pen||[]).push(txt); } }
+    changed(i); }
+});
+document.addEventListener("change", e => { const s = e.target.closest("#zx select[data-zx]"); if(!s) return; const i = +s.dataset.zx, x = st(i); x.a[+s.dataset.zq] = s.value || null; x.ok = null; changed(i); });
+document.addEventListener("input", e => {
+  const n = e.target.closest("#zx [data-zn]"); if(n){ const i = +n.dataset.zx, x = st(i); x.a[+n.dataset.zq] = n.value; if(x.ok){ x.ok = null; document.querySelectorAll(`#zxdyn-${i} .ok, #zxdyn-${i} .err`).forEach(q => q.classList.remove("ok","err")); } save(); }
+});
+document.addEventListener("lm-render", () => { ask = false; renderAll(); if(CLK){ CLK.pause(); CLK.render(); } });
+
+/* ---------- Schnittstelle für Engine (Fortschritt, Zusammenfassung) ---------- */
+window.LM_ZX = {
+  done: () => allDone(),
+  summary(){
+    const L = [], ss = R.map((r,i)=>get(i)), ttl = `ZUSATZ (freiwillig) – ${Z.name}`;
+    if(!ss.some(Boolean)) return ttl + ": nicht bearbeitet";
+    const rh = realH();
+    L.push(`${ttl}: ${ss.filter(x=>x&&x.h!=null).length}/${R.length} gelöst · Bearbeitungszeit ${CLK ? CLK.mmss() : "0:00"} Min. (= ${String(rh).replace(".", ",")} h) · ${Z.total||clockW+" gesamt"} ${String(Math.round((ss.reduce((a,x,i)=>a+(done(x)?hours(x,i):0),0) + rh)*10)/10).replace(".", ",")} h`);
+    R.forEach((r,i) => { const s = ss[i]; if(!s) return;
+      const mk = k => s.ok ? (s.ok[k] ? " ✓" : " ✗") : "";
+      L.push(`  ${unit} ${i+1} ${r.t}: ${s.h!=null ? `gelöst nach ${s.h} h (ca. ${de(s.h*rate(i))} €)` : s.checked ? `noch nicht gelöst, bisher ${hours(s,i)} h` : "nicht geprüft"} · Fehlentscheidungen ${s.wrong||0} · ${Z.clueHead||"Indizien"} ${s.c.filter(Boolean).length}/${r.clues.length} · Tipp ${s.tip?"ja":"nein"} · Lösung angesehen ${s.sol?"ja":"nein"}`);
+      L.push("     " + r.q.map((q,k)=>`${q.k||"Frage "+(k+1)}: ${ansTxt(q, s.a[k])}${mk(k)}`).join(" · ")); });
+    return L.join("\n");
+  }
+};
+/* erst nach dem ganzen Skript bauen: gfx_<u>.js (LM_FIG) wird nach zusatz.js eingebunden */
+queueMicrotask(() => { build(); E.renderTabs(); });
 })();
 
 /* ============================================================
@@ -1680,6 +2176,45 @@ document.querySelectorAll("[data-zelle]").forEach(host => {
   rng.addEventListener("input", draw); draw();
 });
 const ana = $("#ana-b"); if(ana) STAHL.widget(ana, ["C45E","39MnCrB6-2+QT","51CrV4","X2CrNiMoN17-13-3","X153CrMoV12","HS2-9-1-8"]);
+
+/* ---------- Zusatz: Handspektrometer (RFA) am Teil mit Etikett (LM_FIG["zx-rfa"]) ---------- */
+(window.LM_FIG = window.LM_FIG || {})["zx-rfa"] = function(host, i){
+  const r = U.zusatz.rounds[i], d = r.doc, ord = ["Cr","Ni","Mo","Mn","Si"];
+  host.innerHTML = `<div class="sim kop"><div class="rfa-fig"></div><div class="ctrl"><p class="small"><b>Handspektrometer (RFA).</b> Halte die Messpistole an das Teil und starte die Messung. Sie misst die Gehalte der Legierungselemente in Masseprozent.</p>
+    <div class="row"><button type="button" class="btn small" data-rfa>▶ Messen</button></div><div class="rfa-out" role="status"></div>
+    <p class="small muted">Kohlenstoff kann die Messpistole nicht messen (zu leichtes Element). Den C-Gehalt bestimmt das Labor mit dem Funkenspektrometer.</p></div></div>`;
+  const {svg, defs} = svgRoot(host.querySelector(".rfa-fig"), 420, 260, `Messpistole am Teil mit dem Etikett ${d.tag}`); svg.classList.add("big");
+  const st = lin(defs, MAT.steel, 0,0,0,1), sh = shadow(defs, 4, 4, .28);
+  const body = lin(defs, [[0,"#f6c945"],[.35,"#ffe9a3"],[.6,"#e6ad1c"],[1,"#9a7210"]], 0,0,0,1), grip = lin(defs, [[0,"#3b4148"],[.4,"#69727c"],[1,"#24282d"]], 0,0,1,0);
+  // Teil: Rundstab bzw. Rohr
+  svg.appendChild(el("rect",{x:20, y:168, width:380, height:46, rx:10, fill:st, filter:sh}));
+  svg.appendChild(el("ellipse",{cx:396, cy:191, rx:8, ry:23, fill:lin(defs, MAT.steelDark, 0,0,1,1)}));
+  svg.appendChild(el("line",{x1:30, y1:176, x2:390, y2:176, stroke:"#fff", "stroke-width":2, opacity:.6}));
+  // Etikett am Draht
+  svg.appendChild(el("path",{d:"M300,170 C300,150 318,146 322,130", fill:"none", stroke:"#555", "stroke-width":1.5}));
+  svg.appendChild(el("rect",{x:262, y:96, width:150, height:38, rx:4, fill:"#fffbe6", stroke:"#8a7a3a", filter:sh, transform:"rotate(-4 337 115)"}));
+  svg.appendChild(el("circle",{cx:322, cy:128, r:3, fill:"#8a7a3a"}));
+  svg.appendChild(el("text",{x:337, y:121, "text-anchor":"middle", class:"lbl", style:"fill:#1D1D1B;font-family:var(--mono)", transform:"rotate(-4 337 115)"},[d.tag]));
+  svg.appendChild(el("text",{x:337, y:88, "text-anchor":"middle", class:"lbl-s"},["Etikett"]));
+  // Messpistole
+  const g = el("g",{filter:sh}); svg.appendChild(g);
+  g.appendChild(el("path",{d:"M60,100 L90,100 L86,166 L64,166 Z", fill:"#2b3036"}));                       // Messfenster-Nase
+  g.appendChild(el("path",{d:"M40,40 L200,40 Q214,40 214,54 L214,92 Q214,104 200,104 L60,104 Q40,104 40,84 Z", fill:body, stroke:"#7c5b0c"}));
+  g.appendChild(el("path",{d:"M150,104 L184,104 L198,146 Q200,156 188,156 L172,156 Q162,156 160,146 Z", fill:grip, stroke:"#1b1f23"}));
+  g.appendChild(el("rect",{x:120, y:50, width:84, height:44, rx:5, fill:"#14202b", stroke:"#0b1218"}));
+  const scr = el("text",{x:162, y:78, "text-anchor":"middle", style:"fill:#7CFFB2;font-size:15px;font-family:var(--mono);font-weight:600"},["bereit"]); g.appendChild(scr);
+  g.appendChild(el("circle",{cx:75, cy:160, r:4, fill:"#C23A30"}));
+  const beam = el("g"); svg.appendChild(beam);
+  const out = host.querySelector(".rfa-out"), btn = host.querySelector("[data-rfa]");
+  const show = () => { const mx = Math.max(...ord.map(k=>d.el[k]||0), 1);
+    out.innerHTML = `<table class="rfa"><tr><th>Element</th><th>Gehalt</th><th></th></tr>${ord.map(k=>`<tr><td><b>${k}</b></td><td class="mono">${f1(d.el[k]||0, (d.el[k]||0)<1?2:1)} %</td><td style="width:45%"><span style="display:block;height:10px;border-radius:3px;background:var(--blue);width:${Math.max(2,(d.el[k]||0)/mx*100).toFixed(0)}%"></span></td></tr>`).join("")}<tr><td><b>C</b></td><td colspan="2" class="small muted">nicht messbar</td></tr><tr><td><b>Fe</b></td><td colspan="2" class="small muted">Rest</td></tr></table>`; scr.textContent = "fertig ✓"; };
+  let busy = false;
+  btn.addEventListener("click", () => { if(busy) return; busy = true; out.innerHTML = ""; let t0 = 0;
+    const step = ts => { t0 = t0 || ts; const p = Math.min(1, (ts-t0)/2200); scr.textContent = `${Math.round(p*100)} %`;
+      beam.innerHTML = ""; for(let k=0;k<3;k++){ beam.appendChild(el("circle",{cx:75, cy:168, r:4+((p*40+k*6)%14), fill:"none", stroke:"#C23A30", "stroke-width":1.5, opacity:.5})); }
+      if(p < 1) requestAnimationFrame(step); else { beam.innerHTML = ""; busy = false; show(); } };
+    requestAnimationFrame(step); });
+};
 })();
 
 /* ============ Musterbeispiele LE 1.1.2b ============ */

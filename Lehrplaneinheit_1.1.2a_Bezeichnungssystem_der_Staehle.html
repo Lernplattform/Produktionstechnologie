@@ -217,6 +217,9 @@ svg.gfx .ring{fill:var(--surface); stroke:var(--blue); stroke-width:2}
 svg.gfx .ringtxt{font-size:13px; font-weight:700; fill:var(--blue); text-anchor:middle; dominant-baseline:central; pointer-events:none}
 .sim{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr); gap:16px; align-items:start}
 @media (max-width:760px){ .sim{grid-template-columns:1fr} }
+.sim.wide{grid-template-columns:1fr}
+.sim.wide .ctrl{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px 20px; align-items:start}
+.sim.wide .ctrl .readout, .sim.wide .ctrl > p{grid-column:1/-1}
 .ctrl{display:flex; flex-direction:column; gap:12px}
 .ctrl label{font-size:14px; display:flex; flex-direction:column; gap:4px}
 .ctrl input[type=range]{width:100%; accent-color:var(--blue)}
@@ -276,6 +279,13 @@ body.lm-gated .site-head, body.lm-gated header.top, body.lm-gated main, body.lm-
 .site-inner .lm-back{margin-left:auto; flex:none; font-size:14px; font-weight:600; color:var(--blue); text-decoration:none; border:1px solid var(--blue); border-radius:999px; padding:5px 12px; white-space:nowrap}
 .site-inner .lm-back:hover{background:var(--blue-soft)}
 @media print{ .lm-back{display:none} }
+/* Zusatz-Uhr (LM.ZxClock) */
+.zxgate{display:flex; flex-direction:column; gap:10px; align-items:flex-start; padding:16px 18px; border:2px dashed var(--blue); border-radius:10px; background:var(--surface)}
+.zxgate p{margin:0}
+.zxclock-float{position:fixed; right:16px; top:40%; z-index:50; display:flex; flex-direction:column; gap:4px; align-items:flex-end; padding:10px 14px; border-radius:10px; background:var(--surface); border:1px solid var(--border); box-shadow:0 4px 16px rgba(0,0,0,.18); font-size:14px}
+.zxclock-float .t{font-family:var(--mono); font-size:22px; font-weight:600; color:var(--ink)}
+@media (max-width:1100px){ .zxclock-float{top:auto; bottom:0; left:0; right:0; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 14px; border-radius:10px 10px 0 0; padding:8px 12px} .zxclock-float .t{font-size:18px} }
+@media (max-width:1100px){ body.zx-running{padding-bottom:64px} }
 
 /* Engine-Bausteine */
 .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px}
@@ -351,6 +361,68 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
 .fbox.fl{background:color-mix(in srgb, var(--blue) 9%, transparent); border-color:var(--blue)} .fbox.fl .fcap{color:var(--blue)}
 .fbox.dp{background:color-mix(in srgb, var(--vap) 10%, transparent); border-color:var(--vap)} .fbox.dp .fcap{color:var(--vap)}
 .fx{color:var(--blue)} .fy{color:var(--vap)}
+
+/* Grafik beschriften (Typ label) */
+.lblwrap{display:grid; grid-template-columns:minmax(0,440px) minmax(220px,1fr); gap:16px; align-items:start; margin-top:6px}
+@media (max-width:760px){ .lblwrap{grid-template-columns:1fr} }
+.lblfig{position:relative}
+.lblfig .pin{position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%; border:2.4px dashed var(--blue); background:var(--surface); color:var(--blue); font:inherit; font-size:14px; font-weight:800; cursor:pointer; padding:0; box-shadow:0 1px 4px #0004}
+.lblfig .pin.filled{border-style:solid; background:var(--blue); color:var(--bg)}
+.lblfig .pin.ok{background:var(--ok); border-color:var(--ok); color:var(--bg)}
+.lblfig .pin.err{background:var(--err); border-color:var(--err); color:var(--bg)}
+.lblside{display:flex; flex-direction:column; gap:12px}
+.bank.side{margin:0}
+.bank .chip .pn{display:inline-flex; width:22px; height:22px; border-radius:50%; border:1.6px solid currentColor; font-weight:800; font-size:12px; align-items:center; justify-content:center; margin-right:6px; flex:none}
+.bank .chip{display:inline-flex; align-items:center}
+.bank .chip.used{opacity:.6}
+/* Zusatz (freiwillig): Transfer mit Spielelement – Baukasten zusatz.js */
+.zx{display:flex; flex-direction:column; gap:12px; padding:18px; border:1px solid var(--border); border-left:6px solid var(--blue); border-radius:10px; background:var(--surface)}
+.zx.solved{border-left-color:var(--ok)}
+.zx .head{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline}
+.zx .head h3{margin:0}
+.zx .num{font-family:var(--mono); color:var(--rust); font-weight:500}
+.zx .clock{margin-left:auto; font-family:var(--mono); font-size:14px; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--err); color:var(--err); white-space:nowrap}
+.zx .clock.ok{border-color:var(--ok); color:var(--ok)}
+#zx-total .mail{margin-top:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.12); overflow:hidden; font-family:var(--sans)}
+#zx-total .mhead{display:grid; grid-template-columns:max-content 1fr; gap:2px 12px; padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--border); font-size:14px}
+#zx-total .mhead > span:nth-child(odd){color:var(--muted)}
+#zx-total .mbody{padding:12px 16px}
+#zx-total .mbody p{margin:0 0 10px}
+.zx .meldung{border-left:4px solid var(--muted); background:var(--bg); padding:10px 14px; border-radius:6px; font-size:15px}
+.zx .meldung > b:first-child{display:block; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px}
+.zx .zxfig svg{max-width:440px}
+.zx .clues{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px}
+.zx .clue{font:inherit; text-align:left; display:flex; flex-direction:column; gap:4px; padding:10px 12px; border:2px dashed var(--line); border-radius:8px; background:var(--surface); color:var(--ink); cursor:pointer; min-height:64px}
+.zx .clue .h{font-weight:700}
+.zx .clue.open{border-style:solid; border-color:var(--blue); background:var(--blue-soft); cursor:default}
+.zx .q{display:flex; flex-direction:column; gap:6px}
+.zx .q > b{font-size:15px}
+.zx .opts{display:flex; flex-direction:column; gap:6px}
+.zx .opt[aria-pressed="true"]{border-color:var(--blue); background:var(--blue-soft); font-weight:600}
+.zx .opt.ok{background:var(--ok-soft); border-color:var(--ok)}
+.zx .opt.err{background:var(--err-soft); border-color:var(--err)}
+.zx select.ok{border-color:var(--ok); background:var(--ok-soft)}
+.zx select.err{border-color:var(--err); background:var(--err-soft)}
+.zx .tl{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.zx .tl input{flex:1; min-width:160px}
+@media (max-width:560px){ .zx{padding:12px 10px} .zx .sim .ctrl{padding:0} }
+@media (max-width:560px){ .zx .clock{white-space:normal; margin-left:0; border-radius:8px} }
+.zx .doc{background:var(--surface); border:1px solid var(--border); border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,.10); padding:10px 14px; font-size:15px}
+.zx .doc h4{margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted)}
+.zx .doc table{border-collapse:collapse; width:100%; min-width:0}
+.zx .doc td{padding:3px 8px 3px 0; vertical-align:top; border-bottom:1px dotted var(--border)}
+.zx .doc td:first-child{color:var(--muted); white-space:nowrap; width:1%}
+.zx .docs{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px}
+.zx .zxfig{display:flex; flex-direction:column; gap:10px}
+.zx .head [data-zxclock]{margin-left:auto}
+.zx .head [data-zxclock] .clock{margin-left:0}
+@media (max-width:560px){ .zx .head [data-zxclock]{margin-left:0} }
+.zx svg.gfx.big .lbl-s{font-size:15px}
+.zx svg.gfx.big .lbl{font-size:16px}
+.zx table.rfa{min-width:0; width:100%; margin-top:8px}
+.zx table.rfa td,.zx table.rfa th{padding:3px 6px}
+.zx table.rfa td.mono{white-space:nowrap}
+.zx{scroll-margin-top:90px}
 </style>
 <div class="site-head">
   <div class="site-inner">
@@ -457,7 +529,7 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
   <p class="lead">Die Zahl im Kurznamen ist ein Messwert aus dem Zugversuch. Hier siehst du, wie er entsteht.</p>
   <div class="figure">
     <p class="tag" style="color:var(--blue)">Simulation · Zugversuch</p>
-    <div class="sim"><div id="fig-zug"></div><div class="ctrl" id="ctrl-zug"></div></div>
+    <div class="sim wide"><div id="fig-zug"></div><div class="ctrl" id="ctrl-zug"></div></div>
     <p class="question">Spiele den Versuch für alle drei Stähle ab. Bei welchem Stahl ist Re am größten? Welcher dehnt sich bis zum Bruch am wenigsten?</p>
   </div>
   <div class="input">
@@ -505,7 +577,7 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
   </div>
   <div class="figure">
     <p class="tag" style="color:var(--blue)">Simulation · Kerbschlagbiegeversuch</p>
-    <div class="sim"><div id="fig-kerb"></div><div class="ctrl" id="ctrl-kerb"></div></div>
+    <div class="sim wide"><div id="fig-kerb"></div><div class="ctrl" id="ctrl-kerb"></div></div>
     <p class="question">Prüfe S235JR bei +20 °C und bei −20 °C. Was ändert sich am Bruch? Welcher der drei Stähle wäre für eine Stahlkonstruktion im Winter geeignet?</p>
   </div>
   <div id="ex-a3"></div>
@@ -548,7 +620,52 @@ input.err{border-color:var(--err)!important; background:var(--err-soft)}
     <label for="frage">Was ist noch unklar? Deine Frage für den Unterricht:</label>
     <textarea id="frage" data-field data-label="Offene Frage"></textarea>
   </div>
+  <div class="stepbox" id="s6-teaser">
+    <h2><span class="no">★</span>Schon fertig? Zusatz: Wareneingang in der Revision</h2>
+    <p>Freiwillig und nicht Teil der 90 Minuten: Die Anlage steht zur Revision, und vier Lieferungen warten auf deine Prüfung. Du liest Lieferschein und Prüfzeugnis, rechnest die Streckgrenze selbst nach und entscheidest: freigeben oder sperren? Dein Stand wird wie bei allen Aufgaben gespeichert.</p>
+    <div class="row"><button type="button" class="btn secondary" data-go="s6">Zum Wareneingang →</button></div>
+  </div>
   <div id="merke"></div>
+</section>
+
+<!-- ZUSATZ (freiwillig, außerhalb der 90 Min.) – Baukasten zusatz.js, Daten in U.zusatz -->
+<section class="station" id="s6" data-title="★ Zusatz" data-zusatz>
+  <p class="eyebrow">Zusatz · freiwillig · nicht Teil der 90 Min.</p>
+  <h1>Wareneingang in der Revision: freigeben oder sperren?</h1>
+  <details class="glossar"><summary>📖 Begriffe dieser Station <span class="small muted">(antippen zum Aufklappen)</span></summary>
+  <dl>
+    <dt>Revision</dt><dd>Geplanter Stillstand der Anlage, meist einmal im Jahr. Bauteile werden geprüft, gewartet und ersetzt. Jede Stunde länger kostet Produktion.</dd>
+    <dt>Wareneingangsprüfung</dt><dd>Kontrolle jeder Lieferung, bevor sie verbaut werden darf: Stimmt der Werkstoff mit der Bestellung überein, und ist er nachgewiesen?</dd>
+    <dt>Bestellanforderung</dt><dd>Hier steht, was bestellt wurde und wofür: Bauteil, Werkstoff, Betriebsbedingungen.</dd>
+    <dt>Lieferschein</dt><dd>Papier, das mit der Lieferung kommt. Darauf steht, was tatsächlich geliefert wurde.</dd>
+    <dt>Abnahmeprüfzeugnis 3.1</dt><dd>Bescheinigung des Herstellers mit Messwerten aus der eigenen Prüfung dieser Schmelze, z. B. aus dem Zugversuch und dem Kerbschlagbiegeversuch.</dd>
+    <dt>Schmelze</dt><dd>Eine Charge Stahl aus demselben Ofen. Die Nummer verbindet das Bauteil mit seinem Zeugnis.</dd>
+    <dt>Kraft-Verlängerungs-Diagramm</dt><dd>Messkurve aus dem Zugversuch: Kraft F in kN über der Verlängerung ΔL der Probe in mm. Daraus berechnet man R<sub>e</sub> und R<sub>m</sub>.</dd>
+    <dt>Freigeben / Sperren</dt><dd>Freigegebenes Material darf verbaut werden. Gesperrtes Material wird gekennzeichnet und nicht verwendet, bis geklärt ist, was damit passiert.</dd>
+    <dt>Sachverständiger</dt><dd>Unabhängiger Prüfer (z. B. vom TÜV), der Druckgeräte vor dem Anfahren abnimmt. Findet er falsches Material, muss es wieder heraus.</dd>
+    <dt>Druckgerät</dt><dd>Behälter oder Rohrleitung mit Überdruck, z. B. eine Dampfleitung. Dafür sind geprüfte Druckbehälterstähle (P) vorgeschrieben.</dd>
+    <dt>Eilnachbestellung</dt><dd>Nachbestellung mit Expresslieferung. Teuer, und die Anlage wartet trotzdem.</dd>
+  </dl></details>
+  <p class="lead">Bisher hast du Kurznamen entschlüsselt und gebildet. Im Betrieb kommt beides zusammen, wenn eine Lieferung eintrifft: Passt das, was auf dem Lieferschein steht, zu dem, was bestellt wurde? Und hält der Stahl, was sein Kurzname verspricht? Vielleicht kennst du die Wareneingangsprüfung aus deiner eigenen Firma.</p>
+  <div class="input">
+    <p class="tag">So funktioniert der Wareneingang</p>
+    <ol>
+      <li><b>Lies die Bestellanforderung</b> und vergleiche sie mit dem <b>Lieferschein</b>, Symbol für Symbol. Die Übersichtstabelle hilft dir (<b>📋 Tabelle</b> rechts oben).</li>
+      <li><b>Rechne nach:</b> Auf dem Prüfzeugnis ist die Streckgrenze unleserlich. Lies F<sub>e</sub> im Kraft-Verlängerungs-Diagramm ab und berechne R<sub>e</sub> wie in Station 2. Runde auf ganze N/mm².</li>
+      <li><b>Rückfragen</b> (freiwillig): Betrieb, Werkstoffprüfer, Hersteller.</li>
+      <li><b>Entscheiden:</b> Verwendungszweck, Streckgrenze und deine Entscheidung (freigeben oder sperren, mit Grund).</li>
+    </ol>
+    <div class="fb info small"><b>Die Uhr läuft:</b> Die Anlage soll Montag um 6:00 Uhr wieder anfahren. Jede Lieferung kostet 1 h für die Eingangsprüfung. Rückfragen kosten zusätzlich Zeit (+1 bis +3 h), ebenso der Tipp vom Werkstoffprüfer (+4 h). Eine falsche Entscheidung kostet mehr: <b>falsch gesperrt</b> heißt Eilnachbestellung (+10 h), <b>falsch freigegeben</b> heißt, der Sachverständige findet den Fehler bei der Abnahme und das Teil muss wieder heraus (+24 h). Stimmt nur die Begründung oder ein Wert nicht, gibt der Werkstoffprüfer den Vorgang zurück (+4 h). Wer die Lösung öffnet, bevor alles stimmt, übergibt an den Werkstoffprüfer (+12 h). Zusätzlich zählt ab „Los geht’s“ die <b>echte Zeit</b>: Jede Minute zählt wie 1 h. Für den Bestwert löst du alle Fälle ohne Hilfen in höchstens 20 Minuten. Die Kosten je Stunde sind Beispielwerte. Für die Note zählt das alles nicht.</div>
+  </div>
+  <div class="task">
+    <p class="tag">Zusatz · Fallanalyse</p>
+    <h2>Vier Lieferungen für die Revision</h2>
+    <p class="muted small">Bearbeite die Lieferungen in beliebiger Reihenfolge. Die Lösung lässt sich öffnen, sobald du einmal geprüft hast.</p>
+    <div id="zx" style="display:flex;flex-direction:column;gap:18px"></div>
+    <div id="zx-total" class="fb info" style="margin-top:14px"></div>
+    <div class="row" id="zx-reset"></div>
+    <div class="row"><button class="btn secondary" data-go="s5">← Zurück zu Station 5</button></div>
+  </div>
 </section>
 
 </main>
@@ -984,7 +1101,66 @@ function crosshair(svg, o){
   hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show); hit.addEventListener("pointerleave", () => { g.innerHTML = ""; });
 }
 
-return { SaveKit, Steps, Merke, G:{el, lin, rad, shadow, MAT, svgRoot, uid, reduced, anim, arrowDefs, crosshair}, esc, MARK };
+
+/* ============================================================
+   Zusatz-Uhr: echte Bearbeitungszeit für den freiwilligen Zusatz (zusatz.js und 1.1.1)
+   o = {sid: Station, gate: Element (Startfeld), area: Element (Fälle, eingeklappt bis „Los geht's“),
+        get: () => Zustand {ms, started} (wird im Speicherstand gesichert), save: voll => …,
+        finished: () => bool (alle Fälle gelöst → Uhr steht), paused: () => bool (Uhr kurz angehalten, z. B. Bericht nach dem Befund),
+        cost: () => {h, eur} bisherige Spielkosten ohne echte Zeit, onRender: nach Start/Pause/Stopp (z. B. Bilanz neu), rate: €/h für die echte Zeit, perMin: Spielstunden je echter Minute (1)}
+   Pause automatisch, wenn die Station verlassen, der Tab gewechselt oder die Seite geschlossen wird. Danach „▶ Weiter“.
+   ============================================================ */
+function ZxClock(o){
+  const perMin = o.perMin || 1;
+  let running = false, last = 0, saveAcc = 0, fl = null;
+  const st = () => { const c = o.get(); if(typeof c.ms !== "number") c.ms = 0; return c; };
+  const mmss = ms => { const t = Math.floor(ms/1000); return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`; };
+  const realH = () => Math.round(st().ms/60000*perMin*10)/10;
+  const fmtH = h => String(h).replace(".", ",");
+  const de = x => Math.round(x).toLocaleString("de-DE");
+  function float(){
+    if(!fl){ fl = document.createElement("div"); fl.className = "zxclock-float"; fl.setAttribute("role","status");
+      fl.innerHTML = `<span class="t"></span><span class="c"></span><span class="small p"></span><button type="button" class="btn small secondary" data-zxpause>⏸ Pause</button>`;
+      document.body.appendChild(fl); fl.addEventListener("click", e => { if(e.target.closest("[data-zxpause]")) pause(); }); }
+    const c = o.cost ? o.cost() : {h:0, eur:0}, rh = realH(), p = o.paused && o.paused();
+    fl.hidden = !running; document.body.classList.toggle("zx-running", running);
+    fl.querySelector(".t").textContent = `⏱ ${mmss(st().ms)}`;
+    fl.querySelector(".c").textContent = `${fmtH(Math.round((c.h + rh)*10)/10)} h · ${de(c.eur + rh*(o.rate||0))} €`;
+    fl.querySelector(".p").textContent = p ? "⏸ Bericht: Uhr steht" : "";
+  }
+  function gate(){
+    const c = st(), g = o.gate; if(!g) return;
+    const fin = o.finished();
+    if(fin){ g.innerHTML = c.started ? `<p class="small muted">⏱ Bearbeitungszeit ${mmss(c.ms)} Min. (Uhr gestoppt, alle Fälle gelöst)</p>` : ""; }
+    else if(!c.started) g.innerHTML = `<div class="zxgate"><p><b>Bereit?</b> Mit dem Klick klappen die Fälle auf, und die Uhr startet. Jede echte Minute zählt wie ${perMin === 1 ? "eine Stunde" : perMin + " Stunden"} Stillstand, zusätzlich zu den Kosten für Hilfen und Fehler. Für deinen Bericht nach dem richtigen Befund steht die Uhr.</p><button type="button" class="btn" data-zxgo>▶ Los geht’s</button></div>`;
+    else if(!running) g.innerHTML = `<div class="zxgate"><p><b>Pause.</b> Bisherige Zeit: ${mmss(c.ms)} Min. Die Fälle sind eingeklappt, solange die Uhr steht.</p><button type="button" class="btn" data-zxgo>▶ Weiter</button></div>`;
+    else g.innerHTML = `<p class="small muted">⏱ Die Uhr läuft (Anzeige rechts bzw. unten). <button type="button" class="linkbtn" data-zxpause>Pause machen</button></p>`;
+    if(o.area) o.area.hidden = !fin && !running;
+  }
+  function tick(){
+    const now = performance.now(), dt = last ? now - last : 0; last = now;
+    if(!running) return;
+    const sec = document.getElementById(o.sid);
+    if(document.hidden || (sec && sec.hidden)){ pause(); return; }
+    if(o.finished()){ running = false; o.save(true); render(); return; }
+    if(!(o.paused && o.paused())){ st().ms += dt; saveAcc += dt; }
+    if(saveAcc > 20000){ saveAcc = 0; o.save(false); }
+    float();
+    const g = o.gate && o.gate.querySelector(".zxgate"); if(g) gate();
+  }
+  function start(){ const c = st(); c.started = true; running = true; last = performance.now(); o.save(false); render(); }
+  function pause(){ if(!running) return; running = false; o.save(false); render(); }
+  function render(){ gate(); float(); if(o.onRender) o.onRender(); }
+  o.gate && o.gate.addEventListener("click", e => { if(e.target.closest("[data-zxgo]")) start(); if(e.target.closest("[data-zxpause]")) pause(); });
+  document.addEventListener("visibilitychange", () => { if(document.hidden) pause(); });
+  window.addEventListener("pagehide", () => pause());
+  setInterval(tick, 500);
+  render();
+  return { render, pause, reset(){ running = false; const c = st(); c.ms = 0; c.started = false; render(); },
+    get running(){ return running; }, minutes: () => st().ms/60000, hours: realH, mmss: () => mmss(st().ms) };
+}
+
+return { SaveKit, Steps, Merke, ZxClock, G:{el, lin, rad, shadow, MAT, svgRoot, uid, reduced, anim, arrowDefs, crosshair}, esc, MARK };
 })();
 
 </script>
@@ -1016,6 +1192,121 @@ const U = {
   problem:{
     hint:"Gliedere in drei Schritte: (1) Was sagt der Kennbuchstabe S, was sagt P? (2) Was bedeutet die Zahl, und bei welcher Temperatur gilt sie? (3) Was bedeuten G und H im Kurznamen P265GH? Denk an Fall 4 in Station 4.",
     sol:"Nein, das Blech darf nicht eingebaut werden. <b>S</b>355J2+N ist ein Stahl für den <b>Stahlbau</b>, P265GH ein Stahl für <b>Druckbehälter</b>. Die Zahl 355 ist die Mindeststreckgrenze bei Raumtemperatur. Für 190 °C garantiert ein S-Stahl keine Werte. Das <b>H</b> in P265GH steht für Hochtemperatur: Für diesen Stahl sind die Festigkeitswerte auch bei erhöhter Temperatur festgelegt und geprüft. Eine höhere Zahl im Kurznamen heißt also nicht automatisch „besser“. Entscheidend sind Kennbuchstabe (Verwendungszweck) und Zusatzsymbole. Außerdem muss ein Druckbehälter mit dem geprüften, dokumentierten Werkstoff aus der Zeichnung gebaut werden."
+  },
+  zusatz:{
+    name:"Wareneingang in der Revision", plan:"Vier Lieferungen prüfen: Kurzname, Prüfzeugnis, freigeben oder sperren",
+    unit:"Lieferung", clock:"Verzögerung", solved:"erledigt", total:"Verzögerung des Anfahrens", rate:2500,
+    costs:{tip:4, sol:12}, mlabel:"Bestellanforderung", clueHead:"Rückfragen", tipHead:"Tipp vom Werkstoffprüfer",
+    okText:(r,h,eur)=>`Die Lieferung ist abgehakt. Verzögerung durch diese Lieferung: ${h} h, ca. ${eur} €.`,
+    /* Fehlentscheidung: falsch freigegeben → TÜV findet es (+24 h), falsch gesperrt → Eilnachbestellung (+10 h), sonst Vorgang zurück (+4 h) */
+    wrong:(r, ok, a) => { const pick = r.q[2].o[a[2]], rel = /^Freigeben/.test(pick), must = /^Freigeben/.test(r.q[2].o[r.q[2].a]);
+      if(!ok[2] && rel && !must) return [24, "Fehlentscheidung: Du hast freigegeben. Der Sachverständige findet den Fehler bei der Abnahme, das Bauteil muss wieder ausgebaut werden: +24 h."];
+      if(!ok[2] && !rel && must) return [10, "Fehlentscheidung: Du hast gesperrt, obwohl die Lieferung in Ordnung war. Eilnachbestellung und Wartezeit: +10 h."];
+      return [4, "Der Werkstoffprüfer gibt den Vorgang zurück, weil die Angaben nicht stimmen: +4 h."]; },
+    mail:{from:"Betriebsleitung", to:"Wareneingangsprüfung (du)", limits:[8,24], levels:[
+      [{b:"Beförderung zur Leitung Werkstofftechnik", t:[
+         "vier Lieferungen, vier richtige Entscheidungen, keine einzige Rückfrage. Die Eingangsprüfung hat genau die geplanten {h} h gedauert, und die Anlage ist pünktlich am Montag um 6:00 Uhr angefahren.",
+         "Sie leiten ab sofort die Werkstofftechnik. Dazu gibt es 60 Tage Urlaub im Jahr und den doppelten Schichtzuschlag, rückwirkend bis zu Ihrem ersten Arbeitstag.",
+         "Der Einkauf möchte wissen, ob Sie künftig auch die Bestellungen schreiben. Ich habe gesagt, Sie überlegen es sich im Urlaub."]},
+       {b:"Beförderung (und eine Bitte vom Sachverständigen)", t:[
+         "der Sachverständige hat bei der Abnahme nichts gefunden. Gar nichts. Er hat sich das schriftlich geben lassen. Verzögerung durch den Wareneingang: {h} h.",
+         "Sie sind hiermit zur Leitung Werkstofftechnik befördert, mit 60 Tagen Urlaub im Jahr und doppeltem Schichtzuschlag.",
+         "Der Sachverständige bittet um Ihre Telefonnummer. Er möchte wissen, wie Sie das machen."]}],
+      [{b:"Sonderurlaub und Lob vom Sachverständigen", t:[
+         "gute Arbeit im Wareneingang. Ein paar Rückfragen waren dabei, aber keine einzige Fehlentscheidung. Verzögerung des Anfahrens {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h).",
+         "Dafür gibt es drei Tage Sonderurlaub und einen Platz in der ersten Reihe bei der nächsten Betriebsversammlung.",
+         "Für die Beförderung fehlt nur noch ein Stück: alles selbst sehen, ohne nachzufragen. Nächstes Jahr ist wieder Revision."]},
+       {b:"Danke für die saubere Prüfung", t:[
+         "die Revision ist abgeschlossen, und an Ihren Lieferungen lag es nicht, dass das Anfahren gedauert hat. Verzögerung {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h).",
+         "Der Schichtzuschlag wird erhöht. Der Kantinengutschein für Donnerstag (Schnitzel) liegt in Ihrem Postfach.",
+         "Ein bisschen schneller ginge es noch: Die teuerste Rückfrage gab es bei {worst}."]}],
+      [{b:"Gesprächstermin Montag, 7:00 Uhr", t:[
+         "die Anlage läuft, aber deutlich später als geplant. Verzögerung des Anfahrens {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h). Fehlentscheidungen: {wrong}.",
+         "Das Controlling hat die Zahlen ausgedruckt und an die Kaffeemaschine gehängt. Bitte kommen Sie Montag um 7:00 Uhr in mein Büro. Am meisten Zeit hat {worst} gekostet.",
+         "Bringen Sie bitte die Übersichtstabelle der Stahlbezeichnungen mit. Und Kaffee."]},
+       {b:"Rückfrage zu Ihrer Revisionswoche", t:[
+         "wir mussten den Anfahrtermin zweimal verschieben. Verzögerung {h} h, Produktionsausfall ca. {eur} € (Bestwert {best} h). Fehlentscheidungen: {wrong}.",
+         "Der Einkauf fragt, warum er am Wochenende eine Eilnachbestellung aufgeben musste, und der Sachverständige fragt, warum er zweimal kommen musste. Besonders lange hat {worst} gedauert.",
+         "Ich schlage ein Gespräch am Montag um 7:00 Uhr vor. Ihr Name steht auf einem gelben Post-it an meinem Bildschirm. Noch gelb."]}],
+      [{b:"Kündigung (fristlos, aber herzlich)", t:[
+         "nach Durchsicht Ihrer Entscheidungen muss ich Ihnen mitteilen, dass wir Sie im Wareneingang nicht mehr benötigen. Verzögerung des Anfahrens {h} h, Produktionsausfall ca. {eur} €, Fehlentscheidungen: {wrong}.",
+         "Die Personalabteilung prüft, ob Sie im Lager als Regalbrett eingesetzt werden können. Erste Rückmeldung: Man würde Sie gern vorher selbst prüfen, mit Zeugnis.",
+         "Ihren Spind räumt der Sachverständige. Er ist wegen {worst} ohnehin noch im Haus."]},
+       {b:"Neue Aufgabe für Sie (fristlos, aber herzlich)", t:[
+         "die Anlage stand {h} h länger als geplant, Produktionsausfall ca. {eur} €. Am teuersten war {worst}. Im Wareneingang trennen wir uns deshalb von Ihnen.",
+         "Im Lager wird ein Regalbrett frei. Es ist aus S235JR, also nur bei +20 °C geprüft, aber das Lager ist ja beheizt.",
+         "Der Einkauf lässt ausrichten: Er hätte Sie gern ohne Zeugnis zurückgeschickt, aber Sie waren nicht bestellt."]}]
+    ]},
+    rounds:[
+      {t:"Träger für die neue Rohrbrücke", ort:"Rohrbrücke zum Tanklager, im Freien, geschweißte Konstruktion", base:1,
+       m:"Bestellt: <b class='mono'>S355J2</b>. Träger für die Rohrbrücke im Freien, geschweißt. Im Winter bis −20 °C.",
+       doc:{ls:"S355JR", charge:"7Z-4411", d0:10, Fe:29.3, Fm:42.0, A:24, kv:"52 J bei +20 °C"},
+       fig:"zx-zeugnis",
+       clues:[{n:"Betrieb anrufen", how:"Betriebsingenieur fragen", h:1, t:"„Letzten Januar haben wir an der Rohrbrücke −18 °C gemessen. Die Träger hängen voll mit Rohren, da darf nichts spröde brechen.“"},
+              {n:"Werkstoffprüfer", how:"Prüfzeugnis besprechen", h:2, t:"„Die Kerbschlagprobe wurde nur bei Raumtemperatur geprüft. Bei −20 °C gibt es keinen Wert im Zeugnis.“"},
+              {n:"Hersteller", how:"Datenblatt anfordern", h:3, t:"S355JR: Mindeststreckgrenze 355 N/mm², Kerbschlagarbeit mindestens 27 J bei +20 °C. S355J2: 27 J bei −20 °C."}],
+       q:[{type:"select", k:"Verwendungszweck", q:"Wofür ist der gelieferte Stahl laut Kennbuchstabe gedacht?", o:["Stahlbau","Maschinenbau","Druckbehälter","Leitungsrohre","Betonstahl","Spannstahl","Schienen"], a:"Stahlbau"},
+          {type:"num", k:"Re", q:"Streckgrenze laut Prüfzeugnis: $R_e$ =", u:"N/mm²", a:373, tol:6},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:2, o:[
+            "Freigeben: Kennbuchstabe S und Zahl 355 stimmen, und das Zeugnis zeigt sogar mehr als 355 N/mm².",
+            "Sperren: Die Streckgrenze im Zeugnis liegt unter 355 N/mm², der Stahl ist zu weich für die Last.",
+            "Sperren: JR heißt 27 J nur bei +20 °C. Bei −20 °C ist die Zähigkeit nicht nachgewiesen.",
+            "Freigeben: JR ist die höchste Gütegruppe, deshalb ist der Stahl auch im Winter zäh genug."]}],
+       h:"Lies den Lieferschein Symbol für Symbol und vergleiche mit der Bestellung. Zahl und Kennbuchstabe stimmen. Was bedeuten J2 und JR? Für die Streckgrenze: Kraft an der Spitze am Ende der Geraden ablesen, durch $S_0$ teilen.",
+       s:"<b>Verwendungszweck:</b> S = Stahlbau. <b>Streckgrenze:</b> $S_0$ = π · (10 mm)² / 4 = 78,54 mm², $R_e$ = 29 300 N / 78,54 mm² ≈ <b>373 N/mm²</b>, also über 355 N/mm². <b>Entscheidung: sperren.</b> Bestellt war J2 (27 J bei −20 °C), geliefert JR (27 J bei +20 °C). Das Zeugnis weist die Zähigkeit nur bei Raumtemperatur nach. Bei −18 °C im Winter kann ein JR-Stahl verspröden, ein Träger voller Rohre darf aber nicht spröde brechen. Die hohe Streckgrenze hilft dabei nicht.",
+       r:"Geliefert S355JR statt bestellt S355J2. Re laut Zeugnis 373 N/mm² (in Ordnung), aber Kerbschlagarbeit nur bei +20 °C nachgewiesen statt bei −20 °C. Lieferung gesperrt, S355J2 nachbestellen."},
+      {t:"Ersatzrohr für die Heizdampfleitung", ort:"Heizdampfleitung zum Reaktor, 16 bar, 200 °C", base:1,
+       m:"Bestellt: Nahtloses Rohr aus <b class='mono'>P235GH</b>. Ersatz für ein Stück der Heizdampfleitung, Sattdampf 16 bar, etwa 200 °C.",
+       doc:{ls:"L245NB", charge:"3K-0927", d0:10, Fe:20.4, Fm:33.0, A:27, kv:"40 J bei 0 °C"},
+       fig:"zx-zeugnis",
+       clues:[{n:"Betrieb anrufen", how:"Betriebsingenieur fragen", h:1, t:"„Die Leitung steht das ganze Jahr unter Dampf, 16 bar und 200 °C. Die prüft der Sachverständige bei der Abnahme ganz genau.“"},
+              {n:"Werkstoffprüfer", how:"Prüfzeugnis besprechen", h:2, t:"„Im Zeugnis stehen nur Werte bei Raumtemperatur. Werte für erhöhte Temperatur sind für diesen Stahl gar nicht festgelegt.“"},
+              {n:"Hersteller", how:"Datenblatt anfordern", h:3, t:"L245NB: Stahl für Leitungsrohre zum Transport von Gas, Öl und Wasser (Rohrfernleitungen). Festigkeitswerte bei Raumtemperatur."}],
+       q:[{type:"select", k:"Verwendungszweck", q:"Wofür ist der gelieferte Stahl laut Kennbuchstabe gedacht?", o:["Stahlbau","Maschinenbau","Druckbehälter","Leitungsrohre","Betonstahl","Spannstahl","Schienen"], a:"Leitungsrohre"},
+          {type:"num", k:"Re", q:"Streckgrenze laut Prüfzeugnis: $R_e$ =", u:"N/mm²", a:260, tol:6},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:0, o:[
+            "Sperren: L-Stahl ist für Rohrfernleitungen gedacht. Ohne H fehlen Festigkeitswerte für 200 °C.",
+            "Freigeben: 245 ist mehr als 235, das gelieferte Rohr ist also sogar fester als das bestellte.",
+            "Freigeben: L steht für Leitungsrohr, und eine Dampfleitung ist schließlich auch eine Leitung.",
+            "Sperren: Die Streckgrenze im Zeugnis liegt unter 245 N/mm², das Rohr ist für 16 bar zu weich."]}],
+       h:"Eine höhere Zahl ist nicht automatisch besser. Welche Buchstaben stehen in der Bestellung, welche im Lieferschein? Was garantiert das H, und welcher Kennbuchstabe gehört zu Druckgeräten?",
+       s:"<b>Verwendungszweck:</b> L = Leitungsrohre. <b>Streckgrenze:</b> $R_e$ = 20 400 N / 78,54 mm² ≈ <b>260 N/mm²</b>, also über 245 N/mm². <b>Entscheidung: sperren.</b> L-Stähle sind für Rohrfernleitungen (Gas, Öl, Wasser) bei Umgebungstemperatur gedacht. Eine Heizdampfleitung mit 16 bar und 200 °C ist ein Druckgerät: Dafür braucht es einen P-Stahl, und das H garantiert festgelegte Festigkeitswerte bei erhöhter Temperatur. Die Zahl 245 gilt nur bei Raumtemperatur.",
+       r:"Geliefert L245NB (Leitungsrohrstahl) statt bestellt P235GH. Re laut Zeugnis 260 N/mm², aber kein Druckbehälterstahl und ohne H keine Festigkeitswerte für 200 °C. Lieferung gesperrt."},
+      {t:"Ersatzwelle für das Rührwerk", ort:"Rührwerk R-110, Welle gedreht, nicht geschweißt", base:1,
+       m:"Bestellt: Rundstab aus <b class='mono'>E335</b> für eine neue Rührwerkswelle. Die Welle wird gedreht und mit einer Passfeder befestigt, nicht geschweißt.",
+       doc:{ls:"E335", charge:"5B-1290", d0:10, Fe:27.8, Fm:46.4, A:17, kv:"nicht gefordert"},
+       fig:"zx-zeugnis",
+       clues:[{n:"Betrieb anrufen", how:"Betriebsingenieur fragen", h:1, t:"„Die Welle läuft im Kessel bei 60 °C. Geschweißt wird an ihr nichts, die Werkstatt dreht sie aus dem Stab.“"},
+              {n:"Werkstoffprüfer", how:"Prüfzeugnis besprechen", h:2, t:"„Kerbschlagarbeit ist für E-Stähle nicht vorgeschrieben. Die Streckgrenze sieht gut aus.“"},
+              {n:"Hersteller", how:"Datenblatt anfordern", h:3, t:"E335: Maschinenbaustahl, Mindeststreckgrenze 335 N/mm². Wegen des hohen Kohlenstoffgehalts nur bedingt schweißbar."}],
+       q:[{type:"select", k:"Verwendungszweck", q:"Wofür ist der gelieferte Stahl laut Kennbuchstabe gedacht?", o:["Stahlbau","Maschinenbau","Druckbehälter","Leitungsrohre","Betonstahl","Spannstahl","Schienen"], a:"Maschinenbau"},
+          {type:"num", k:"Re", q:"Streckgrenze laut Prüfzeugnis: $R_e$ =", u:"N/mm²", a:354, tol:6},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:3, o:[
+            "Sperren: E-Stähle sind schlecht schweißbar, deshalb darf die Welle nicht eingebaut werden.",
+            "Sperren: Die Streckgrenze liegt über 335 N/mm², der Stahl entspricht nicht der Bestellung.",
+            "Sperren: Ohne Kerbschlagsymbol wie J2 ist die Zähigkeit nicht gesichert, das ist zu riskant.",
+            "Freigeben: Kurzname wie bestellt, E für Maschinenbau, Re im Zeugnis über dem Mindestwert."]}],
+       h:"Nicht jede Lieferung ist falsch. Vergleiche Bestellung und Lieferschein, dann die Streckgrenze mit der Kennzahl. Spielt die Schweißbarkeit hier eine Rolle?",
+       s:"<b>Verwendungszweck:</b> E = Maschinenbau. <b>Streckgrenze:</b> $R_e$ = 27 800 N / 78,54 mm² ≈ <b>354 N/mm²</b>, also über dem Mindestwert 335 N/mm². Die Zahl im Kurznamen ist ein Mindestwert, mehr ist erlaubt. <b>Entscheidung: freigeben.</b> Die Welle wird nicht geschweißt, die schlechte Schweißbarkeit stört also nicht. Kerbschlagarbeit ist für E-Stähle nicht vorgeschrieben.",
+       r:"Geliefert E335 wie bestellt (Maschinenbaustahl). Re laut Zeugnis 354 N/mm², Mindestwert 335 N/mm² erfüllt. Welle wird nicht geschweißt. Lieferung freigegeben."},
+      {t:"Blech für den Wärmetauschermantel", ort:"Wärmetauscher W-205, Mantel 10 bar, 230 °C", base:1,
+       m:"Bestellt: Blech aus <b class='mono'>P265GH</b> für einen neuen Mantelschuss des Wärmetauschers W-205, 10 bar, bis 230 °C.",
+       doc:{ls:"P265GH", charge:"9M-6032", d0:10, Fe:18.9, Fm:33.8, A:30, kv:"45 J bei 0 °C"},
+       fig:"zx-zeugnis",
+       clues:[{n:"Betrieb anrufen", how:"Betriebsingenieur fragen", h:1, t:"„Der Mantel wurde mit 265 N/mm² gerechnet. Mit weniger stimmt die Wanddicke nicht mehr.“"},
+              {n:"Werkstoffprüfer", how:"Prüfzeugnis besprechen", h:2, t:"„Rechne die Streckgrenze selbst nach. Mir kommt die Kraft an der Streckgrenze niedrig vor.“"},
+              {n:"Hersteller", how:"Datenblatt anfordern", h:3, t:"P265GH: Druckbehälterstahl, Mindeststreckgrenze 265 N/mm² bei Raumtemperatur, festgelegte Werte auch bei erhöhter Temperatur (H)."}],
+       q:[{type:"select", k:"Verwendungszweck", q:"Wofür ist der gelieferte Stahl laut Kennbuchstabe gedacht?", o:["Stahlbau","Maschinenbau","Druckbehälter","Leitungsrohre","Betonstahl","Spannstahl","Schienen"], a:"Druckbehälter"},
+          {type:"num", k:"Re", q:"Streckgrenze laut Prüfzeugnis: $R_e$ =", u:"N/mm²", a:241, tol:6},
+          {type:"opts", k:"Entscheidung", q:"Deine Entscheidung", a:1, o:[
+            "Freigeben: P und H passen zum warmen Druckbehälter, und der Kurzname stimmt mit der Bestellung.",
+            "Sperren: Das Zeugnis zeigt nur etwa 241 N/mm². Der Mindestwert von 265 N/mm² ist nicht erreicht.",
+            "Freigeben: 241 N/mm² liegt nah genug an 265 N/mm², das ist im Rahmen der Messgenauigkeit.",
+            "Sperren: P-Stähle sind nur bis 190 °C zugelassen, der Wärmetauscher wird aber 230 °C heiß."]}],
+       h:"Hier stimmt der Kurzname. Trau aber nicht nur dem Lieferschein: Rechne die Streckgrenze aus dem Diagramm selbst aus und vergleiche sie mit der Kennzahl 265.",
+       s:"<b>Verwendungszweck:</b> P = Druckbehälter. <b>Streckgrenze:</b> $R_e$ = 18 900 N / 78,54 mm² ≈ <b>241 N/mm²</b>. <b>Entscheidung: sperren.</b> Die Zahl 265 im Kurznamen ist ein Mindestwert, den der Stahl garantieren muss. Mit 241 N/mm² ist er nicht erreicht, die Wanddicke des Mantels wäre falsch gerechnet. Der Kurzname auf dem Lieferschein allein reicht nicht, entscheidend ist der Nachweis im Prüfzeugnis.",
+       r:"Geliefert P265GH wie bestellt, aber Re laut Zeugnis nur 241 N/mm², Mindestwert 265 N/mm² nicht erreicht. Lieferung gesperrt, Ersatz mit gültigem Zeugnis anfordern."}
+    ]
   },
   tasks:{
     a1:{type:"mc", tag:"Einführungsauftrag · Beobachtungsfragen", title:"Was hast du im Video gesehen?", intro:"Beantworte die Fragen direkt nach dem Video. Unsicher? Spring mit den Kapitel-Links zur passenden Stelle.",
@@ -1121,7 +1412,7 @@ const U = {
 /* ============================================================
    Aufgaben-Engine (datengetrieben) für Lerneinheiten
    Erwartet global: U = {id, title, fileStem, key, plan, tasks, problem}
-   Aufgabentypen: toggle, tiles, select, num, text, assign, sort, matrix, errors, mc, cases
+   Aufgabentypen: toggle, tiles, select, num, text, assign, label (Grafik beschriften), sort, matrix, errors, mc, cases
    ============================================================ */
 const E = (function(){
 "use strict";
@@ -1144,7 +1435,8 @@ const H = {};
 
 /* ---------- Navigation ---------- */
 const stations = $$("section.station");
-const last = stations[stations.length-1].id;
+const plain = stations.filter(s => !s.hasAttribute("data-zusatz"));   // Zusatz (freiwillig) zählt nicht als letzte Station
+const last = plain[plain.length-1].id;
 let current = stations[0].id;
 function show(id){
   if(!document.getElementById(id)) return;
@@ -1162,6 +1454,7 @@ function taskDone(id){
 }
 function doneFor(sid){
   const sec = document.getElementById(sid);
+  if(sec && sec.hasAttribute("data-zusatz")) return !!(window.LM_ZX && LM_ZX.done());
   const tasks = $$("[data-task]", sec).map(d => d.dataset.task);
   const req = $$("[data-req]", sec).map(d => d.id);
   if(!tasks.length && !req.length) return false;
@@ -1169,7 +1462,7 @@ function doneFor(sid){
 }
 function renderPlan(){
   const h = $("#plan"); if(!h) return;
-  h.innerHTML = `<div class="tbl-wrap"><table class="plan"><tr><th>Station</th><th>Zeit</th><th>Was du tust</th><th>Stand</th></tr>${U.plan.map(([id,t,z,w],i)=>`<tr><td><a href="#${id}" data-go="${id}"><b>${i+1} · ${t}</b></a></td><td class="nowrap">${z}</td><td class="small">${w}</td><td>${doneFor(id)?'<span class="okmark">✓ erledigt</span>':'<span class="muted small">offen</span>'}</td></tr>`).join("")}</table></div>`;
+  h.innerHTML = `<div class="tbl-wrap"><table class="plan"><tr><th>Station</th><th>Zeit</th><th>Was du tust</th><th>Stand</th></tr>${U.plan.map(([id,t,z,w],i)=>`<tr><td><a href="#${id}" data-go="${id}"><b>${i+1} · ${t}</b></a></td><td class="nowrap">${z}</td><td class="small">${w}</td><td>${doneFor(id)?'<span class="okmark">✓ erledigt</span>':'<span class="muted small">offen</span>'}</td></tr>`).join("")}${U.zusatz?`<tr class="muted"><td><a href="#${U.zusatz.sid||"s6"}" data-go="${U.zusatz.sid||"s6"}"><b>★ Zusatz · ${U.zusatz.name}</b></a></td><td class="nowrap">freiwillig</td><td class="small">${U.zusatz.plan} (zählt nicht zu den 90 Minuten)</td><td>${doneFor(U.zusatz.sid||"s6")?'<span class="okmark">✓ erledigt</span>':'<span class="muted small">offen</span>'}</td></tr>`:""}</table></div>`;
 }
 function renderTabs(){
   renderPlan();
@@ -1225,15 +1518,34 @@ let pick = {};
 T.assign = {
   body(t,a,ck){ const used = Object.values(a);
     const bank = t.chips.filter(c=>!used.includes(c)).map(c=>`<button type="button" class="chip" draggable="true" data-chip="${esc(c)}" aria-pressed="${pick[t.id]===c}">${c}</button>`).join("") || `<span class="small muted">Alle Begriffe verteilt.</span>`;
-    return `<div class="bank">${bank}</div><div class="assign">${t.items.map((it,i)=>{ const v=a[i], ok=v===it.a;
+    return `<div class="bank">${bank}</div>${used.length?`<div class="row"><button type="button" class="btn small secondary" data-lblreset>↺ Neu ordnen (alle Felder leeren)</button></div>`:""}<div class="assign">${t.items.map((it,i)=>{ const v=a[i], ok=v===it.a;
       return `<div class="arow"><button type="button" class="slot ${v?"filled":""} ${ck&&v?(ok?"ok":"err"):""}" data-slot="${i}" aria-label="Feld ${i+1}">${v||"…"}</button><div class="small">${it.t}${ck&&v?`<div class="${ok?"okmark":"errmark"}">${ok?"✓":"✗"}</div>`:""}</div></div>`; }).join("")}</div>`; },
   click(t,a,b){
+    if(b.hasAttribute("data-lblreset")){ Object.keys(a).forEach(k=>delete a[k]); pick[t.id]=null; return true; }
     const c=b.closest("[data-chip]"), s=b.closest("[data-slot]");
     if(c){ pick[t.id] = pick[t.id]===c.dataset.chip ? null : c.dataset.chip; return "view"; }
     if(s){ const i=s.dataset.slot; if(a[i]){ delete a[i]; return true; } if(pick[t.id]){ a[i]=pick[t.id]; pick[t.id]=null; return true; } }
     return false; },
   ok:(t,it,v)=>v===it.a,
   sol:t=>`<div class="solbox">${t.items.map(it=>`<b>${it.a}</b>: ${it.t}`).join("<br>")}</div>`
+};
+/* Grafik beschriften: Kreise in einer Zeichnung (t.fig, gezeichnet über window.LM_FIG[t.fig]); Begriffe mit Nummer daneben.
+   Begriff auf den Kreis ziehen (oder Begriff antippen, dann Kreis antippen) → im Kreis erscheint die Nummer des Begriffs.
+   items:[{x, y, a, w}] (Position in viewBox t.w × t.h, richtige Antwort, Lage in Worten für die Lösung) */
+T.label = {
+  body(t,a,ck){ const used = Object.values(a), num = c => t.chips.indexOf(c)+1;
+    const bank = t.chips.map(c=>`<button type="button" class="chip ${used.includes(c)?"used":""}" draggable="true" data-chip="${esc(c)}" aria-pressed="${pick[t.id]===c}"><span class="pn">${num(c)}</span>${c}${used.includes(c)?' <span class="small">✓</span>':""}</button>`).join("");
+    const pins = t.items.map((it,i)=>{ const v=a[i], ok=v===it.a; return `<button type="button" class="pin ${v?"filled":""} ${ck&&v?(ok?"ok":"err"):""}" data-slot="${i}" ${v?`draggable="true" data-dchip="${esc(v)}"`:""} style="left:${(it.x/t.w*100).toFixed(2)}%;top:${(it.y/t.h*100).toFixed(2)}%" aria-label="Kreis ${i+1}${v?": "+esc(v):" (leer)"}">${v?num(v):""}</button>`; }).join("");
+    return `<div class="lblwrap"><div class="lblfig"><div data-fig="${t.fig}"></div>${pins}</div><div class="lblside"><div class="bank side">${bank}</div><div class="row"><button type="button" class="btn small secondary" data-lblreset ${used.length?"":"disabled"}>↺ Neu ordnen (alle Kreise leeren)</button></div></div></div>`; },
+  click(t,a,b){ const c=b.closest("[data-chip]"), s=b.closest("[data-slot]");
+    if(b.hasAttribute("data-lblreset")){ Object.keys(a).forEach(k=>delete a[k]); pick[t.id]=null; return true; }
+    if(c){ pick[t.id] = pick[t.id]===c.dataset.chip ? null : c.dataset.chip; return "view"; }
+    if(s){ const i=s.dataset.slot;
+      if(pick[t.id]){ const ch=pick[t.id]; Object.keys(a).forEach(k=>{ if(a[k]===ch) delete a[k]; }); a[i]=ch; pick[t.id]=null; return true; }
+      if(a[i]){ delete a[i]; return true; } }
+    return false; },
+  ok:(t,it,v)=>v===it.a,
+  sol:t=>`<div class="solbox">${t.items.map(it=>`<b>${t.chips.indexOf(it.a)+1} ${it.a}</b>: ${it.w||""}`).join("<br>")}</div>`
 };
 T.sort = {
   order(t,a){ if(!a.o || a.o.length!==t.items.length) a.o = shuffled(t.items.length, t.items.length*13+t.id.length); return a.o; },
@@ -1270,7 +1582,7 @@ T.mc = {
 T.cases = {
   score:(t,a)=>t.items.filter((c,i)=>a[i]&&a[i].revealed).length,
   body(t,a){ return `<div style="display:flex;flex-direction:column;gap:14px">${t.items.map((c,i)=>{ const st=a[i]||{}, txt=(st.text||"").trim(), ready=st.choice&&txt.length>=15;
-    const sol = st.revealed ? `<div class="fb ${c.a.includes(st.choice)?"ok":"maybe"}"><b>${c.a.includes(st.choice)?"Deine Wahl passt.":"Vergleiche mit deiner Wahl."}</b> ${c.s}</div>` : "";
+    const sol = st.revealed ? `<div class="fb ${c.a.includes(st.choice)?"ok":"maybe"}"><b>${c.a.includes(st.choice)?"Deine Auswahl stimmt.":"Deine Auswahl weicht vom Lösungsvorschlag ab."}</b><div class="small" style="margin:4px 0 6px"><i>Deine Begründung kann nicht automatisch geprüft werden. Vergleiche sie selbst Punkt für Punkt mit dem Lösungsvorschlag.</i></div><b>Lösungsvorschlag:</b> ${c.s}</div>` : "";
     return `<div class="case"><div class="head"><span class="num">Fall ${i+1}</span><h3>${c.t}</h3></div><p>${c.d}</p>
       <div class="grid2"><div><label for="${t.id}-c${i}">${t.choiceLabel||"Auswahl"}</label><select id="${t.id}-c${i}" data-ci="${i}" data-f="choice"><option value="">– wählen –</option>${t.opts.map(g=>`<option ${g===st.choice?"selected":""}>${g}</option>`).join("")}</select></div>
       <div><label for="${t.id}-t${i}">Begründung</label><textarea id="${t.id}-t${i}" data-ci="${i}" data-f="text" style="min-height:70px">${esc(st.text||"")}</textarea></div></div>
@@ -1305,6 +1617,7 @@ function frame(id){
 function renderTask(id){
   const t=U.tasks[id], host=document.getElementById("task-"+id); if(!host) return;
   $(".tb",host).innerHTML = T[t.type].body(t, S.t[id], ckd(id));
+  $$("[data-fig]",host).forEach(d => { const f = window.LM_FIG && window.LM_FIG[d.dataset.fig]; if(f) f(d); });   // Zeichnung für „Grafik beschriften“
   $(".score",host).textContent = scoreText(id);
   renderHelp(id);
 }
@@ -1332,11 +1645,12 @@ function initTasks(){
       if(S.sc[id]!=null && t.type!=="cases"){ S.dirty[id]=true; $(".score",host).textContent="Geändert: bitte erneut prüfen."; }
       save(); if(r!=="soft") renderTask(id); };
     host.addEventListener("input", onIn);
-    if(t.type==="assign"){
-      host.addEventListener("dragstart", e => { const c=e.target.closest("[data-chip]"); if(c){ e.dataTransfer.setData("text/plain", c.dataset.chip); } });
-      host.addEventListener("dragover", e => { if(e.target.closest("[data-slot]")) e.preventDefault(); });
-      host.addEventListener("drop", e => { const s=e.target.closest("[data-slot]"); if(!s) return; e.preventDefault(); const c=e.dataTransfer.getData("text/plain"); if(!c) return;
-        const a=S.t[id]; Object.keys(a).forEach(k=>{ if(a[k]===c) delete a[k]; }); a[s.dataset.slot]=c; if(S.sc[id]!=null) S.dirty[id]=true; save(); renderTask(id); });
+    if(t.type==="assign" || t.type==="label"){
+      host.addEventListener("dragstart", e => { const c=e.target.closest("[data-chip],[data-dchip]"); if(c){ e.dataTransfer.setData("text/plain", c.dataset.chip||c.dataset.dchip); } });
+      host.addEventListener("dragover", e => { if(e.target.closest("[data-slot],.bank")) e.preventDefault(); });
+      host.addEventListener("drop", e => { const s=e.target.closest("[data-slot]"), bk=e.target.closest(".bank"); if(!s && !bk) return; e.preventDefault(); const c=e.dataTransfer.getData("text/plain"); if(!c) return;
+        const a=S.t[id]; Object.keys(a).forEach(k=>{ if(a[k]===c) delete a[k]; }); if(s) a[s.dataset.slot]=c;   /* auf die Begriffsliste ziehen = Zuordnung entfernen */
+        if(S.sc[id]!=null) S.dirty[id]=true; save(); renderTask(id); });
     }
   });
 }
@@ -1368,7 +1682,7 @@ function summaryText(){
   L.push("Fachschule für Technik – Chemie · Produktionstechnologie");
   L.push("LERNEINHEIT: " + U.title);
   L.push("Stand: " + d.toLocaleDateString("de-DE") + " " + d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}));
-  stations.forEach(sec => {
+  plain.forEach(sec => {
     L.push(""); L.push(sec.dataset.title.toUpperCase());
     $$("[data-task],textarea[data-field]", sec).forEach(x => {
       if(x.dataset.task){ const id=x.dataset.task, t=U.tasks[id], a=S.t[id];
@@ -1378,6 +1692,7 @@ function summaryText(){
       } else { L.push("  " + (x.dataset.label||x.id) + ": " + ((S[x.id]||"–").trim())); }
     });
   });
+  if(window.LM_ZX){ L.push(""); L.push(LM_ZX.summary()); }
   return L.join("\n");
 }
 function updateSummary(){
@@ -1394,6 +1709,7 @@ function renderAll(){
   fields.forEach(f => { f.value = S[f.id] || ""; });
   Object.keys(U.tasks).forEach(renderTask);
   renderProblemHelp(); updateSummary(); renderTabs();
+  document.dispatchEvent(new CustomEvent("lm-render"));   // z. B. Zusatz nach dem Laden eines Speicherstands neu zeichnen
 }
 initTasks();
 renderAll();
@@ -1403,7 +1719,189 @@ if(U.merke) LM.Merke(document.getElementById("merke"), U.merke, U.title);
 const hs = location.hash.slice(1);
 show(document.getElementById(hs) && hs[0]==="s" ? hs : (document.getElementById(S.tab) ? S.tab : stations[0].id));
 window.__lm = {SK, get S(){ return S; }};
-return {$, $$, esc, num, fmt, get S(){ return S; }, save, show};
+return {$, $$, esc, num, fmt, get S(){ return S; }, save, show, renderTabs};
+})();
+
+/* ============================================================
+   Zusatz (freiwillig, außerhalb der 90 Min.): Transfer mit Spielelement – Baukasten für Engine-Einheiten
+   Aktiv nur, wenn U.zusatz existiert. Body: <section class="station" id="s6" data-title="★ Zusatz" data-zusatz>
+     … Glossar, Spielregeln … <div id="zx"></div><div id="zx-total" class="fb info"></div><div class="row" id="zx-reset"></div>
+   Teaser in der letzten Pflichtstation: <div class="stepbox" id="s6-teaser"> … data-go="s6" …</div> (vor #merke)
+   U.zusatz = {
+     name, plan,                     // Ablauftabelle: „★ Zusatz · name“, Spalte „Was du tust“
+     unit:"Lieferung",               // Bezeichnung eines Falls (Akte, Lieferung, Charge …)
+     clock:"Verzögerung",            // Wort für die laufende Uhr („Stillstand“ …)
+     solved:"erledigt",              // Wort für gelöst (Uhr grün)
+     total:"Verzögerung gesamt",     // Bilanzwort
+     rate:3000,                      // €/h (Beispielwert), je Fall überschreibbar mit r.rate
+     costs:{tip:4, sol:12, wrong:8}, // Stunden für Tipp, Lösung vor dem richtigen Befund, Fehlentscheidung
+     wrong:(r, ok, a) => [h, Text],  // optional statt costs.wrong (auch je Fall: r.wrong), z. B. falsch freigegeben teurer als falsch gesperrt
+     mlabel:"Meldung",               // Überschrift des Meldungskastens (je Fall überschreibbar: r.ml)
+     (kein Freitext: Berichte/Begründungen lassen sich nicht prüfen und werden im Zeitspiel nur hingeschludert;
+      der Musterbericht r.r steht in der Lösung)
+     clueHead:"Rückfragen",          // Überschrift der verdeckten Indizien
+     okText:(r,h,eur)=>"…",          // Rückmeldung bei richtigem Befund (optional)
+     mail:{from, to, ps, limits:[12,30], levels:[[{b, t:[…]}, …] ×4]}   // 4 Stufen, je Stufe mehrere Fassungen
+       Platzhalter in b/t: {h} {eur} {best} {ex} {wrong} {worst} {n}
+     rounds:[{t, ort, m, ml, fig, base, rate, clues:[{n, how, h, t}], q:[…], h, s, r, wrong}]
+       q: {type:"select", q, k, o:[…], a:"Wert"} | {type:"opts", q, k, o:[…], a:Index} | {type:"num", q, k, u, a, tol}
+       fig: Name in window.LM_FIG (Aufruf einmal je Fall: LM_FIG[fig](host, i)), optional
+   }
+     budget: Minuten echter Zeit für den Bestwert (Standard 5 je Fall); echte Zeit: 1 min = 1 h (LM.ZxClock in common.js)
+   Uhr: Fälle sind eingeklappt bis „Los geht’s“ (#zx-gate wird vor #zx eingefügt), Pause beim Verlassen der Station/des Tabs.
+   Speicherstand: S.zx = {run, clk:{ms, started}, r:{i:{c:[], a:[], ok, checked, tries, wrong, ph, pen:[], tip, sol, h}}}
+   ============================================================ */
+(function(){
+"use strict";
+if(typeof U === "undefined" || !U.zusatz) return;
+const Z = U.zusatz, R = Z.rounds, $ = E.$, esc = E.esc;
+const C = Object.assign({tip:4, sol:12, wrong:8}, Z.costs||{});
+const unit = Z.unit || "Fall", clockW = Z.clock || "Stillstand", solvedW = Z.solved || "läuft wieder";
+const H = {};
+const S = () => { const s = E.S; if(!s.zx || typeof s.zx !== "object") s.zx = {run:0, r:{}}; if(!s.zx.r) s.zx.r = {}; return s.zx; };
+const st0 = i => ({c:R[i].clues.map(()=>false), a:R[i].q.map(()=>null)});
+const get = i => S().r[i];
+const st = i => { const z = S(); z.r[i] = z.r[i] || st0(i); return z.r[i]; };
+const save = () => E.save();
+const de = x => Math.round(x).toLocaleString("de-DE");
+const rate = i => R[i].rate || Z.rate || 1000;
+function hours(s, i){ const r = R[i]; if(!s) return r.base; if(s.h != null) return s.h;
+  return r.base + r.clues.reduce((a,c,j)=>a+(s.c[j]?c.h:0),0) + (s.tip?C.tip:0) + (s.ph||0) + (s.sol?C.sol:0); }
+const done = s => !!s && (s.h != null || !!s.sol);
+const allDone = () => R.every((r,i)=>done(get(i)));
+const budget = () => Z.budget != null ? Z.budget : 5*R.length;
+let CLK = null;
+const realH = () => CLK ? CLK.hours() : 0;
+const okQ = (q, v) => q.type === "num" ? (v!=null && v!=="" && Math.abs(E.num(v) - q.a) <= (q.tol!=null ? q.tol : Math.abs(q.a)*0.02)) : v === q.a;
+const ansTxt = (q, v) => v==null || v==="" ? "–" : q.type === "opts" ? String.fromCharCode(65+v) : q.type === "num" ? String(v).trim()+(q.u?" "+q.u:"") : v;
+function penalty(i, ok, a){ const f = R[i].wrong || Z.wrong || C.wrong; return typeof f === "function" ? f(R[i], ok, a) : [f, `Fehlentscheidung: +${f} h.`]; }
+
+/* ---------- Darstellung ---------- */
+const host = () => $("#zx");
+function clock(i){ const s = get(i), h = hours(s, i);
+  return s && s.h != null ? `<span class="clock ok">✓ ${solvedW} · ${h} h · ${de(h*rate(i))} €</span>` : `<span class="clock" title="${clockW} bisher">⏱ ${h} h ${clockW}</span>`; }
+function build(){
+  const h = host(); if(!h) return;
+  h.innerHTML = R.map((r,i) => `<div class="zx" id="zx-${i}">
+    <div class="head"><span class="num">${unit} ${i+1}</span><h3>${r.t}</h3><span data-zxclock="${i}"></span></div>
+    ${r.ort?`<p class="small muted" style="margin:0">${r.ort}</p>`:""}
+    <div class="meldung"><b>${r.ml || Z.mlabel || "Meldung"}</b>${r.m}</div>
+    ${r.fig?`<div class="zxfig" id="zxfig-${i}"></div>`:""}
+    <div class="zxdyn" id="zxdyn-${i}"></div></div>`).join("");
+  R.forEach((r,i) => { const f = r.fig && window.LM_FIG && LM_FIG[r.fig]; if(f) f(document.getElementById("zxfig-"+i), i); });
+  let g = $("#zx-gate"); if(!g){ g = document.createElement("div"); g.id = "zx-gate"; h.parentNode.insertBefore(g, h); }
+  CLK = LM.ZxClock({sid:Z.sid || "s6", gate:g, area:h, rate:Z.rate || 1000,
+    get:() => { const z = S(); if(!z.clk || typeof z.clk !== "object") z.clk = {ms:0, started:false}; return z.clk; },
+    save:() => E.save(), finished:allDone, onRender:() => renderTotal(),
+    cost:() => R.reduce((o,r,i)=>{ const h = hours(get(i), i); o.h += h; o.eur += h*rate(i); return o; }, {h:0, eur:0})});
+  renderAll();
+}
+function renderRound(i){
+  const d = document.getElementById("zxdyn-"+i); if(!d) return;
+  const r = R[i], s = get(i) || st0(i), ch = !!s.ok, ok = s.ok || [], solved = s.h != null;
+  const cl = document.querySelector(`[data-zxclock="${i}"]`); if(cl) cl.innerHTML = clock(i);
+  const mark = k => ch && s.a[k]!=null && s.a[k]!=="" ? (ok[k] ? "ok" : "err") : "";
+  const qs = r.q.map((q,k) => {
+    const lab = `<b>${k+1} · ${q.q}</b>`;
+    if(q.type === "select") return `<div class="q">${lab}<select data-zx="${i}" data-zq="${k}" class="${mark(k)}" aria-label="${esc(q.k||q.q)} ${unit} ${i+1}"><option value="">– wählen –</option>${q.o.map(o=>`<option ${o===s.a[k]?"selected":""}>${o}</option>`).join("")}</select></div>`;
+    if(q.type === "num") return `<div class="q"><label for="zxn-${i}-${k}">${lab}</label><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" inputmode="decimal" autocomplete="off" id="zxn-${i}-${k}" data-zx="${i}" data-zq="${k}" data-zn="1" value="${esc(s.a[k]||"")}" class="numin ${mark(k)}"><span class="mono">${q.u||""}</span></div></div>`;
+    return `<div class="q">${lab}<div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt ${ch&&s.a[k]===j?(ok[k]?"ok":"err"):""}" data-zx="${i}" data-zq="${k}" data-zo="${j}" aria-pressed="${s.a[k]===j}">${o}</button>`).join("")}</div></div>`;
+  }).join("");
+  const n = r.q.length;
+  let fb = "";
+  if(ch){ const m = ok.filter(Boolean).length;
+    fb = m === n ? `<div class="fb ok"><b>Richtig, ${unit} ${i+1} ist erledigt.</b> ${Z.okText ? Z.okText(r, hours(s,i), de(hours(s,i)*rate(i))) : `${clockW}: ${hours(s,i)} h, ca. ${de(hours(s,i)*rate(i))} €.`} ${H["sol"+i] ? "" : "Unter „Lösung“ findest du den Lösungsweg und den Musterbericht."}</div>`
+      : `<div class="fb err"><b>${m} von ${n} Antworten stimmen.</b> ${!solved && s.pen && s.pen.length ? s.pen[s.pen.length-1]+" " : ""}Die rot markierten Antworten passen noch nicht. Nimm dir die Unterlagen noch einmal vor, korrigiere und prüfe erneut.</div>`; }
+  const sol = H["sol"+i] ? (s.checked ? `<div class="fb maybe"><b>Lösung</b><div>${r.s}</div><div style="margin-top:6px"><b>Musterbericht:</b> ${r.r}</div></div>` : `<div class="fb err small">Erst prüfen, dann ist die Lösung freigeschaltet.</div>`) : "";
+  d.innerHTML = `${r.clues.length?`<div><b>${Z.clueHead||"Indizien"}</b> <span class="small muted">(antippen zum Aufdecken, kostet Zeit)</span></div>
+    <div class="clues">${r.clues.map((c,j)=>s.c[j] ? `<div class="clue open"><span class="h">🔎 ${c.n}</span><span>${c.t}</span></div>` : `<button type="button" class="clue" data-zx="${i}" data-zc="${j}"><span class="h">🔒 ${c.n}</span><span class="small muted">${c.how} · +${c.h} h</span></button>`).join("")}</div>`:""}
+    ${qs}
+    <div class="row helpbar"><button class="btn" data-zxcheck="${i}">Prüfen</button><button class="btn secondary" data-zxtip="${i}">${H["tip"+i]?"Tipp ausblenden":(s.tip||solved?"Tipp":`Tipp · +${C.tip} h`)}</button><button class="btn secondary" data-zxsol="${i}" aria-disabled="${s.checked?"false":"true"}">${s.sol||solved?"Lösung":`Lösung · +${C.sol} h`}</button><span class="lock-msg small" id="zxlock-${i}" role="status"></span></div>
+    ${H["tip"+i]?`<div class="fb info small"><b>${Z.tipHead||"Tipp vom externen Gutachter"}:</b> ${r.h}</div>`:""}
+    ${fb}${sol}`;
+  const box = document.getElementById("zx-"+i); if(box) box.classList.toggle("solved", solved);
+}
+function fill(t, v){ return t.replace(/\{(\w+)\}/g, (m,k) => v[k] != null ? v[k] : m); }
+function renderTotal(){
+  const t = $("#zx-total"); if(!t) return;
+  const ss = R.map((r,i)=>get(i)), nd = ss.filter(done).length, ns = ss.filter(x=>x&&x.h!=null).length;
+  const rh = realH(), hrs = Math.round((ss.reduce((a,x,i)=>a+(done(x)?hours(x,i):0),0) + rh)*10)/10, eur = ss.reduce((a,x,i)=>a+(done(x)?hours(x,i)*rate(i):0),0) + rh*(Z.rate||1000);
+  let memo = "";
+  if(nd === R.length && Z.mail){ const M = Z.mail, lim = M.limits || [12,30];
+    const base = R.reduce((a,r)=>a+r.base,0), best = base + budget(), ex = Math.round(((hrs - rh - base) + Math.max(0, rh - budget()))*10)/10, own = ns === R.length;
+    const lv = ex===0 && own ? 0 : ex<=lim[0] && own ? 1 : ex<=lim[1] ? 2 : 3;
+    const vs = M.levels[lv], v = vs[(S().run||0) % vs.length];
+    let wi = 0, wx = -1; ss.forEach((x,i)=>{ const e = hours(x,i) - R[i].base; if(e > wx){ wx = e; wi = i; } });
+    const P = {h:String(hrs).replace(".", ","), min:CLK ? CLK.mmss()+" Min." : "", eur:de(eur), best, ex, n:R.length, wrong:ss.reduce((a,x)=>a+((x&&x.wrong)||0),0), worst:`${unit} ${wi+1} (${R[wi].t})`};
+    const ps = lv >= 2 || !own ? `<p class="small"><i>${M.ps || "PS: Natürlich nur Spaß. Mit „↺ Nochmal neu anfangen“ bekommen Sie eine zweite Chance. Zeigen Sie es uns."}</i></p>` : "";
+    const d = new Date(), dt = d.toLocaleDateString("de-DE") + ", " + d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+    memo = `<div class="mail" role="article" aria-label="E-Mail der Betriebsleitung">
+      <div class="mhead"><span>Von:</span><b>${M.from||"Betriebsleitung"}</b><span>An:</span><span>${M.to||"du"}</span><span>Datum:</span><span>${dt}</span><span>Betreff:</span><b>${fill(v.b,P)}</b></div>
+      <div class="mbody"><p>Sehr geehrte Kollegin, sehr geehrter Kollege,</p>${v.t.map(x=>`<p>${fill(x,P)}</p>`).join("")}<p>Mit freundlichen Grüßen<br>${M.sign||"Ihre Betriebsleitung"}</p>${ps}</div></div>`; }
+  /* noch offen? → Sprungknopf zum ersten offenen Fall */
+  let jump = ""; const oi = R.findIndex((r,i)=>!done(get(i)));
+  if(CLK && S().clk && S().clk.started && oi >= 0)
+    jump = `<div class="row" style="margin-top:8px"><button type="button" class="btn small" data-zxopen="${oi}">→ Zur noch offenen Aufgabe (${unit} ${oi+1})</button></div>`;
+  t.innerHTML = `<b>Bilanz:</b> ${nd} von ${R.length} erledigt${ns<nd?` (${ns} selbst gelöst)`:""} · Bearbeitungszeit ${CLK ? CLK.mmss() : "0:00"} Min. (= ${String(rh).replace(".", ",")} h) · ${Z.total||clockW+" gesamt"} ${String(hrs).replace(".", ",")} h · Produktionsausfall ca. ${de(eur)} €${memo}${jump}`;
+}
+let ask = false;
+function renderReset(){
+  const h = $("#zx-reset"); if(!h) return;
+  h.innerHTML = ask
+    ? `<span class="small"><b>Wirklich den ganzen Zusatz löschen?</b> Antworten, Rückfragen und Zeiten im Zusatz werden gelöscht. Die Stationen bleiben erhalten.</span><button type="button" class="btn" data-zxreset="yes">Ja, alles löschen</button><button type="button" class="btn secondary" data-zxreset="no">Abbrechen</button>`
+    : `<button type="button" class="btn secondary" data-zxreset="ask">↺ Nochmal neu anfangen</button>`;
+}
+function renderAll(){ R.forEach((r,i)=>renderRound(i)); renderTotal(); renderReset(); }
+
+/* ---------- Bedienung ---------- */
+function changed(i){ save(); renderRound(i); renderTotal(); if(CLK) CLK.render(); }
+document.addEventListener("click", e => {
+  const jo = e.target.closest("[data-zxopen]");
+  if(jo){ const i = +jo.dataset.zxopen;
+    if(CLK && !CLK.running && !allDone()){ const g = $("#zx-gate"); if(g) g.scrollIntoView({block:"start", behavior:"smooth"}); return; }
+    const el = document.getElementById("zx-"+i); if(el) el.scrollIntoView({block:"start", behavior:"smooth"});
+    return; }
+  const zr = e.target.closest("[data-zxreset]");
+  if(zr){ const k = zr.dataset.zxreset;
+    if(k === "yes"){ const z = S(); z.r = {}; z.run = (z.run||0) + 1; if(CLK) CLK.reset(); Object.keys(H).forEach(x => delete H[x]); save(); renderAll(); document.getElementById("zx-0")?.scrollIntoView({block:"start"}); }
+    ask = k === "ask"; renderReset(); return; }
+  if(!e.target.closest("#zx")) return;
+  const c = e.target.closest("[data-zc]"); if(c){ const i = +c.dataset.zx; st(i).c[+c.dataset.zc] = true; changed(i); return; }
+  const o = e.target.closest("[data-zo]"); if(o){ const i = +o.dataset.zx, s = st(i); s.a[+o.dataset.zq] = +o.dataset.zo; s.ok = null; changed(i); return; }
+  const tp = e.target.closest("[data-zxtip]"); if(tp){ const i = +tp.dataset.zxtip; H["tip"+i] = !H["tip"+i]; if(H["tip"+i] && !st(i).tip){ st(i).tip = true; save(); } renderRound(i); renderTotal(); return; }
+  const sb = e.target.closest("[data-zxsol]"); if(sb){ const i = +sb.dataset.zxsol, s = st(i);
+    if(!s.checked){ document.getElementById("zxlock-"+i).textContent = "Erst prüfen, dann ist die Lösung freigeschaltet."; return; }
+    H["sol"+i] = !H["sol"+i]; if(H["sol"+i] && !s.sol){ s.sol = true; save(); } renderRound(i); renderTotal(); return; }
+  const ck = e.target.closest("[data-zxcheck]"); if(ck){ const i = +ck.dataset.zxcheck, s = st(i), r = R[i];
+    if(s.a.some(v => v==null || v==="")){ document.getElementById("zxlock-"+i).textContent = `Erst alle ${r.q.length} Fragen beantworten.`; return; }
+    s.ok = r.q.map((q,k)=>okQ(q, s.a[k])); s.checked = true; s.tries = (s.tries||0) + 1;
+    if(s.h == null){ if(s.ok.every(Boolean)) s.h = hours(s, i);
+      else { const [ph, txt] = penalty(i, s.ok, s.a); s.wrong = (s.wrong||0) + 1; s.ph = (s.ph||0) + ph; (s.pen = s.pen||[]).push(txt); } }
+    changed(i); }
+});
+document.addEventListener("change", e => { const s = e.target.closest("#zx select[data-zx]"); if(!s) return; const i = +s.dataset.zx, x = st(i); x.a[+s.dataset.zq] = s.value || null; x.ok = null; changed(i); });
+document.addEventListener("input", e => {
+  const n = e.target.closest("#zx [data-zn]"); if(n){ const i = +n.dataset.zx, x = st(i); x.a[+n.dataset.zq] = n.value; if(x.ok){ x.ok = null; document.querySelectorAll(`#zxdyn-${i} .ok, #zxdyn-${i} .err`).forEach(q => q.classList.remove("ok","err")); } save(); }
+});
+document.addEventListener("lm-render", () => { ask = false; renderAll(); if(CLK){ CLK.pause(); CLK.render(); } });
+
+/* ---------- Schnittstelle für Engine (Fortschritt, Zusammenfassung) ---------- */
+window.LM_ZX = {
+  done: () => allDone(),
+  summary(){
+    const L = [], ss = R.map((r,i)=>get(i)), ttl = `ZUSATZ (freiwillig) – ${Z.name}`;
+    if(!ss.some(Boolean)) return ttl + ": nicht bearbeitet";
+    const rh = realH();
+    L.push(`${ttl}: ${ss.filter(x=>x&&x.h!=null).length}/${R.length} gelöst · Bearbeitungszeit ${CLK ? CLK.mmss() : "0:00"} Min. (= ${String(rh).replace(".", ",")} h) · ${Z.total||clockW+" gesamt"} ${String(Math.round((ss.reduce((a,x,i)=>a+(done(x)?hours(x,i):0),0) + rh)*10)/10).replace(".", ",")} h`);
+    R.forEach((r,i) => { const s = ss[i]; if(!s) return;
+      const mk = k => s.ok ? (s.ok[k] ? " ✓" : " ✗") : "";
+      L.push(`  ${unit} ${i+1} ${r.t}: ${s.h!=null ? `gelöst nach ${s.h} h (ca. ${de(s.h*rate(i))} €)` : s.checked ? `noch nicht gelöst, bisher ${hours(s,i)} h` : "nicht geprüft"} · Fehlentscheidungen ${s.wrong||0} · ${Z.clueHead||"Indizien"} ${s.c.filter(Boolean).length}/${r.clues.length} · Tipp ${s.tip?"ja":"nein"} · Lösung angesehen ${s.sol?"ja":"nein"}`);
+      L.push("     " + r.q.map((q,k)=>`${q.k||"Frage "+(k+1)}: ${ansTxt(q, s.a[k])}${mk(k)}`).join(" · ")); });
+    return L.join("\n");
+  }
+};
+/* erst nach dem ganzen Skript bauen: gfx_<u>.js (LM_FIG) wird nach zusatz.js eingebunden */
+queueMicrotask(() => { build(); E.renderTabs(); });
 })();
 
 /* ============================================================
@@ -1656,144 +2154,496 @@ const T = (svg, x, y, txt, cls="lbl-s", extra={}) => svg.appendChild(el("text", 
   draw();
 })();
 
-/* ---------- Zugversuch (Simulation) ---------- */
+/* ---------- Materialverläufe wie in den Abbildungen (Zugprüfmaschine, Pendelschlagwerk) ---------- */
+const REF = {
+  met:   [[0,"#89929c"],[.2,"#dfe3e8"],[.4,"#b8c1cb"],[.85,"#969ea9"],[1,"#7a828d"]],
+  gum:   [[0,"#31373f"],[.2,"#a6a9ac"],[.4,"#3a3f46"],[.85,"#333941"],[1,"#2e343d"]],
+  grau:  [[0,"#6c7681"],[.2,"#cdd1d6"],[.4,"#8f99a4"],[.85,"#767f8a"],[1,"#616a76"]],
+  orange:[[0,"#9b5423"],[.2,"#ebbc9a"],[.4,"#d2691e"],[.85,"#aa5a22"],[1,"#894d25"]],
+  gelb:  [[0,"#a58721"],[.2,"#f1dc98"],[.4,"#e0b21a"],[.85,"#b5931f"],[1,"#927923"]],
+  gruen: [[0,"#296c4b"],[.2,"#a1cbb3"],[.4,"#2e8b57"],[.85,"#2a744e"],[1,"#276247"]],
+  oMet:  [[0,"#d1d7dd"],[1,"#a1a9b4"]],
+  oRot:  [[0,"#d67e75"],[1,"#a7362c"]],
+  oGrau: [[0,"#b6bdc4"],[1,"#7e8793"]],
+  kMet:  [[0,"#ffffff"],[.3,"#d4dae0"],[.78,"#b8c1cb"],[1,"#6a727e"]]
+};
+const add = (p, tag, a, k) => p.appendChild(el(tag, a, k));
+const refKit = defs => {
+  const z = st => lin(defs, st, 0,0,1,0), w = st => lin(defs, st, 0,0,0,1);
+  const bid = LM.G.uid("bl");
+  defs.appendChild(el("filter",{id:bid, filterUnits:"userSpaceOnUse", x:-2000, y:-2000, width:6000, height:6000},[el("feGaussianBlur",{stdDeviation:3})]));
+  return { z, w, k: rad(defs, REF.kMet, .36, .32, .72), blur:`url(#${bid})`,
+    shade: (p, x, y, wd, ht, rx=0, op=.22) => add(p, "rect", {x:x+3, y:y+4, width:wd, height:ht, rx, fill:"#1c2430", "fill-opacity":op, filter:`url(#${bid})`}),
+    hi: (p, x1, y1, x2, y2, sw=1.2, op=.55) => add(p, "line", {x1, y1, x2, y2, stroke:"#fff", "stroke-width":sw, "stroke-opacity":op, "stroke-linecap":"round"}) };
+};
+
+/* ---------- Zugversuch (Simulation: Zugprüfmaschine mit Rechner) ---------- */
 (function figZug(){
   const host = $("#fig-zug"), ctrl = $("#ctrl-zug"); if(!host) return;
   const MATS = {S235JR:{Re:235, Rm:420, A:26}, S355J2:{Re:355, Rm:540, A:22}, E360:{Re:360, Rm:700, A:11}};
   let m = "S235JR", eps = 0, play = false;
-  const ee = 1.0, lu = 1.5;               // elastische Dehnung (überhöht), Lüdersbereich
+  const ee = 1.0, lu = 3.0;               // elastische Dehnung (überhöht), Lüdersbereich
+  const S0 = 78.5, L0 = 50;               // Rundprobe d0 = 10 mm, kurzer Proportionalstab L0 = 5·d0
   function sig(M, e){
+    const ReL = 0.88*M.Re, dr = 0.15;     // Streckgrenze Re (Spitzenwert), danach Kraftabfall
     if(e<=ee) return M.Re*e/ee;
-    if(e<=ee+lu) return M.Re;
-    const eu = 0.62*M.A; if(e<=eu){ const t=(e-ee-lu)/(eu-ee-lu); return M.Re+(M.Rm-M.Re)*(1-(1-t)*(1-t)); }
+    if(e<=ee+dr) return M.Re-(M.Re-ReL)*(e-ee)/dr;                       // Kraftabfall nach Re
+    if(e<=ee+lu){ const p = ((e-ee-dr)/0.285) % 1, amp = 0.07*M.Re;       // Lüdersbereich: Zickzack
+      return ReL + amp*(p<0.7 ? p/0.7 : (1-p)/0.3); }
+    const eu = 0.62*M.A; if(e<=eu){ const t=(e-ee-lu)/(eu-ee-lu); return ReL+(M.Rm-ReL)*(1-(1-t)*(1-t)); }
     if(e<=M.A){ const t=(e-eu)/(M.A-eu); return M.Rm-(0.2*M.Rm)*t*t; }
     return 0;
   }
   ctrl.innerHTML = `<div class="segbtns" id="zug-m">${Object.keys(MATS).map(k=>`<button type="button" data-m="${k}" class="mono">${k}</button>`).join("")}</div>
     <label><span>Verlängerung der Probe (Dehnung ε) <span class="val" id="zug-v"></span></span><input type="range" id="zug-r" min="0" max="30" step="0.1" value="0"></label>
     <div class="row"><button type="button" class="btn small" id="zug-play">Versuch abspielen</button></div><div class="readout" id="zug-out"></div>
-    <p class="small muted">Der elastische Bereich ist zur besseren Sichtbarkeit stark überhöht gezeichnet.</p>`;
-  const W=660, H=420, L=70, R=630, Tp=170, B=370, X = e => L+(R-L)*e/30, Y = s => B-(B-Tp)*s/750;
+    <p class="small muted">Probe: d₀ = 10 mm (S₀ = 78,5 mm²), Messlänge L₀ = 50 mm. Der elastische Bereich ist im Diagramm zur besseren Sichtbarkeit stark überhöht gezeichnet.</p>`;
+
+  const W=800, H=540, cx=175;
+  const COL = {hooke:"#D93A2B", lueders:"#2F6FD0", gleich:"#2E8B3E", einsch:"#EE5A24"};
+  const {svg, defs} = svgRoot(host, W, H, "");
+  const K = refKit(defs), zMet = K.z(REF.met), wMet = K.w(REF.met), wGum = K.w(REF.gum), wOr = K.w(REF.orange), wGelb = K.w(REF.gelb), zGr = K.z(REF.gruen), oMet = K.w(REF.oMet);
+  const arUp = LM.G.arrowDefs(defs, "#C0392B");
+  const back = add(svg, "g"), dyn = add(svg, "g"), chart = add(svg, "g");
+
+  /* --- feststehende Teile: Rahmen, Gewindespindeln, untere Einspannung, Rechner --- */
+  K.shade(back, 20, 420, 310, 36, 3, .25);
+  [44, 290].forEach(x => {
+    K.shade(back, x, 46, 16, 374, 0, .2);
+    add(back, "rect", {x, y:46, width:16, height:374, fill:zMet, stroke:"#6a727e"});
+    for(let y=50; y<416; y+=7) add(back, "line", {x1:x, y1:y, x2:x+16, y2:y+3, stroke:"#5f6874", "stroke-width":.9, "stroke-opacity":.7});
+    K.hi(back, x+4, 48, x+4, 418, 1, .5);
+  });
+  add(back, "rect", {x:20, y:20, width:310, height:26, rx:3, fill:wMet, stroke:"#6a727e"}); K.hi(back, 24, 22, 326, 22);
+  add(back, "rect", {x:20, y:420, width:310, height:36, rx:3, fill:wMet, stroke:"#6a727e"}); K.hi(back, 24, 422, 326, 422);
+  add(back, "rect", {x:148, y:398, width:54, height:22, rx:2, fill:oMet, stroke:"#4b535e"});
+  add(back, "rect", {x:150, y:405, width:50, height:6, fill:wGelb});
+  K.shade(back, 130, 352, 90, 46, 4);
+  add(back, "rect", {x:130, y:352, width:90, height:46, rx:4, fill:wGum, stroke:"#15181c"});
+  add(back, "path", {d:"M160,356 L190,356 L208,394 L142,394 Z", fill:oMet, stroke:"#4b535e"});
+  // Rechner
+  add(back, "path", {d:"M530,491 C430,491 400,450 330,446", fill:"none", stroke:"#2b3138", "stroke-width":4, "stroke-linecap":"round"});
+  K.shade(back, 375, 28, 410, 430, 10, .25);
+  add(back, "rect", {x:375, y:28, width:410, height:430, rx:10, fill:wGum, stroke:"#15181c"});
+  add(back, "rect", {x:388, y:40, width:384, height:406, rx:3, fill:"#ffffff", stroke:"#9aa3ad"});
+  add(back, "rect", {x:565, y:458, width:30, height:30, fill:zMet, stroke:"#6a727e"});
+  add(back, "rect", {x:530, y:486, width:100, height:10, rx:3, fill:wGum, stroke:"#15181c"});
+  T(back, 580, 526, "Rechner zeichnet das σ-ε-Diagramm", "lbl", {"text-anchor":"middle"});
+
+  /* Probe als Umriss aus [y, r]-Paaren (unten → oben) */
+  const sidePath = (pts, dx, top, bot) => {
+    let d = `M${cx-pts[0][1]},${pts[0][0]}`;
+    pts.forEach(([y,r]) => d += ` L${cx-r},${y+dx}`);
+    d += top ? top : "";
+    for(let i=pts.length-1; i>=0; i--) d += ` L${cx+pts[i][1]},${pts[i][0]+dx}`;
+    return d + (bot ? bot : "") + " Z";
+  };
+
   function draw(){
-    const M = MATS[m], broke = eps > M.A, s = broke ? 0 : sig(M, eps), eu = 0.62*M.A;
-    const {svg, defs} = svgRoot(host, W, H, `Zugversuch ${m}: Dehnung ${f1(eps)} %, Spannung ${Math.round(s)} N/mm².`);
-    const st = lin(defs, MAT.steel), clamp = lin(defs, MAT.steelDark);
-    // Probe
-    const cy = 80, L0 = 300, len = L0*(1+Math.min(eps,M.A)/100*1.6), x0 = 330-len/2, x1 = 330+len/2, r = 16;
-    const neck = eps>eu ? Math.min(1,(Math.min(eps,M.A)-eu)/(M.A-eu)) : 0, rr = r*(1-0.012*Math.min(eps,eu)) ;
-    const rn = rr*(1-0.45*neck);
-    svg.appendChild(el("rect",{x:x0-70, y:cy-38, width:60, height:76, rx:4, fill:clamp}));
-    svg.appendChild(el("rect",{x:x1+10, y:cy-38, width:60, height:76, rx:4, fill:clamp}));
-    const half = (a, b, gap) => { const mid = (a+b)/2; return `M${a},${cy-28} L${a+18},${cy-28} Q${a+30},${cy-rr} ${a+44},${cy-rr} L${mid-50},${cy-rr} Q${mid},${cy-rn} ${mid-gap},${cy-rn} L${mid-gap},${cy+rn} Q${mid},${cy+rn} ${mid-50},${cy+rr} L${a+44},${cy+rr} Q${a+30},${cy+rr} ${a+18},${cy+28} L${a},${cy+28} Z`; };
+    const M = MATS[m], broke = eps > M.A, e = Math.min(eps, M.A), s = broke ? 0 : sig(M, eps), eu = 0.62*M.A;
+    const k = 1.15, P0 = 130, Pl = P0*(1+e*k/100), gap = broke ? 7 : 0, yTop = 334 - Pl, yU = 324 - Pl - gap;
+    const ru = 7/Math.sqrt(1+Math.min(e,eu)/100), nf = e>eu ? Math.min(1,(e-eu)/(M.A-eu)) : 0, ym = 334 - 0.55*Pl;
+    const rAt = y => ru*(1 - 0.5*nf*Math.exp(-(((y-ym)/9)**2)));
+    dyn.replaceChildren();
+    svg.setAttribute("aria-label", `Zugprüfmaschine und Spannung-Dehnungs-Diagramm für ${m}: Dehnung ${f1(eps)} %, Spannung ${Math.round(s)} N/mm²${broke?", Probe gebrochen":""}.`);
+
+    /* bewegliche Teile: Traverse, Kraftmessdose, oberer Spannkopf */
+    K.shade(dyn, 26, yU-98, 298, 30, 3, .22);
+    add(dyn, "rect", {x:26, y:yU-98, width:298, height:30, rx:3, fill:wOr, stroke:"#7a4019"});
+    K.hi(dyn, 30, yU-96, 320, yU-96, 1.2, .5);
+    T(dyn, 175, yU-78, "Traverse (beweglich)", "lbl", {"text-anchor":"middle", style:"fill:#fff;font-size:13px"});
+    add(dyn, "rect", {x:148, y:yU-68, width:54, height:22, rx:2, fill:oMet, stroke:"#4b535e"});
+    add(dyn, "rect", {x:150, y:yU-61, width:50, height:6, fill:wGelb});
+    K.shade(dyn, 130, yU-46, 90, 46, 4);
+    add(dyn, "rect", {x:130, y:yU-46, width:90, height:46, rx:4, fill:wGum, stroke:"#15181c"});
+    add(dyn, "path", {d:`M142,${yU-42} L208,${yU-42} L190,${yU-4} L160,${yU-4} Z`, fill:oMet, stroke:"#4b535e"});
+    // Kraftanzeige an der Kraftmessdose
+    add(dyn, "rect", {x:64, y:yU-67, width:80, height:19, rx:4, fill:"#1c2430", "fill-opacity":.88});
+    T(dyn, 104, yU-53, `F = ${f1(s*S0/1000)} kN`, "lbl-s", {"text-anchor":"middle", style:"fill:#fff;font-family:var(--mono);font-size:11.5px"});
+    if(play && !broke) add(dyn, "line", {x1:350, y1:yU-62, x2:350, y2:yU-112, stroke:"#C0392B", "stroke-width":4, "marker-end":arUp});
+
+    /* Zugprobe */
+    const pts = [[396,12],[348,12]], r1 = rAt(334);
+    for(let t=0.1; t<=1.0001; t+=0.1) pts.push([348-14*t, 12+(r1-12)*(1-Math.cos(Math.PI*t))/2]);
+    for(let y=332; y>yTop; y-=2) pts.push([y, rAt(y)]);
+    const r2 = rAt(yTop); pts.push([yTop, r2]);
+    for(let t=0.1; t<=1.0001; t+=0.1) pts.push([yTop-14*t, r2+(12-r2)*(1-Math.cos(Math.PI*t))/2]);
+    pts.push([yTop-62, 12]);
+    const fill = lin(defs, REF.met, 0,0,1,0);
     if(!broke){
-      const p = `M${x0-10},${cy-28} L${x0+18},${cy-28} Q${x0+30},${cy-rr} ${x0+44},${cy-rr} L${330-50},${cy-rr} Q330,${cy-rn} ${330+50},${cy-rr} L${x1-44},${cy-rr} Q${x1-30},${cy-rr} ${x1-18},${cy-28} L${x1+10},${cy-28} L${x1+10},${cy+28} L${x1-18},${cy+28} Q${x1-30},${cy+rr} ${x1-44},${cy+rr} L${330+50},${cy+rr} Q330,${cy+rn} ${330-50},${cy+rr} L${x0+44},${cy+rr} Q${x0+30},${cy+rr} ${x0+18},${cy+28} L${x0-10},${cy+28} Z`;
-      svg.appendChild(el("path",{d:p, fill:st, stroke:"#3c454d"}));
+      add(dyn, "path", {d:sidePath(pts, 0), fill, stroke:"#4b535e", "stroke-width":.9});
     } else {
-      const g = el("g"); svg.appendChild(g);
-      g.appendChild(el("path",{d:half(x0-10, 2*330-(x0-10), 6), fill:st, stroke:"#3c454d"}));
-      const g2 = el("g",{transform:`translate(660,0) scale(-1,1)`}); svg.appendChild(g2);
-      g2.appendChild(el("path",{d:half(x0-10, 2*330-(x0-10), 6), fill:st, stroke:"#3c454d"}));
+      const rf = rAt(ym), lo = pts.filter(p => p[0] > ym).concat([[ym, rf]]), up = [[ym, rf]].concat(pts.filter(p => p[0] < ym));
+      const zig = (y, d) => ` L${cx-rf*.35},${y-3*d} L${cx+rf*.15},${y+1.5*d} L${cx+rf*.6},${y-2*d}`;
+      add(dyn, "path", {d:sidePath(lo, 0, zig(ym, 1)), fill, stroke:"#4b535e", "stroke-width":.9});
+      add(dyn, "path", {d:(() => { let d = `M${cx-up[0][1]},${ym-gap}` + ` L${cx-rf*.35},${ym-gap-3} L${cx+rf*.15},${ym-gap+1.5} L${cx+rf*.6},${ym-gap-2} L${cx+rf},${ym-gap}`;
+        up.forEach(([y,r]) => d += ` L${cx+r},${y-gap}`); for(let i=up.length-1; i>=0; i--) d += ` L${cx-up[i][1]},${up[i][0]-gap}`; return d+" Z"; })(), fill, stroke:"#4b535e", "stroke-width":.9});
     }
-    // Messmarken L0
-    const mk = 0.75*L0/2*(1+Math.min(eps,M.A)/100*1.6);
-    [330-mk, 330+mk].forEach(x => svg.appendChild(el("line",{x1:x, x2:x, y1:cy-rr-6, y2:cy-rr+4, style:"stroke:#C23A30;stroke-width:2"})));
-    T(svg, 330, cy-rr-12, broke ? `Lu = ${Math.round(150*(1+M.A/100))} mm` : `L = ${f1(150*(1+eps/100))} mm`, "lbl-s", {"text-anchor":"middle"});
-    T(svg, x0-40, cy+56, "F ←", "lbl", {"text-anchor":"middle"}); T(svg, x1+40, cy+56, "→ F", "lbl", {"text-anchor":"middle"});
-    // Diagramm
-    for(let v=0; v<=750; v+=150){ svg.appendChild(el("line",{x1:L, x2:R, y1:Y(v), y2:Y(v), class:"grid"})); T(svg, L-8, Y(v)+4, String(v), "lbl-s", {"text-anchor":"end"}); }
-    for(let e=0; e<=30; e+=5) T(svg, X(e), B+18, String(e), "lbl-s", {"text-anchor":"middle"});
-    svg.appendChild(el("path",{d:`M${L},${Tp-6} V${B} H${R+6}`, class:"axis"}));
-    T(svg, (L+R)/2, B+40, "Dehnung ε in %", "lbl-s", {"text-anchor":"middle"});
-    T(svg, 18, (Tp+B)/2, "Spannung σ in N/mm²", "lbl-s", {"text-anchor":"middle", transform:`rotate(-90 18 ${(Tp+B)/2})`});
-    let d = ""; const end = Math.min(eps, M.A);
-    for(let e=0; e<=end+1e-9; e+=0.05) d += `${d?"L":"M"}${X(e)},${Y(sig(M,e))} `;
-    if(broke) d += `L${X(M.A)},${Y(0)}`;
-    svg.appendChild(el("path",{d, style:"stroke:var(--blue);stroke-width:3;fill:none"}));
-    if(eps>=ee){ svg.appendChild(el("line",{x1:L, x2:X(ee+lu), y1:Y(M.Re), y2:Y(M.Re), style:"stroke:var(--ok);stroke-dasharray:4 3"})); T(svg, X(ee+lu)+6, Y(M.Re)+16, `Re = ${M.Re}`, "lbl", {style:"fill:var(--ok)"}); }
-    if(eps>=eu){ svg.appendChild(el("line",{x1:L, x2:X(eu), y1:Y(M.Rm), y2:Y(M.Rm), style:"stroke:#C2410C;stroke-dasharray:4 3"})); T(svg, X(eu), Y(M.Rm)-8, `Rm = ${M.Rm}`, "lbl", {"text-anchor":"middle", style:"fill:#C2410C"}); }
-    if(broke){ T(svg, X(M.A)+6, Y(0)-10, `A = ${M.A} %`, "lbl", {style:"fill:#B3261E"}); }
-    if(!broke) svg.appendChild(el("circle",{cx:X(eps), cy:Y(s), r:6, style:"fill:var(--blue)"}));
-    const phase = broke ? "gebrochen" : eps<ee ? "elastisch: geht bei Entlastung ganz zurück" : eps<=ee+lu ? "Fließen beginnt: Streckgrenze erreicht" : eps<=eu ? "plastisch: Verformung bleibt, Probe verfestigt" : "Einschnürung: Querschnitt wird lokal dünner";
+    // Gewinde der Probenköpfe
+    for(let y=350; y<396; y+=4) add(dyn, "line", {x1:cx-12, y1:y, x2:cx+12, y2:y+1.5, stroke:"#5f6874", "stroke-opacity":.55});
+    for(let y=yTop-60-gap; y<yTop-16-gap; y+=4) add(dyn, "line", {x1:cx-12, y1:y, x2:cx+12, y2:y+1.5, stroke:"#5f6874", "stroke-opacity":.55});
+
+    /* Längenmessarme (Extensometer) an den Messmarken */
+    const fa = 0.5-(100/P0)/2, yA = 334 - fa*Pl, yB = 334 - (1-fa)*Pl - gap;
+    add(dyn, "rect", {x:cx+62, y:yB-4, width:9, height:yA-yB+8, rx:1.5, fill:zGr, stroke:"#1f5a3c"});
+    [yA, yB].forEach(y => {
+      const r = rAt(y + (y===yB ? gap : 0));
+      add(dyn, "rect", {x:cx+r+2, y:y-2.5, width:62-r, height:5, rx:1.5, fill:oMet, stroke:"#6a727e", "stroke-width":.8});
+      add(dyn, "path", {d:`M${cx+r+3},${y-3} L${cx+r},${y} L${cx+r+3},${y+3} Z`, fill:"#4b535e"});
+      add(dyn, "line", {x1:cx-r-4, x2:cx-r+3, y1:y, y2:y, stroke:"#C23A30", "stroke-width":2});
+    });
+    T(dyn, cx+76, (yA+yB)/2+4, "Längenmess-", "lbl-s", {style:"fill:#2E8B57;font-weight:600"});
+    T(dyn, cx+76, (yA+yB)/2+18, "arme", "lbl-s", {style:"fill:#2E8B57;font-weight:600"});
+    // Maßlinie Messlänge
+    const Lmm = broke ? L0*(1+M.A/100) : L0*(1+eps/100);
+    add(dyn, "line", {x1:150, x2:150, y1:yB, y2:yA, stroke:"var(--ink)", "stroke-width":1});
+    [yA, yB].forEach(y => add(dyn, "line", {x1:145, x2:155, y1:y, y2:y, stroke:"var(--ink)", "stroke-width":1}));
+    T(dyn, 142, (yA+yB)/2-4, broke ? "Lu =" : "L =", "lbl-s", {"text-anchor":"end", style:"fill:var(--ink)"});
+    T(dyn, 142, (yA+yB)/2+11, `${f1(Lmm)} mm`, "lbl-s", {"text-anchor":"end", style:"fill:var(--ink);font-family:var(--mono)"});
+
+    /* Diagramm auf dem Bildschirm */
+    chart.replaceChildren();
+    const L=448, R=760, Tp=76, B=276, X = v => L+(R-L)*v/30, Y = v => B-(B-Tp)*v/750;
+    const tx = (x, y, s, a={}) => add(chart, "text", Object.assign({x, y, style:"fill:#3d454e;font-size:11px"}, a), [s]);
+    [["elastisch",COL.hooke],["Fließen",COL.lueders],["Gleichmaßdehnung",COL.gleich],["Einschnürung",COL.einsch]].reduce((x, [n, c]) => {
+      add(chart, "rect", {x, y:49, width:10, height:10, rx:2, fill:c, "fill-opacity":.8}); tx(x+14, 58, n); return x + 26 + n.length*6.1; }, 404);
+    for(let v=0; v<=750; v+=150){ add(chart, "line", {x1:L, x2:R, y1:Y(v), y2:Y(v), stroke:"#e3e7eb"}); tx(L-6, Y(v)+4, String(v), {"text-anchor":"end"}); }
+    for(let v=0; v<=30; v+=5) tx(X(v), B+15, String(v), {"text-anchor":"middle"});
+    add(chart, "path", {d:`M${L},${Tp-6} V${B} H${R+6}`, stroke:"#1D1D1B", "stroke-width":1.3, fill:"none"});
+    tx((L+R)/2, B+32, "Dehnung ε in %", {"text-anchor":"middle", style:"fill:#1D1D1B;font-size:12px;font-weight:600"});
+    tx(402, (Tp+B)/2, "Spannung σ in N/mm²", {"text-anchor":"middle", transform:`rotate(-90 402 ${(Tp+B)/2})`, style:"fill:#1D1D1B;font-size:12px;font-weight:600"});
+    const regs = [[0, ee, COL.hooke], [ee, ee+lu, COL.lueders], [ee+lu, eu, COL.gleich], [eu, M.A, COL.einsch]];
+    regs.forEach(([a, b0, c]) => { const b = Math.min(b0, e); if(b <= a) return;
+      let d = ""; for(let v=a; v<b; v+=(a>=ee && a<ee+lu ? 0.005 : 0.05)) d += `${d?"L":"M"}${X(v)},${Y(sig(M,v))} `; d += `L${X(b)},${Y(sig(M,b))} `;
+      add(chart, "path", {d:`${d}L${X(b)},${Y(0)} L${X(a)},${Y(0)} Z`, fill:c, "fill-opacity":.2});
+      add(chart, "path", {d, stroke:c, "stroke-width":3, fill:"none", "stroke-linejoin":"round"}); });
+    if(broke) add(chart, "line", {x1:X(M.A), x2:X(M.A), y1:Y(sig(M, M.A)), y2:Y(0), stroke:COL.einsch, "stroke-width":2, "stroke-dasharray":"4 3"});
+    if(eps>=ee){ add(chart, "line", {x1:L, x2:X(ee), y1:Y(M.Re), y2:Y(M.Re), stroke:"#39424c", "stroke-dasharray":"4 3"}); tx(X(ee)-2, Y(M.Re)-12, `Re = ${M.Re} N/mm²`, {style:`fill:${COL.lueders};font-size:12px;font-weight:700`}); }
+    if(eps>=eu){ add(chart, "line", {x1:L, x2:X(eu), y1:Y(M.Rm), y2:Y(M.Rm), stroke:"#39424c", "stroke-dasharray":"4 3"}); tx(X(eu), Y(M.Rm)-8, `Rm = ${M.Rm} N/mm²`, {"text-anchor":"middle", style:`fill:${COL.gleich};font-size:12px;font-weight:700`}); }
+    if(broke) tx(X(M.A)-6, Y(0)-10, `A = ${M.A} %`, {"text-anchor":"end", style:"fill:#B3261E;font-size:12px;font-weight:700"});
+    { // Lupe: Streckgrenzenbereich vergrößert
+      const zl=448, zr=756, zt=346, zb=414, e0=0.6, e1=ee+lu+0.6, s0=0.78*M.Re, s1=1.06*M.Re;
+      const ZX = v => zl+(zr-zl)*(v-e0)/(e1-e0), ZY = v => zb-(zb-zt)*(v-s0)/(s1-s0);
+      add(chart, "rect", {x:zl-48, y:zt-26, width:zr-zl+56, height:zb-zt+48, rx:4, fill:"#fbfcfd", stroke:"#9aa3ad"});
+      tx(zl-40, zt-10, "Lupe: Bereich der Streckgrenze (vergrößert)", {style:"fill:#1D1D1B;font-size:11px;font-weight:700"});
+      add(chart, "rect", {x:zl, y:zt, width:zr-zl, height:zb-zt, fill:"none", stroke:"#d5dade"});
+      [[M.Re,"Re"]].forEach(([v,n]) => { add(chart, "line", {x1:zl, x2:zr, y1:ZY(v), y2:ZY(v), stroke:"#39424c", "stroke-dasharray":"3 3", "stroke-width":.8}); tx(zl-4, ZY(v)+4, n, {"text-anchor":"end", style:`fill:${COL.lueders};font-size:10.5px;font-weight:700`}); });
+      const segs = [[e0, ee, COL.hooke], [ee, ee+lu, COL.lueders], [ee+lu, e1, COL.gleich]];
+      segs.forEach(([a, b0, c]) => { const b = Math.min(b0, e); if(b <= a) return; let d = "";
+        for(let v=a; v<b; v+=0.004){ const sv = sig(M,v); if(sv>=s0) d += `${d?"L":"M"}${ZX(v)},${ZY(sv)} `; }
+        const sb = sig(M,b); if(sb>=s0) d += `${d?"L":"M"}${ZX(b)},${ZY(sb)}`;
+        if(d) add(chart, "path", {d, stroke:c, "stroke-width":2, fill:"none", "stroke-linejoin":"round"}); });
+      if(!broke && eps<=e1 && s>=s0) add(chart, "circle", {cx:ZX(eps), cy:ZY(s), r:4, fill:"#1D1D1B"});
+      tx((zl+zr)/2, zb+13, "Dehnung ε →", {"text-anchor":"middle", style:"fill:#3d454e;font-size:10px"});
+    }
+    const cNow = eps<ee ? COL.hooke : eps<=ee+lu ? COL.lueders : eps<=eu ? COL.gleich : COL.einsch;
+    if(!broke) add(chart, "circle", {cx:X(eps), cy:Y(s), r:5.5, fill:cNow, stroke:"#fff", "stroke-width":2});
+
+    const phase = broke ? "gebrochen" : eps<ee ? "elastisch: geht bei Entlastung ganz zurück" : eps<=ee+lu ? "Streckgrenze Re erreicht: Kraft fällt ab, Probe fließt ruckartig (Lüdersbereich)" : eps<=eu ? "plastisch: Verformung bleibt, Probe verfestigt" : "Einschnürung: Querschnitt wird lokal dünner";
     const bleibt = broke ? M.A : Math.max(0, eps - s/(M.Re/ee));
     $("#zug-v").textContent = f1(eps)+" %";
-    $("#zug-out").innerHTML = `<span>Spannung σ</span><b>${Math.round(s)} N/mm²</b><span>Zustand</span><b>${phase}</b><span>Nach Entlasten bleibt</span><b>${f1(bleibt)} % Dehnung</b>`;
+    $("#zug-out").innerHTML = `<span>Kraft F</span><b>${f1(s*S0/1000)} kN</b><span>Spannung σ = F/S₀</span><b>${Math.round(s)} N/mm²</b><span>Messlänge</span><b>${f1(Lmm)} mm</b><span>Zustand</span><b>${phase}</b><span>Nach Entlasten bleibt</span><b>${f1(bleibt)} % Dehnung</b>`;
     ctrl.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m===m));
   }
-  const A = anim(host, dt => { if(!play) return; eps += 6*dt; if(eps>MATS[m].A+1.5){ eps = MATS[m].A+1.5; play=false; $("#zug-play").textContent="Versuch abspielen"; if(A.running) A.toggle(); } $("#zug-r").value = eps; draw(); });
+  const A = anim(host, dt => { if(!play) return; eps += (eps < ee+lu ? 0.35 : 1.6)*dt; if(eps>MATS[m].A+1.5){ eps = MATS[m].A+1.5; play=false; $("#zug-play").textContent="Versuch abspielen"; if(A.running) A.toggle(); } $("#zug-r").value = eps; draw(); });
   if(A.running) A.toggle();
-  $("#zug-play").addEventListener("click", () => { play = !play; if(play && eps>MATS[m].A) eps = 0; if(play && !A.running) A.toggle(); if(!play && A.running) A.toggle(); $("#zug-play").textContent = play ? "Anhalten" : "Versuch abspielen"; });
+  $("#zug-play").addEventListener("click", () => { play = !play; if(play && eps>MATS[m].A) eps = 0; if(play && !A.running) A.toggle(); if(!play && A.running) A.toggle(); $("#zug-play").textContent = play ? "Anhalten" : "Versuch abspielen"; draw(); });
   $("#zug-r").addEventListener("input", e => { eps = +e.target.value; draw(); });
   ctrl.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if(b){ m = b.dataset.m; eps = 0; $("#zug-r").value = 0; draw(); } });
   draw();
 })();
 
-/* ---------- Kerbschlagbiegeversuch (Simulation) ---------- */
+/* ---------- Kerbschlagbiegeversuch (Simulation: Pendelschlagwerk mit Schleppzeiger) ---------- */
 (function figKerb(){
   const host = $("#fig-kerb"), ctrl = $("#ctrl-kerb"); if(!host) return;
   const MATS = {S235JR:{T0:10}, S355J0:{T0:-8}, S355J2:{T0:-28}};
   const KV = (M,t) => 5 + 57.5*(1+Math.tanh((t-M.T0)/12));
-  let m = "S235JR", t = 20, phi = -140, phiEnd = null, run = false, hit = false, kv = null;
+  let m = "S235JR", t = 20;
   ctrl.innerHTML = `<div class="segbtns">${Object.keys(MATS).map(k=>`<button type="button" data-m="${k}" class="mono">${k}</button>`).join("")}</div>
     <label><span>Prüftemperatur der Probe <span class="val" id="kb-v"></span></span><input type="range" id="kb-r" min="-60" max="40" step="1" value="20"></label>
-    <div class="row"><button type="button" class="btn small" id="kb-go">Pendel auslösen</button></div><div class="readout" id="kb-out"></div>`;
-  const W=660, H=385, px=150, py=150, Lr=130, cl=370, cr=645, ct=40, cb=290;
+    <div class="row"><button type="button" class="btn small" id="kb-go">Pendel auslösen</button></div><div class="readout" id="kb-out"></div>
+    <p class="small muted">Blass dargestellt: Startlage des Hammers und höchster Punkt nach dem Durchschlagen. Der rote Schleppzeiger bleibt dort stehen und zeigt die Kerbschlagarbeit.</p>`;
+
+  const W=800, H=520, px=215, py=180, Lp=165, sx=px-36, cl=515, cr=785, ct=50, cb=300;
   const X = v => cl+(cr-cl)*(v+60)/100, Y = v => cb-(cb-ct)*v/130;
-  function draw(){
-    const M = MATS[m];
-    const {svg, defs} = svgRoot(host, W, H, `Pendelschlagwerk und Kerbschlag-Temperatur-Kurve für ${m} bei ${t} °C.`);
-    const st = lin(defs, MAT.steel, 0,0,1,0), stD = lin(defs, MAT.steelDark), sh = shadow(defs, 3, 3, .3);
-    // Gestell
-    svg.appendChild(el("path",{d:`M${px-70},${py+Lr+60} L${px-20},${py-10} L${px+20},${py-10} L${px+70},${py+Lr+60} Z`, fill:"none", style:"stroke:#8c98a2;stroke-width:10;stroke-linejoin:round", opacity:.55}));
-    svg.appendChild(el("rect",{x:px-90, y:py+Lr+56, width:180, height:16, rx:3, fill:stD}));
-    // Widerlager und Probe
-    svg.appendChild(el("rect",{x:px-44, y:py+Lr+16, width:22, height:40, fill:stD})); svg.appendChild(el("rect",{x:px+22, y:py+Lr+16, width:22, height:40, fill:stD}));
-    const yS = py+Lr+8, zaeh = kv!=null && kv>=50;
-    if(!hit) svg.appendChild(el("path",{d:`M${px-46},${yS} h88 v14 h-88 z M${px-4},${yS+14} l4,-6 l4,6`, fill:st, stroke:"#3c454d", "fill-rule":"evenodd"}));
-    else if(zaeh) svg.appendChild(el("path",{d:`M${px-40},${yS-2} L${px-2},${yS+26} L${px+2},${yS+26} L${px+40},${yS-2} L${px+40},${yS+10} L${px+2},${yS+38} L${px-2},${yS+38} L${px-40},${yS+10} Z`, fill:st, stroke:"#3c454d"}));
-    else { svg.appendChild(el("rect",{x:px-80, y:yS+30, width:44, height:14, fill:st, stroke:"#3c454d", transform:`rotate(-25 ${px-58} ${yS+37})`})); svg.appendChild(el("rect",{x:px+40, y:yS+26, width:44, height:14, fill:st, stroke:"#3c454d", transform:`rotate(30 ${px+62} ${yS+33})`})); }
-    // Probenfarbe (Temperatur)
-    T(svg, px, py+Lr+92, `Probe: ${t} °C`, "lbl-s", {"text-anchor":"middle", style:t<0?"fill:var(--blue)":""});
-    // Pendel
-    const a = phi*Math.PI/180, hx = px+Lr*Math.sin(a), hy = py+Lr*Math.cos(a);
-    if(phiEnd!=null && !run){ const b = phiEnd*Math.PI/180; svg.appendChild(el("line",{x1:px, y1:py, x2:px+70*Math.sin(b), y2:py+70*Math.cos(b), style:"stroke:#C23A30;stroke-width:3"})); }
-    svg.appendChild(el("line",{x1:px, y1:py, x2:hx, y2:hy, style:"stroke:#56616b;stroke-width:7;stroke-linecap:round"}));
-    svg.appendChild(el("g",{transform:`translate(${hx},${hy}) rotate(${-phi})`, filter:sh},[el("path",{d:"M-30,-12 L30,-12 L30,14 L4,22 L0,30 L-4,22 L-30,14 Z", fill:st, stroke:"#3c454d"})]));
-    svg.appendChild(el("circle",{cx:px, cy:py, r:9, fill:rad(defs,[[0,"#f4f7f9"],[.6,"#8c98a2"],[1,"#3a434b"]])}));
-    // Diagramm
-    for(let v=0; v<=120; v+=30){ svg.appendChild(el("line",{x1:cl, x2:cr, y1:Y(v), y2:Y(v), class:"grid"})); T(svg, cl-6, Y(v)+4, String(v), "lbl-s", {"text-anchor":"end"}); }
-    for(let v=-60; v<=40; v+=20) T(svg, X(v), cb+18, String(v).replace("-","−"), "lbl-s", {"text-anchor":"middle"});
-    svg.appendChild(el("path",{d:`M${cl},${ct-6} V${cb} H${cr}`, class:"axis"}));
-    T(svg, (cl+cr)/2, cb+40, "Prüftemperatur in °C", "lbl-s", {"text-anchor":"middle"});
-    T(svg, cl-36, (ct+cb)/2, "Kerbschlagarbeit KV in J", "lbl-s", {"text-anchor":"middle", transform:`rotate(-90 ${cl-36} ${(ct+cb)/2})`});
-    svg.appendChild(el("line",{x1:cl, x2:cr, y1:Y(27), y2:Y(27), style:"stroke:#C2410C;stroke-width:1.5;stroke-dasharray:6 4"})); T(svg, cr-4, Y(27)-6, "27 J", "lbl-s", {"text-anchor":"end", style:"fill:#C2410C"});
-    [[20,"R"],[0,"0"],[-20,"2"]].forEach(([v,s]) => { svg.appendChild(el("line",{x1:X(v), x2:X(v), y1:ct, y2:cb, style:"stroke:var(--muted);stroke-dasharray:2 4"})); T(svg, X(v), ct-4, "J"+s, "lbl-s", {"text-anchor":"middle", style:"font-weight:700"}); });
+  const Emax = 300, TH0 = 140*Math.PI/180, c0 = 1-Math.cos(TH0);
+  const thOf = E => Math.acos(Math.max(-1, Math.min(1, 1 - c0*(1-E/Emax))));   // Steigwinkel bei Restenergie
+  const W0 = 2*Math.PI/1.8, BETA = 0.5, DEG = 180/Math.PI;
+  let phase = "idle", th = TH0, om = 0, thP = 0, thEnd = null, kv = null, shown = false, tHit = 0, frags = [];
+
+  const {svg, defs} = svgRoot(host, W, H, "");
+  const K = refKit(defs), zMet = K.z(REF.met), zGrau = K.z(REF.grau), wGum = K.w(REF.gum), wGelb = K.w(REF.gelb), oMet = K.w(REF.oMet), oRot = K.w(REF.oRot), oGrau = K.w(REF.oGrau);
+  const pat = LM.G.uid("gi"), clip = LM.G.uid("ws");
+  defs.appendChild(el("pattern",{id:pat, width:6, height:5.2, patternUnits:"userSpaceOnUse"},[el("circle",{cx:3, cy:2.6, r:1.4, fill:"#5b636c", "fill-opacity":.3})]));
+  defs.appendChild(el("clipPath",{id:clip},[el("rect",{x:32, y:432, width:366, height:7})]));
+  const sch = rad(defs, [[0,"#1c2430",.32],[1,"#1c2430",0]], .5, .5, .5), face = rad(defs, [[0,"#ffffff"],[.7,"#f6f7f5"],[1,"#dde1e5"]], .42, .36, .72);
+  const pshadow = shadow(defs, 2, 3, .25);
+  const back = add(svg,"g"), gSpec = add(svg,"g"), gDial = add(svg,"g"), gGhost = add(svg,"g"), gPtr = add(svg,"g"), gPend = add(svg,"g"), gLbl = add(svg,"g"), gChart = add(svg,"g"), gInset = add(svg,"g");
+
+  /* --- feststehende Teile --- */
+  add(back, "circle", {cx:px, cy:py, r:Lp, fill:"none", stroke:"#5b636c", "stroke-width":1.4, "stroke-dasharray":"7 6", "stroke-opacity":.75});
+  ["22,418 22,262 112,300 112,418", "408,418 408,262 318,300 318,418"].forEach(p => {
+    add(back, "polygon", {points:p, fill:"#e6e9ec", "fill-opacity":.25}); add(back, "polygon", {points:p, fill:`url(#${pat})`});
+    const q = p.split(" "); add(back, "polyline", {points:q.join(" "), fill:"none", stroke:"#2b3138", "stroke-width":3.4, "stroke-opacity":.85, "stroke-linejoin":"round", "stroke-linecap":"round"});
+  });
+  add(back, "ellipse", {cx:215, cy:446, rx:205, ry:7.5, fill:sch});
+  add(back, "rect", {x:28, y:430, width:374, height:11, fill:"#2b2f36"});
+  const st = add(back, "g", {"clip-path":`url(#${clip})`});
+  for(let x=20; x<410; x+=18) add(st, "polygon", {points:`${x},441 ${x+9},441 ${x+16.5},430 ${x+7.5},430`, fill:"#f2c21b"});
+  add(back, "rect", {x:20, y:418, width:390, height:12, rx:3, fill:wGelb, stroke:"#8a6d0c", "stroke-width":.9}); K.hi(back, 24, 419.5, 406, 419.5, 1.2, .6);
+  K.shade(back, px-20, 222, 40, 196, 1.5, .2);
+  add(back, "rect", {x:px-20, y:222, width:40, height:196, rx:1.5, fill:zGrau, stroke:"#565e6a"}); K.hi(back, px-11, 226, px-11, 414, 2.3, .55);
+  add(back, "rect", {x:px-27, y:410, width:54, height:8, fill:wGum});
+  K.shade(back, px-50, py-60, 100, 108, 4, .22);
+  add(back, "rect", {x:px-50, y:py-60, width:100, height:108, rx:4, fill:wGum, stroke:"#15181c", "stroke-width":.9});
+  for(let i=0;i<5;i++) add(back, "rect", {x:px-26, y:py-52+i*5.3, width:52, height:2.6, rx:1, fill:"#0f1215"});
+  K.hi(back, px-46, py-58.5, px+46, py-58.5, 1, .35);
+  // Widerlager
+  K.shade(back, px-82, 386, 60, 32, 1, .2);
+  add(back, "rect", {x:px-82, y:386, width:60, height:32, rx:1, fill:oMet, stroke:"#4b535e", "stroke-width":.9});
+  add(back, "rect", {x:sx-9, y:376, width:18, height:10, fill:zMet, stroke:"#4b535e", "stroke-width":.9});
+  K.hi(back, px-80, 387.5, px-24, 387.5, 1.2, .7);
+  [px-72, px-60].forEach(x => add(back, "circle", {cx:x, cy:404, r:2.8, fill:K.k, stroke:"#2b3138", "stroke-width":.6}));
+  const tLbl = add(back, "text", {x:px-52, y:466, "text-anchor":"middle", class:"lbl-s"}, [""]);
+
+  /* Messuhr (Skala 0 … 300 J, Lage = Steigwinkel des Pendels) */
+  const dir = (a, r) => [px + r*Math.sin(a), py + r*Math.cos(a)];
+  add(gDial, "circle", {cx:px, cy:py, r:46, fill:K.k, stroke:"#4b535e"});
+  add(gDial, "circle", {cx:px, cy:py, r:40, fill:face, stroke:"#8a939e", "stroke-width":.8});
+  for(let E=0; E<=300; E+=10){ const a = -thOf(E), [x1,y1] = dir(a, 39), [x2,y2] = dir(a, E%50 ? 35 : 31);
+    add(gDial, "line", {x1, y1, x2, y2, stroke:"#1D1D1B", "stroke-width":E%50 ? .8 : 1.4}); }
+  [0,100,200,300].forEach(E => { const [x,y] = dir(-thOf(E), 23); add(gDial, "text", {x, y:y+3.5, "text-anchor":"middle", style:"fill:#1D1D1B;font-size:9.5px;font-weight:700"}, [String(E)]); });
+  add(gDial, "text", {x:px+19, y:py+15, "text-anchor":"middle", style:"fill:#1D1D1B;font-size:9px;font-weight:700"}, ["Joule"]);
+
+  /* Pendel: Pendelarm, Hammer mit Finne (lokale Koordinaten, Drehachse im Ursprung) */
+  function pendulum(parent, op){
+    const g = add(parent, "g", {opacity:op});
+    add(g, "rect", {x:-5.5, y:0, width:11, height:Lp-22, fill:zMet, stroke:"#4b535e", "stroke-width":.9});
+    add(g, "line", {x1:-2.5, y1:12, x2:-2.5, y2:Lp-26, stroke:"#fff", "stroke-width":1.6, "stroke-opacity":.6});
+    add(g, "path", {d:`M-32,${Lp-9} L-43,${Lp-2.5} L-43,${Lp+2.5} L-32,${Lp+9} Z`, fill:oMet, stroke:"#4b535e", "stroke-width":.9});
+    add(g, "path", {d:`M-26,${Lp-24} H26 L32,${Lp-18} V${Lp+18} L26,${Lp+24} H-26 L-32,${Lp+18} V${Lp-18} Z`, fill:oGrau, stroke:"#2f353c"});
+    add(g, "line", {x1:-24, y1:Lp-22, x2:24, y2:Lp-22, stroke:"#fff", "stroke-opacity":.45, "stroke-width":1.1});
+    [Lp-10, Lp+10].forEach(y => add(g, "circle", {cx:12, cy:y, r:3.3, fill:K.k, stroke:"#2b3138", "stroke-width":.6}));
+    return g;
+  }
+  const rot = (g, a) => g.setAttribute("transform", `translate(${px} ${py}) rotate(${-a*DEG})`);
+  const ghostA = pendulum(gGhost, .32), ghostE = pendulum(gGhost, .32);
+  const ptr = add(gPtr, "g");
+  add(ptr, "line", {x1:0, y1:-8, x2:0, y2:37, stroke:"#C0392B", "stroke-width":2.6, "stroke-linecap":"round"});
+  add(ptr, "circle", {cx:0, cy:0, r:4, fill:oRot});
+  const real = pendulum(gPend, 1); real.setAttribute("filter", pshadow);
+  const realWrap = add(gPend, "g"); realWrap.appendChild(real);
+  add(gPend, "circle", {cx:px, cy:py, r:8, fill:K.k, stroke:"#2b3138", "stroke-width":.7});
+  add(gPend, "circle", {cx:px, cy:py, r:2, fill:"#2b3138"});
+
+  /* Probe in der Vorderansicht (Querschnitt 10 × 10 mm) und Bruchstücke */
+  function drawSpec(){
+    gSpec.replaceChildren();
+    if(kv==null){ add(gSpec, "rect", {x:sx-8, y:360, width:16, height:16, fill:oRot, stroke:"#7a1f17", "stroke-width":.9}); K.hi(gSpec, sx-6.5, 361.5, sx+6.5, 361.5, 1, .6); return; }
+    if(tHit > 1.4) return;
+    frags.forEach(f => { const x = sx + f.vx*tHit, y = 368 + f.vy*tHit + 450*tHit*tHit, op = tHit < .8 ? 1 : Math.max(0, 1-(tHit-.8)/.6);
+      add(gSpec, "rect", {x:x-f.w/2, y:y-8, width:f.w, height:16, fill:oRot, stroke:"#7a1f17", "stroke-width":.9, opacity:op, transform:`rotate(${f.r*tHit} ${x} ${y})`}); });
+  }
+
+  /* Probe nach dem Versuch (Seitenansicht) */
+  /* Probe vor/nach dem Versuch: Seitenansicht (gebürsteter Stahl, V-Kerbe) und Blick auf die Bruchfläche */
+  const brush = LM.G.uid("br");
+  defs.appendChild(el("pattern",{id:brush, width:40, height:2.2, patternUnits:"userSpaceOnUse"},[
+    el("line",{x1:0, y1:.6, x2:40, y2:.6, stroke:"#ffffff", "stroke-opacity":.13, "stroke-width":.7}),
+    el("line",{x1:0, y1:1.7, x2:40, y2:1.7, stroke:"#0b0f14", "stroke-opacity":.14, "stroke-width":.6})]));
+  const stBar = lin(defs, [[0,"#7d8792"],[.18,"#5d6772"],[.5,"#4a535d"],[.82,"#3d454e"],[1,"#2f363d"]], 0,0,0,1);
+  const rnd = seed => () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  function drawInset(){
+    gInset.replaceChildren();
+    const g = gInset, y0 = 356, h0 = 156;
+    add(g, "rect", {x:cl-10, y:y0, width:cr-cl+12, height:h0, rx:8, style:"fill:var(--surface2);stroke:var(--border)"});
+    T(g, cl, y0+19, kv==null ? "Probe vor dem Versuch" : "Probe nach dem Versuch", "lbl-s", {style:"fill:var(--ink);font-weight:700;font-size:13px"});
+    T(g, 598, y0+38, "Seitenansicht", "lbl-s", {"text-anchor":"middle"});
+    T(g, 740, y0+38, kv==null ? "Querschnitt" : "Bruchfläche", "lbl-s", {"text-anchor":"middle"});
+    const typ = kv==null ? "neu" : kv>=50 ? "zaeh" : kv>=27 ? "misch" : "sproede";
+
+    /* --- Seitenansicht: 55 × 10 mm, V-Kerbe 2 mm tief oben, Schlag von unten auf die Rückseite --- */
+    const c = 598, yt = 418, s = 2.9, Hh = 10*s, half = 27.5*s, nd = 2*s, nw = Math.tan(22.5*Math.PI/180)*nd;
+    // Bruchprofil von der Kerbspitze (oben) bis zur Rückseite (unten): Versatz in x
+    const R = rnd(typ==="sproede" ? 7 : typ==="misch" ? 11 : 23), prof = [];
+    const n = 12;
+    for(let i=0; i<=n; i++){ const f = i/n, y = yt+nd + f*(Hh-nd);
+      let dx = 0;
+      if(typ==="sproede") dx = (R()-.5)*2.2;
+      else if(typ==="misch") dx = (f>.72 ? (f-.72)*16 : 0) + (f<.12 ? -(.12-f)*14 : 0) + (R()-.5)*2.6;
+      else dx = Math.sin(f*Math.PI)*4.5 + (R()-.5)*3.4;
+      prof.push([dx, y]); }
+    const halfPath = side => {          // side −1 = links, +1 = rechts; Bruchkante bei x = c
+      const o = c + side*half, dent = typ==="zaeh" ? 3.2 : typ==="misch" ? 1.4 : 0;
+      let d = `M${o},${yt} L${c+side*nw},${yt} L${c},${yt+nd}`;
+      prof.forEach(([dx,y]) => d += ` L${c+dx},${y}`);
+      if(dent) d += ` Q${c+side*7},${yt+Hh-dent} ${c+side*14},${yt+Hh}`;
+      return d + ` L${o},${yt+Hh} Z`;
+    };
+    const drawBar = (d, tr) => {
+      const gg = add(g, "g", {transform:tr||""});
+      add(gg, "path", {d, fill:"#1c2430", "fill-opacity":.22, filter:K.blur, transform:"translate(2 3)"});
+      add(gg, "path", {d, fill:stBar}); add(gg, "path", {d, fill:`url(#${brush})`});
+      add(gg, "path", {d, fill:"none", stroke:"#20262c", "stroke-width":.9, "stroke-linejoin":"round"});
+      return gg;
+    };
+    let side, face1, face2;
+    if(typ==="neu"){
+      drawBar(`M${c-half},${yt} L${c-nw},${yt} L${c},${yt+nd} L${c+nw},${yt} L${c+half},${yt} L${c+half},${yt+Hh} L${c-half},${yt+Hh} Z`);
+      add(g, "line", {x1:c, y1:yt+Hh+24, x2:c, y2:yt+Hh+6, stroke:"#C0392B", "stroke-width":3, "marker-end":LM.G.arrowDefs(defs, "#C0392B")});
+      T(g, c+8, yt+Hh+22, "Schlag", "lbl-s", {style:"fill:#C0392B;font-weight:600"});
+      [c-half+6, c+half-6].forEach(x => add(g, "path", {d:`M${x-6},${yt-8} L${x+6},${yt-8} L${x},${yt-1} Z`, fill:"#8c98a2"}));
+      side = "V-Kerbe oben, auf zwei Auflagern"; face1 = "10 × 8 mm"; face2 = "unter der Kerbe";
+    } else {
+      const [ang, gap] = typ==="zaeh" ? [21, 1.2] : typ==="misch" ? [8, 5] : [0.6, 13];
+      [-1, 1].forEach(sd => {
+        const piv = `${c} ${yt+Hh}`;
+        drawBar(halfPath(sd), `translate(${sd*gap/2} ${typ==="zaeh" ? -4 : 0}) rotate(${sd*ang} ${piv})`);
+      });
+      side = typ==="zaeh" ? "zäh: stark verbogen" : typ==="misch" ? "Mischbruch: leicht verbogen" : "spröde: kaum verformt";
+      face1 = typ==="zaeh" ? "matt, faserig," : typ==="misch" ? "Rand faserig," : "glänzend,";
+      face2 = typ==="zaeh" ? "seitlich breiter" : typ==="misch" ? "Mitte kristallin" : "kristallin, glatt";
+    }
+    T(g, c, y0+h0-9, side, "lbl-s", {"text-anchor":"middle"});
+
+    /* --- Blick auf den Querschnitt bzw. die Bruchfläche (10 × 10 mm) --- */
+    const fx = 740, fy = 404, a = 52, nf = a*0.2, Rf = rnd(typ.length*97+13);
+    const fg = add(g, "g");
+    // Umriss: bei zähem Bruch seitliche Breitung auf der gestauchten Seite (unten), Einzug an der Kerbe
+    const bt = typ==="zaeh" ? 5 : typ==="misch" ? 2 : 0, tp = typ==="zaeh" ? -2 : 0;
+    const outline = `M${fx-a/2-tp},${fy+nf} L${fx+a/2+tp},${fy+nf} Q${fx+a/2+bt*.7},${fy+a*.6} ${fx+a/2+bt},${fy+a} L${fx-a/2-bt},${fy+a} Q${fx-a/2-bt*.7},${fy+a*.6} ${fx-a/2-tp},${fy+nf} Z`;
+    add(fg, "path", {d:outline, fill:"#1c2430", "fill-opacity":.22, filter:K.blur, transform:"translate(2 3)"});
+    // Kerbflanken (2 mm)
+    add(fg, "rect", {x:fx-a/2-tp, y:fy, width:a+2*tp, height:nf, fill:lin(defs, [[0,"#a9b2bc"],[1,"#7f8994"]]), stroke:"#20262c", "stroke-width":.8});
+    if(typ==="neu"){
+      add(fg, "path", {d:outline, fill:stBar}); add(fg, "path", {d:outline, fill:`url(#${brush})`});
+    } else {
+      const clipId = LM.G.uid("bf"); defs.appendChild(el("clipPath",{id:clipId},[el("path",{d:outline})]));
+      const cg = add(fg, "g", {"clip-path":`url(#${clipId})`});
+      const fib = typ!=="sproede";
+      add(cg, "rect", {x:fx-a, y:fy, width:2*a, height:a+4, fill: fib ? "#6f7780" : lin(defs, [[0,"#c7ced5"],[.5,"#9ea8b2"],[1,"#b5bdc5"]], 0,0,1,1)});
+      if(fib){ // faserige, matte Struktur
+        for(let i=0;i<260;i++){ const x = fx-a/2-bt+Rf()*(a+2*bt), y = fy+nf+Rf()*(a-nf);
+          add(cg, "circle", {cx:x, cy:y, r:.4+Rf()*.9, fill:Rf()<.5 ? "#4b525a" : "#8d959d", "fill-opacity":.7}); }
+      }
+      // kristalliner Bereich: glitzernde Spaltflächen
+      const cw = typ==="sproede" ? a+10 : typ==="misch" ? a*.52 : 0, chh = typ==="sproede" ? a : (a-nf)*.5;
+      if(cw){ const cx0 = fx, cy0 = typ==="sproede" ? fy+a/2+nf/2 : fy+nf+(a-nf)*.42;
+        if(typ==="misch") add(cg, "ellipse", {cx:cx0, cy:cy0, rx:cw/2, ry:chh/2, fill:"#a9b2bb"});
+        for(let i=0;i<(typ==="sproede"?170:60);i++){
+          const x = cx0+(Rf()-.5)*cw*(typ==="misch"?.9:1), y = cy0+(Rf()-.5)*chh*(typ==="misch"?.9:1), r = 1.2+Rf()*2.4, w = Rf()*Math.PI;
+          const pts = [0,1,2].map(k => `${(x+r*Math.cos(w+k*2.1)).toFixed(1)},${(y+r*Math.sin(w+k*2.1)).toFixed(1)}`).join(" ");
+          const l = Rf(); add(cg, "polygon", {points:pts, fill:l>.55 ? "#ffffff" : l>.25 ? "#d9dfe5" : "#6d7781", "fill-opacity":l>.55 ? .85 : .7}); }
+      }
+      if(fib){ // Scherlippen an den Rändern
+        add(cg, "path", {d:outline, fill:"none", stroke:"#a3abb3", "stroke-width":typ==="zaeh" ? 9 : 6, "stroke-opacity":.55});
+      }
+      add(fg, "path", {d:outline, fill:"none", stroke:"#20262c", "stroke-width":.9});
+    }
+    add(fg, "path", {d:outline, fill:"none", stroke:"#20262c", "stroke-width":.9});
+    T(g, fx, fy+a+20, face1, "lbl-s", {"text-anchor":"middle"});
+    T(g, fx, fy+a+34, face2, "lbl-s", {"text-anchor":"middle"});
+  }
+
+  /* KV-T-Diagramm */
+  function drawChart(){
+    gChart.replaceChildren(); const g = gChart, M = MATS[m];
+    for(let v=0; v<=120; v+=30){ add(g, "line", {x1:cl, x2:cr, y1:Y(v), y2:Y(v), class:"grid"}); T(g, cl-6, Y(v)+4, String(v), "lbl-s", {"text-anchor":"end"}); }
+    for(let v=-60; v<=40; v+=20) T(g, X(v), cb+18, String(v).replace("-","−"), "lbl-s", {"text-anchor":"middle"});
+    add(g, "path", {d:`M${cl},${ct-6} V${cb} H${cr}`, class:"axis"});
+    T(g, (cl+cr)/2, cb+40, "Prüftemperatur in °C", "lbl-s", {"text-anchor":"middle"});
+    T(g, cl-36, (ct+cb)/2, "Kerbschlagarbeit KV in J", "lbl-s", {"text-anchor":"middle", transform:`rotate(-90 ${cl-36} ${(ct+cb)/2})`});
+    add(g, "line", {x1:cl, x2:cr, y1:Y(27), y2:Y(27), style:"stroke:#C2410C;stroke-width:1.5;stroke-dasharray:6 4"}); T(g, cr-4, Y(27)-6, "27 J", "lbl-s", {"text-anchor":"end", style:"fill:#C2410C"});
+    [[20,"R"],[0,"0"],[-20,"2"]].forEach(([v,s]) => { add(g, "line", {x1:X(v), x2:X(v), y1:ct, y2:cb, style:"stroke:var(--muted);stroke-dasharray:2 4"}); T(g, X(v), ct-4, "J"+s, "lbl-s", {"text-anchor":"middle", style:"font-weight:700"}); });
     Object.keys(MATS).forEach(k => { let d=""; for(let v=-60; v<=40; v+=1) d += `${d?"L":"M"}${X(v)},${Y(KV(MATS[k],v))} `;
-      svg.appendChild(el("path",{d, style:`stroke:${k===m?"var(--blue)":"var(--muted)"};stroke-width:${k===m?3:1.2};fill:none;opacity:${k===m?1:.5}`})); });
-    T(svg, X(-58), Y(112), "zäh (Hochlage)", "lbl-s"); T(svg, X(-58), Y(10), "spröde (Tieflage)", "lbl-s");
-    if(kv!=null) svg.appendChild(el("circle",{cx:X(t), cy:Y(kv), r:7, style:"fill:#C23A30"}));
-    $("#kb-v").textContent = String(t).replace("-","−")+" °C";
+      add(g, "path", {d, style:`stroke:${k===m?"var(--blue)":"var(--muted)"};stroke-width:${k===m?3:1.2};fill:none;opacity:${k===m?1:.5}`}); });
+    T(g, X(-58), Y(112), "zäh (Hochlage)", "lbl-s"); T(g, X(-58), Y(10), "spröde (Tieflage)", "lbl-s");
+    if(shown) add(g, "circle", {cx:X(t), cy:Y(kv), r:7, style:"fill:#C23A30"});
     const ok = [20,0,-20].filter(v => KV(M,v) >= 27), sym = ok.includes(-20) ? "J2" : ok.includes(0) ? "J0" : ok.includes(20) ? "JR" : "–";
-    $("#kb-out").innerHTML = kv==null ? `<span>Messung</span><b>Pendel auslösen</b><span>Kurzname</span><b>${m}</b>` :
+    $("#kb-v").textContent = String(t).replace("-","−")+" °C";
+    tLbl.textContent = `Probe: ${String(t).replace("-","−")} °C`; tLbl.setAttribute("style", t<0 ? "fill:var(--blue);font-weight:600" : "fill:var(--ink)");
+    $("#kb-out").innerHTML = !shown ? `<span>Messung</span><b>${phase==="idle"?"Pendel auslösen":"Pendel schwingt …"}</b><span>Kurzname</span><b>${m}</b>` :
       `<span>Kerbschlagarbeit</span><b>${Math.round(kv)} J</b><span>Bruch</span><b>${kv>=50?"zäh, Probe stark verformt":kv>=27?"Übergang":"spröde, glatte Bruchfläche"}</b><span>27 J erreicht?</span><b>${kv>=27?"ja":"nein"}</b><span>Bestes Symbol</span><b>${sym}</b>`;
     ctrl.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m===m));
+    svg.setAttribute("aria-label", `Pendelschlagwerk und Kerbschlag-Temperatur-Kurve für ${m} bei ${t} °C${shown?`: ${Math.round(kv)} J`:""}.`);
   }
-  const Emax = 300, c0 = 1-Math.cos(140*Math.PI/180);
-  let v = 0;
-  const A = anim(host, dt => { if(!run) return;
-    if(!hit){ v += 260*dt; phi = Math.min(0, phi + v*dt*3); if(phi>=0){ hit = true; kv = KV(MATS[m], t); const c = 1 - c0*(1-kv/Emax); phiEnd = Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI; } }
-    else { phi = Math.min(phiEnd, phi + 220*dt); if(phi>=phiEnd){ run = false; if(A.running) A.toggle(); } }
-    draw(); });
+
+  function render(){
+    rot(realWrap, th); rot(ptr, thP);
+    ghostA.style.display = phase==="idle" ? "none" : ""; rot(ghostA, TH0);
+    ghostE.style.display = shown ? "" : "none"; if(shown) rot(ghostE, -thEnd);
+    gLbl.replaceChildren();
+    const lab = (a, s) => { const r = Lp+40, x = Math.max(34, Math.min(400, px + r*Math.sin(a))), y = Math.max(16, py + r*Math.cos(a)); T(gLbl, x, y, s, "lbl", {"text-anchor":"middle"}); };
+    if(phase!=="idle") lab(TH0, "Anfang");
+    if(shown) lab(-thEnd, "Ende");
+    drawSpec();
+  }
+
+  function hit(){
+    kv = KV(MATS[m], t); thEnd = thOf(kv); om = -Math.sqrt(2*W0*W0*(1-Math.cos(thEnd))); phase = "rise"; tHit = 0;
+    frags = kv<27 ? [{vx:-330, vy:-170, w:8, r:-520}, {vx:-250, vy:-60, w:8, r:430}] : kv<50 ? [{vx:-240, vy:-130, w:8, r:-300}, {vx:-200, vy:-50, w:8, r:260}] : [{vx:-170, vy:-100, w:16, r:-220}];
+    drawInset();
+  }
+  function step(dt){
+    tHit += dt;
+    const n = 12, h = dt/n;
+    for(let i=0; i<n; i++){
+      if(phase==="fall"){ om += -W0*W0*Math.sin(th)*h; th += om*h; if(th<=0){ th = 0; hit(); } }
+      else if(phase==="rise"){ om += -W0*W0*Math.sin(th)*h; th += om*h; if(th<thP) thP = th;
+        if(om>=0){ th = -thEnd; thP = th; om = 0; phase = "damp"; shown = true; drawChart(); } }
+      else if(phase==="damp"){ om += (-W0*W0*Math.sin(th) - 2*BETA*om)*h; th += om*h;
+        if(Math.abs(th)<0.008 && Math.abs(om)<0.05){ th = 0; om = 0; phase = "rest"; drawChart(); break; } }
+    }
+  }
+  const A = anim(host, dt => { if(phase==="idle" || phase==="rest"){ if(A.running) A.toggle(); return; } step(dt); render(); });
   if(A.running) A.toggle();
-  const reset = () => { phi = -140; hit = false; kv = null; phiEnd = null; run = false; v = 0; };
-  $("#kb-go").addEventListener("click", () => { reset(); run = true; if(LM.G.reduced()){ hit = true; kv = KV(MATS[m], t); const c = 1 - c0*(1-kv/Emax); phiEnd = phi = Math.acos(c)*180/Math.PI; run = false; draw(); return; } if(!A.running) A.toggle(); });
-  $("#kb-r").addEventListener("input", e => { t = +e.target.value; reset(); draw(); });
-  ctrl.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if(b){ m = b.dataset.m; reset(); draw(); } });
-  draw();
+  const reset = () => { phase = "idle"; th = TH0; om = 0; thP = 0; thEnd = null; kv = null; shown = false; tHit = 0; frags = []; if(A.running) A.toggle(); drawChart(); drawInset(); render(); };
+  $("#kb-go").addEventListener("click", () => {
+    reset();
+    if(LM.G.reduced()){ kv = KV(MATS[m], t); thEnd = thOf(kv); th = 0; thP = -thEnd; phase = "rest"; shown = true; tHit = 9; drawChart(); drawInset(); render(); return; }
+    phase = "fall"; drawChart(); render(); if(!A.running) A.toggle();
+  });
+  $("#kb-r").addEventListener("input", e => { t = +e.target.value; reset(); });
+  ctrl.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if(b){ m = b.dataset.m; reset(); } });
+  reset();
 })();
 
 /* ---------- Kurznamen-Analysator ---------- */
 const ana = $("#ana-a"); if(ana) STAHL.widget(ana, ["S235JRC+C","GP240GH","S355J0W","E295","P265GH","S355J2+N"]);
 })();
+
+/* ---------- Zusatz: Lieferschein, Prüfzeugnis und Kraft-Verlängerungs-Diagramm der Zugprobe (LM_FIG["zx-zeugnis"]) ---------- */
+(window.LM_FIG = window.LM_FIG || {})["zx-zeugnis"] = function(host, i){
+  const {el, svgRoot} = LM.G, r = U.zusatz.rounds[i], d = r.doc, f1 = (x,n=1) => x.toFixed(n).replace(".", ",");
+  const S0 = Math.PI*d.d0*d.d0/4, L0 = 5*d.d0, dLb = d.A/100*L0;
+  host.innerHTML = `<div class="docs">
+    <div class="doc"><h4>Lieferschein</h4><table><tr><td>Position</td><td>${r.t}</td></tr><tr><td>Werkstoff</td><td><b class="mono">${d.ls}</b></td></tr><tr><td>Schmelze</td><td class="mono">${d.charge}</td></tr><tr><td>Zeugnis</td><td>Abnahmeprüfzeugnis 3.1 liegt bei</td></tr></table></div>
+    <div class="doc"><h4>Abnahmeprüfzeugnis 3.1 (Auszug)</h4><table><tr><td>Werkstoff</td><td class="mono">${d.ls}</td></tr><tr><td>Zugprobe</td><td>Rundprobe d₀ = ${d.d0} mm, L₀ = ${L0} mm</td></tr>
+      <tr><td>Streckgrenze</td><td><span style="background:#8a5a2b;color:#8a5a2b;border-radius:6px;padding:0 6px;opacity:.55">0000</span> <span class="small muted">(Kaffeefleck, aus dem Diagramm bestimmen)</span></td></tr>
+      <tr><td>Zugfestigkeit</td><td>R<sub>m</sub> = ${Math.round(d.Fm*1000/S0)} N/mm²</td></tr><tr><td>Bruchdehnung</td><td>A = ${d.A} %</td></tr><tr><td>Kerbschlagarbeit</td><td>${d.kv}</td></tr></table></div></div>
+    <div class="sim kop"><div class="zxdia"></div><div class="ctrl"><p class="small"><b>Kraft-Verlängerungs-Diagramm der Zugprobe.</b> Fahre mit der Maus über die Kurve (am Handy antippen). Das Fadenkreuz zeigt Kraft und Verlängerung an.</p>
+      <p class="small">Die <b>Streckgrenze</b> liegt an der Spitze am Ende der Geraden: Dort beginnt die Probe zu fließen. Die Kraft dort ist F<sub>e</sub>.</p><p class="small muted">Der elastische Bereich ist zur besseren Sichtbarkeit überhöht gezeichnet.</p></div></div>`;
+  const {svg} = svgRoot(host.querySelector(".zxdia"), 420, 300, `Kraft-Verlängerungs-Diagramm der Zugprobe aus ${d.ls}`); svg.classList.add("big");
+  const L = 58, Rr = 404, Tp = 18, B = 250, xm = 16, ym = Math.ceil((d.Fm+3)/10)*10;
+  const X = v => L + v/xm*(Rr-L), Y = v => B - v/ym*(B-Tp);
+  for(let v=0; v<=ym; v+=1) svg.appendChild(el("line",{x1:L, x2:Rr, y1:Y(v), y2:Y(v), class:"grid", style:v%5?"opacity:.45":""}));
+  for(let v=0; v<=xm; v+=1) svg.appendChild(el("line",{x1:X(v), x2:X(v), y1:Tp, y2:B, class:"grid", style:v%2?"opacity:.45":""}));
+  svg.appendChild(el("path",{d:`M${L},${Tp} V${B} H${Rr}`, class:"axis"}));
+  for(let v=0; v<=ym; v+=10) svg.appendChild(el("text",{x:L-6, y:Y(v)+5, "text-anchor":"end", class:"lbl-s"},[String(v)]));
+  for(let v=0; v<=xm; v+=4) svg.appendChild(el("text",{x:X(v), y:B+19, "text-anchor":"middle", class:"lbl-s"},[String(v)]));
+  svg.appendChild(el("text",{x:L+6, y:Tp+14, class:"lbl"},["F in kN"]));
+  svg.appendChild(el("text",{x:Rr, y:B+40, "text-anchor":"end", class:"lbl"},["ΔL in mm"]));
+  const ee = 0.6, dr = 0.12, lu = 1.8, Fl = 0.9*d.Fe, eu = 0.62*dLb;
+  const F = e => { if(e<=ee) return d.Fe*e/ee; if(e<=ee+dr) return d.Fe-(d.Fe-Fl)*(e-ee)/dr;
+    if(e<=ee+lu){ const p = ((e-ee-dr)/0.3) % 1, a = 0.035*d.Fe; return Fl + a*(p<0.7 ? p/0.7 : (1-p)/0.3); }
+    if(e<=eu){ const t = (e-ee-lu)/(eu-ee-lu); return Fl+(d.Fm-Fl)*(1-(1-t)*(1-t)); }
+    const t = (e-eu)/(dLb-eu); return d.Fm - 0.18*d.Fm*t*t; };
+  const pts = [], N = Math.round(dLb/0.02); for(let k=0; k<=N; k++){ const e = k*dLb/N; pts.push([X(e), Y(F(e))]); }
+  svg.appendChild(el("polyline",{points:pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" "), style:"fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linejoin:round"}));
+  const pe = pts[pts.length-1]; svg.appendChild(el("path",{d:`M${pe[0]-6},${pe[1]-6} l12,12 M${pe[0]+6},${pe[1]-6} l-12,12`, style:"stroke:var(--err);stroke-width:2.2"}));
+  svg.appendChild(el("text",{x:pe[0], y:pe[1]+26, "text-anchor":"middle", class:"lbl-s"},["Bruch"]));
+  LM.G.crosshair(svg, {L, R:Rr, Tp, B, xv:px => (px-L)/(Rr-L)*xm, yv:py => (B-py)/(B-Tp)*ym, fx:v => f1(v)+" mm", fy:v => f1(v)+" kN", curves:[{pts, name:"Zugprobe", col:"var(--blue)"}], snap:14});
+};
 
 /* ============ Musterbeispiele LE 1.1.2a ============ */
 (function(){
@@ -1902,7 +2752,7 @@ ready(function(){
 
 .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}.katex-display>.katex{text-align:left}.katex{font-size:1.12em}</style>
 <script>/* Formeln: mit KaTeX 0.16.47 vorgerendert (MIT-Lizenz) */
-(function(){const M={"σ = \\dfrac{F}{S_0}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"><\/span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">σ<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">F<\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","S_0 = \\dfrac{π · d^2}{4}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1771em;vertical-align:-0.686em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.4911em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\">4<\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">π<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">⋅<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\">d<\/span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2<\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.686em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","R_e = \\dfrac{F_e}{S_0}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0077em;\">R<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">e<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">F<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">e<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","R_m = \\dfrac{F_m}{S_0}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0077em;\">R<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">m<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">F<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">m<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","A = \\dfrac{L_u − L_0}{L_0} · 100 %":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"><\/span><span class=\"mord mathnormal\">A<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\">L<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\">L<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">u<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">−<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\">L<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">⋅<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:0.8056em;vertical-align:-0.0556em;\"><\/span><span class=\"mord\">100<\/span><span class=\"mspace\" style=\"margin-right:0.1667em;\"><\/span><span class=\"mord\">%<\/span><\/span><\/span><\/span>"};
+(function(){const M={"σ = \\dfrac{F}{S_0}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"><\/span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">σ<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">F<\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","S_0 = \\dfrac{π · d^2}{4}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1771em;vertical-align:-0.686em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.4911em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\">4<\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">π<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">⋅<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\">d<\/span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2<\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.686em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","R_e = \\dfrac{F_e}{S_0}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0077em;\">R<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">e<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">F<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">e<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","R_m = \\dfrac{F_m}{S_0}":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0077em;\">R<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">m<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">F<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">m<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><\/span><\/span><\/span>","A = \\dfrac{L_u − L_0}{L_0} · 100 %":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"><\/span><span class=\"mord mathnormal\">A<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><span class=\"mrel\">=<\/span><span class=\"mspace\" style=\"margin-right:0.2778em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:2.1963em;vertical-align:-0.836em;\"><\/span><span class=\"mord\"><span class=\"mopen nulldelimiter\"><\/span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.3603em;\"><span style=\"top:-2.314em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\">L<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"><\/span><\/span><span style=\"top:-3.677em;\"><span class=\"pstrut\" style=\"height:3em;\"><\/span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathnormal\">L<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">u<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">−<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\">L<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.836em;\"><span><\/span><\/span><\/span><\/span><\/span><span class=\"mclose nulldelimiter\"><\/span><\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">⋅<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:0.8056em;vertical-align:-0.0556em;\"><\/span><span class=\"mord\">100<\/span><span class=\"mspace\" style=\"margin-right:0.1667em;\"><\/span><span class=\"mord\">%<\/span><\/span><\/span><\/span>","R_e":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0077em;\">R<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">e<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span>","S_0":"<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"><\/span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.0576em;\">S<\/span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathrm mtight\">0<\/span><\/span><\/span><\/span><\/span><span class=\"vlist-s\">​<\/span><\/span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span>"};
 const RE=/\$\$([^$]+?)\$\$|\$(?![\s{$])([^$\n]*?[^\s$\\])\$(?!\{)/g,SK=new Set(["SCRIPT","STYLE","TEXTAREA","OPTION","INPUT","TITLE"]);
 const plain=s=>s.replace(/\\[A-Za-z]+/g,"").replace(/[{}]/g,"");
 const prep=null;
